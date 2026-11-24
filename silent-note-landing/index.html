@@ -444,14 +444,134 @@
     .app-preview .app-mini-title { color: #444; }
     .app-preview .app-status { color: #555; }
     .app-preview .app-nav-icon.inactive { color: #444; }
+
+    /* ══ vn-depth-layer: derinlik ve hareket katmanı ══ */
+    :root {
+      --vn-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 1px 2px rgba(0,0,0,.4), 0 14px 34px -14px rgba(0,0,0,.65);
+      --vn-shadow-hover: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 4px rgba(0,0,0,.4), 0 28px 56px -18px rgba(0,0,0,.75), 0 18px 44px -22px rgba(245,158,11,.35);
+      --vn-spot: rgba(245,158,11,.11);
+      --vn-chip-bg: rgba(26,21,16,.74); --vn-chip-bd: rgba(255,255,255,.1); --vn-chip-tx: #f5f5f4;
+    }
+    [data-theme="light"] {
+      --vn-shadow: 0 1px 2px rgba(28,24,20,.05), 0 12px 30px -16px rgba(28,24,20,.2);
+      --vn-shadow-hover: 0 2px 4px rgba(28,24,20,.06), 0 28px 56px -22px rgba(28,24,20,.28), 0 18px 40px -22px rgba(245,158,11,.4);
+      --vn-spot: rgba(245,158,11,.09);
+      --vn-chip-bg: rgba(255,255,255,.82); --vn-chip-bd: rgba(28,24,20,.08); --vn-chip-tx: #1c1814;
+    }
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    ::selection { background: rgba(245,158,11,.3); }
+    h1 { letter-spacing: -.035em; }
+    .section-title { letter-spacing: -.03em; }
+
+    /* Hero arka planı: yavaş süzülen ışık katmanları */
+    .hero { overflow: hidden; }
+    .vn-aurora { position: absolute !important; inset: 0; z-index: 0 !important; pointer-events: none; overflow: hidden; }
+    .vn-aurora i { position: absolute; width: 560px; height: 560px; border-radius: 50%; filter: blur(96px); opacity: .34; will-change: transform; }
+    .vn-aurora i:nth-child(1) { left: 8%; top: -6%; background: #f59e0b; animation: vnDriftA 22s ease-in-out infinite alternate; }
+    .vn-aurora i:nth-child(2) { right: 6%; top: 4%; background: #fb923c; opacity: .26; animation: vnDriftB 26s ease-in-out infinite alternate; }
+    .vn-aurora i:nth-child(3) { left: 38%; top: 34%; width: 460px; height: 460px; background: #06b6d4; opacity: .13; animation: vnDriftA 30s ease-in-out infinite alternate-reverse; }
+    [data-theme="light"] .vn-aurora i { opacity: .2; }
+    [data-theme="light"] .vn-aurora i:nth-child(3) { opacity: .1; }
+    @keyframes vnDriftA { to { transform: translate3d(70px, 50px, 0) scale(1.12); } }
+    @keyframes vnDriftB { to { transform: translate3d(-80px, 40px, 0) scale(.92); } }
+
+    /* Uygulama maketi: 3B sahne */
+    .vn-stage { position: relative; width: 100%; max-width: 860px; margin: 56px auto 0; perspective: 1500px; }
+    .vn-stage::before { content: ''; position: absolute; left: 8%; right: 8%; bottom: -46px; height: 90px; z-index: -1;
+      background: radial-gradient(ellipse at center, rgba(245,158,11,.42), transparent 70%); filter: blur(34px); }
+    .vn-stage .app-preview { max-width: none; transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, 0deg)); transform-origin: 50% 100%;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1); will-change: transform;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.06), inset 0 1px 0 rgba(255,255,255,.08), 0 60px 110px -34px rgba(0,0,0,.7), 0 34px 70px -34px rgba(245,158,11,.4); }
+    [data-theme="light"] .vn-stage .app-preview { box-shadow: 0 0 0 1px rgba(28,24,20,.1), 0 60px 110px -40px rgba(28,24,20,.45), 0 34px 70px -34px rgba(245,158,11,.45); }
+    .vn-chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 11px 15px; border-radius: 14px; text-align: left;
+      background: var(--vn-chip-bg); border: 1px solid var(--vn-chip-bd); color: var(--vn-chip-tx); font-size: 13px; line-height: 1.2;
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 22px 44px -18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+      transform: translate3d(calc(var(--px, 0) * 1px), calc(var(--py, 0) * 1px), 0); transition: transform .6s cubic-bezier(.2,.7,.2,1);
+      animation: vnBob 7s ease-in-out infinite; }
+    .vn-chip b { font-weight: 600; display: block; }
+    .vn-chip-ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 14px -6px rgba(245,158,11,.7); }
+    .vn-chip-lines { display: block; margin-top: 7px; width: 112px; }
+    .vn-chip-lines u { display: block; height: 5px; border-radius: 3px; margin-bottom: 4px; background: currentColor; opacity: .18; transform-origin: left; animation: vnType 7s cubic-bezier(.3,.7,.2,1) infinite; }
+    .vn-chip-lines u:nth-child(2) { width: 78%; animation-delay: .35s; } .vn-chip-lines u:nth-child(3) { width: 54%; animation-delay: .7s; margin-bottom: 0; }
+    .vn-chip-a { left: -92px; top: 26%; }
+    .vn-chip-b { right: -74px; top: 13%; animation-delay: -2.4s; }
+    .vn-chip-c { right: -48px; bottom: 15%; animation-delay: -4.6s; }
+    @keyframes vnBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+    @keyframes vnType { 0% { transform: scaleX(0); } 22%, 100% { transform: scaleX(1); } }
+    .app-preview .app-mini-line { transform-origin: left; animation: vnType 7s cubic-bezier(.3,.7,.2,1) infinite; }
+    .app-preview .app-mini-line:nth-child(3) { animation-delay: .3s; } .app-preview .app-mini-line:nth-child(4) { animation-delay: .6s; } .app-preview .app-mini-line:nth-child(5) { animation-delay: .9s; }
+    .app-preview .app-mini-card:nth-child(2) .app-mini-line { animation-delay: 1.4s; }
+    .app-preview .app-mini-card:nth-child(2) .app-mini-line:nth-child(3) { animation-delay: 1.7s; } .app-preview .app-mini-card:nth-child(2) .app-mini-line:nth-child(4) { animation-delay: 2s; }
+    .app-preview .app-timer { font-variant-numeric: tabular-nums; }
+
+    /* Düğmeler: iç ışık ve geçen parıltı */
+    .btn-primary, .nav-cta { position: relative; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 10px 26px -10px rgba(245,158,11,.75); }
+    .btn-primary::after, .nav-cta::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(110deg, transparent 32%, rgba(255,255,255,.4) 50%, transparent 68%); transform: translateX(-130%); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .btn-primary:hover::after, .nav-cta:hover::after { transform: translateX(130%); }
+
+    /* Kartlar: katmanlı gölge, imleci izleyen ışık, yükselme */
+    .feature-card, .vn-card, .testimonial-card { position: relative; overflow: hidden; box-shadow: var(--vn-shadow);
+      transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, border-color .3s, background-color .25s; }
+    .feature-card:hover, .vn-card:hover, .testimonial-card:hover { transform: translateY(-5px); box-shadow: var(--vn-shadow-hover); border-color: rgba(245,158,11,.38); }
+    .feature-card::after, .vn-card::after, .testimonial-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+      background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 0%), var(--vn-spot), transparent 62%); }
+    .feature-card:hover::after, .vn-card:hover::after, .testimonial-card:hover::after { opacity: 1; }
+    .feature-card > *, .vn-card > *, .testimonial-card > * { position: relative; z-index: 1; }
+    .price-card { box-shadow: var(--vn-shadow); transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, background-color .25s, border-color .25s; }
+    .price-card:hover { transform: translateY(-5px); }
+    .price-card.featured { box-shadow: var(--vn-shadow-hover), 0 0 0 1px rgba(251,146,60,.2) inset; }
+    .privacy-box, .email-box { box-shadow: var(--vn-shadow); }
+
+    /* İkonlar: tek tip çizgi ikon, ışıklı karo */
+    .feature-icon { color: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
+    .features-grid .feature-card:nth-child(1) .feature-icon { color: #0891b2; }
+    .features-grid .feature-card:nth-child(3) .feature-icon { color: #f97316; }
+    .features-grid .feature-card:nth-child(4) .feature-icon { color: #059669; }
+    .features-grid .feature-card:nth-child(5) .feature-icon { color: #3b82f6; }
+    .features-grid .feature-card:nth-child(6) .feature-icon { color: #8b5cf6; }
+    [data-theme="light"] .feature-card, [data-theme="light"] .testimonial-card, [data-theme="light"] .price-card:not(.featured) { background: #fff; }
+    .vn-ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; color: var(--accent); flex-shrink: 0;
+      background: linear-gradient(145deg, rgba(245,158,11,.18), rgba(251,146,60,.05)); box-shadow: inset 0 0 0 1px rgba(245,158,11,.24), inset 0 1px 0 rgba(255,255,255,.1); }
+    .vn-ico-lg { width: 68px; height: 68px; border-radius: 18px; margin-bottom: 0; color: var(--green);
+      background: linear-gradient(145deg, rgba(16,185,129,.18), rgba(16,185,129,.04)); box-shadow: inset 0 0 0 1px rgba(16,185,129,.28), inset 0 1px 0 rgba(255,255,255,.1); }
+    .vn-trust { background: color-mix(in srgb, var(--bg2) 70%, transparent); transition: border-color .3s, color .3s, transform .3s; }
+    .vn-trust:hover { border-color: rgba(245,158,11,.45) !important; color: var(--text) !important; transform: translateY(-2px); }
+    .vn-trust svg { color: var(--accent); }
+    .vn-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 2px; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+    .step-num { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 10px 22px -12px rgba(245,158,11,.6); }
+
+    /* Kaydırınca beliriş (yalnız JS varken gizlenir) */
+    .vn-js .rv { opacity: 0; }
+    .vn-js .rv.in { animation: vnIn .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+    @keyframes vnIn { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
+
+    @media (max-width: 1100px) { .vn-chip { display: none; } }
+    @media (max-width: 768px) {
+      /* Mobil taşma düzeltmesi: fiyat ızgarası tek sütun, üst çubukta indirme düğmesi gizli (hero'da zaten var) */
+      .pricing-grid { grid-template-columns: 1fr !important; max-width: 100% !important; }
+      nav .nav-cta { display: none; }
+      body { overflow-x: clip; }
+      .vn-stage { margin-top: 36px; perspective: none; }
+      .vn-stage .app-preview { transform: none; }
+      .vn-aurora i { width: 320px; height: 320px; filter: blur(70px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vn-aurora i, .vn-chip, .vn-chip-lines u, .app-preview .app-mini-line, .waveform .bar { animation: none !important; }
+      .vn-js .rv { opacity: 1; } .vn-js .rv.in { animation: none; }
+      .vn-stage .app-preview, .vn-chip, .feature-card, .vn-card, .testimonial-card, .price-card { transition: none; }
+      .btn-primary::after, .nav-cta::after { display: none; }
+    }
   </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("vn-js")</script>
 
 <!-- Download Modal -->
 <div class="dl-modal-overlay" id="dlOverlay" onclick="closeDlModal(event)">
   <div class="dl-modal">
-    <div class="dl-modal-icon">⬇️</div>
+    <div class="dl-modal-icon"><span class="vn-ico" style="margin:0 auto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg></span></div>
     <div class="dl-modal-title" data-i18n="modal.title">İndirme linkin geliyor</div>
     <div class="dl-modal-sub" data-i18n-html="modal.sub">E-postana indirme linkini gönderelim.<br>Ücretsiz — hemen teslim.</div>
     <div id="dlFormWrap">
@@ -497,6 +617,7 @@
 
 <!-- Hero -->
 <section class="hero">
+  <div class="vn-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="badge" data-i18n="hero.badge">⚡ Windows 10/11 · Şu an ücretsiz</div>
   <h1 data-i18n-html="hero.h1">Toplantında tam odaklan,<br /><span>notları AI'a bırak.</span></h1>
   <p class="hero-sub" data-i18n="hero.sub">Toplantıya bot eklenmez, kimse fark etmez. Ses kendi bilgisayarında işlenir — transkript, özet ve aksiyon listesi 60 saniyede hazır.</p>
@@ -507,22 +628,26 @@
   <p style="font-size:12px;color:var(--muted);margin-bottom:12px;" data-i18n="hero.noCreditCard">API key gerekmez · Kurulum 2 dakika</p>
   <!-- Trust badges -->
   <div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:32px;">
-    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:6px 12px;border:1px solid var(--border);border-radius:8px;">
-      🤖 <span data-i18n="trust.noBot">Bot yok</span>
+    <div class="vn-trust" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:6px 12px;border:1px solid var(--border);border-radius:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V5.2"/><circle cx="12" cy="4" r="1.2"/><path d="M9.5 13h.01M14.5 13h.01"/><path d="M3.5 3.5l17 17"/></svg> <span data-i18n="trust.noBot">Bot yok</span>
     </div>
-    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:6px 12px;border:1px solid var(--border);border-radius:8px;">
-      🔒 <span data-i18n="trust.local">100% Lokal</span>
+    <div class="vn-trust" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:6px 12px;border:1px solid var(--border);border-radius:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> <span data-i18n="trust.local">100% Lokal</span>
     </div>
-    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:6px 12px;border:1px solid var(--border);border-radius:8px;">
-      ⚙️ <span data-i18n="trust.openSource">Açık Kaynak</span>
+    <div class="vn-trust" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:6px 12px;border:1px solid var(--border);border-radius:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6" r="2.2"/><circle cx="6.5" cy="18" r="2.2"/><circle cx="17.5" cy="8" r="2.2"/><path d="M6.5 8.2v7.6M17.5 10.2c0 3.5-4 3.3-8.5 5"/></svg> <span data-i18n="trust.openSource">Açık Kaynak</span>
     </div>
-    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:6px 12px;border:1px solid var(--border);border-radius:8px;">
-      🌍 <span data-i18n="trust.langs">50+ Dil</span>
+    <div class="vn-trust" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:6px 12px;border:1px solid var(--border);border-radius:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg> <span data-i18n="trust.langs">50+ Dil</span>
     </div>
   </div>
 
   <!-- App Preview -->
-  <div class="app-preview" style="margin-top: 56px; width: 100%;">
+  <div class="vn-stage" id="vnStage">
+    <div class="vn-chip vn-chip-a" aria-hidden="true"><span class="vn-chip-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8L12 3z"/><path d="M19 15.5v4M17 17.5h4M5.5 17v3M4 18.5h3"/></svg></span><span><b data-i18n="mock.summary">Özet</b><i class="vn-chip-lines"><u></u><u></u><u></u></i></span></div>
+    <div class="vn-chip vn-chip-b" aria-hidden="true"><span class="vn-chip-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b data-i18n="trust.local">100% Lokal</b></div>
+    <div class="vn-chip vn-chip-c" aria-hidden="true"><span class="vn-chip-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></span><b data-i18n="trust.langs">50+ Dil</b></div>
+  <div class="app-preview" style="width: 100%;">
     <div class="app-bar">
       <div class="dot" style="background:#ef4444"></div>
       <div class="dot" style="background:#f59e0b"></div>
@@ -531,10 +656,10 @@
     <div class="app-body">
       <div class="app-sidebar">
         <div style="width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#f59e0b,#fb923c);display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="8" y="1" width="8" height="13" rx="4" fill="white"/><path d="M5 12C5 15.866 8.134 19 12 19C15.866 19 19 15.866 19 12" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/><line x1="12" y1="19" x2="12" y2="23" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="16" y2="23" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="app-nav-icon active">⏺</div>
-        <div class="app-nav-icon inactive">📋</div>
+        <div class="app-nav-icon active"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#fff"/></svg></div>
+        <div class="app-nav-icon inactive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h11M8 12h11M8 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></div>
         <div style="flex:1"></div>
-        <div class="app-nav-icon inactive">⚙️</div>
+        <div class="app-nav-icon inactive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
       </div>
       <div class="app-content">
         <div class="app-card">
@@ -562,6 +687,7 @@
         </div>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -592,22 +718,22 @@
   <p style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:20px;" data-i18n="works.label">Her toplantı aracıyla çalışır</p>
   <div style="display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;max-width:700px;margin:0 auto;">
     <div style="display:flex;align-items:center;gap:8px;opacity:.65;font-size:13px;font-weight:600;color:var(--text);">
-      <span style="font-size:20px;">🎥</span> Zoom
+      <i class="vn-dot" aria-hidden="true"></i>Zoom
     </div>
     <div style="display:flex;align-items:center;gap:8px;opacity:.65;font-size:13px;font-weight:600;color:var(--text);">
-      <span style="font-size:20px;">💼</span> Microsoft Teams
+      <i class="vn-dot" aria-hidden="true"></i>Microsoft Teams
     </div>
     <div style="display:flex;align-items:center;gap:8px;opacity:.65;font-size:13px;font-weight:600;color:var(--text);">
-      <span style="font-size:20px;">📹</span> Google Meet
+      <i class="vn-dot" aria-hidden="true"></i>Google Meet
     </div>
     <div style="display:flex;align-items:center;gap:8px;opacity:.65;font-size:13px;font-weight:600;color:var(--text);">
-      <span style="font-size:20px;">💬</span> Slack Huddle
+      <i class="vn-dot" aria-hidden="true"></i>Slack Huddle
     </div>
     <div style="display:flex;align-items:center;gap:8px;opacity:.65;font-size:13px;font-weight:600;color:var(--text);">
-      <span style="font-size:20px;">📡</span> Webex
+      <i class="vn-dot" aria-hidden="true"></i>Webex
     </div>
     <div style="display:flex;align-items:center;gap:8px;opacity:.65;font-size:13px;font-weight:600;color:var(--text);">
-      <span style="font-size:20px;">🔷</span> <span data-i18n="works.andMore">+ daha fazlası</span>
+      <i class="vn-dot" aria-hidden="true"></i><span data-i18n="works.andMore">+ daha fazlası</span>
     </div>
   </div>
 </div>
@@ -621,7 +747,7 @@
 
     <div class="features-grid">
       <div class="feature-card">
-        <div class="feature-icon">🤖</div>
+        <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V5.2"/><circle cx="12" cy="4" r="1.2"/><path d="M9.5 13h.01M14.5 13h.01"/><path d="M3.5 3.5l17 17"/></svg></div>
         <div class="feature-title" data-i18n="feat.1.title">Bot-free kayıt</div>
         <div class="feature-desc" data-i18n="feat.1.desc">Toplantıya ekstra bir kullanıcı ya da bot eklenmez. Bilgisayarının ses çıkışını kaydeder — tıpkı ekran kaydı gibi.</div>
       </div>
@@ -631,22 +757,22 @@
         <div class="feature-desc" data-i18n="feat.2.desc">AssemblyAI ile 100+ dil destekli, yüksek doğruluklu ses-metin dönüşümü.</div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">✨</div>
+        <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8L12 3z"/><path d="M19 15.5v4M17 17.5h4M5.5 17v3M4 18.5h3"/></svg></div>
         <div class="feature-title" data-i18n="feat.3.title">AI özet ve aksiyonlar</div>
         <div class="feature-desc" data-i18n="feat.3.desc">GPT-4o-mini toplantıyı 3-5 maddede özetler, "kim ne yapacak" listesini çıkarır.</div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">💾</div>
+        <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5.5 13 7.6 5.6A2 2 0 0 1 9.5 4h5a2 2 0 0 1 1.9 1.6L18.5 13"/><path d="M7 16.5h.01M11 16.5h.01"/></svg></div>
         <div class="feature-title" data-i18n="feat.4.title">Lokal depolama</div>
         <div class="feature-desc" data-i18n="feat.4.desc">Tüm transkriptler ve özetler sadece senin bilgisayarında. Hiçbir sunucuya gitmiyor.</div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">👥</div>
+        <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.9a3.2 3.2 0 0 1 0 6.2M18 14.8c1.8.7 3 2.3 3 5.2"/></svg></div>
         <div class="feature-title" data-i18n="feat.5.title">Konuşmacı ayrıştırma</div>
         <div class="feature-desc" data-i18n="feat.5.desc">AssemblyAI ile "Konuşmacı A / Konuşmacı B" etiketleri — kim ne dedi, net görünür.</div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🔍</div>
+        <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></div>
         <div class="feature-title" data-i18n="feat.6.title">Tam metin arama</div>
         <div class="feature-desc" data-i18n="feat.6.desc">Geçmiş toplantılarda anında arama. "O toplantıda ne kararlaştırmıştık?" sorusu bitti.</div>
       </div>
@@ -660,23 +786,23 @@
     <div class="section-label" data-i18n="roles.label">Kimler Kullanıyor</div>
     <h2 class="section-title" data-i18n="roles.title">Her profesyonel için</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:48px;">
-      <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px;">
-        <div style="font-size:28px;margin-bottom:12px;">🗂️</div>
+      <div class="vn-card" style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px;">
+        <div class="vn-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 8v8M12 8v5M16 8v3"/></svg></div>
         <div style="font-size:15px;font-weight:700;margin-bottom:8px;" data-i18n="roles.r1.title">Proje Yöneticileri</div>
         <div style="font-size:13px;color:var(--muted);line-height:1.6;" data-i18n="roles.r1.desc">Sprint toplantılarını ve müşteri görüşmelerini otomatik kaydet. Aksiyon maddeleri anında listele.</div>
       </div>
-      <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px;">
-        <div style="font-size:28px;margin-bottom:12px;">💼</div>
+      <div class="vn-card" style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px;">
+        <div class="vn-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg></div>
         <div style="font-size:15px;font-weight:700;margin-bottom:8px;" data-i18n="roles.r2.title">Satış Ekipleri</div>
         <div style="font-size:13px;color:var(--muted);line-height:1.6;" data-i18n="roles.r2.desc">Müşteri demo görüşmelerini kaydet, özeti CRM'e yapıştır. Hiç not almadan tam odaklanarak sat.</div>
       </div>
-      <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px;">
-        <div style="font-size:28px;margin-bottom:12px;">⚖️</div>
+      <div class="vn-card" style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px;">
+        <div class="vn-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6a2.8 2.8 0 0 0 5 0L5 7zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0L19 7z"/></svg></div>
         <div style="font-size:15px;font-weight:700;margin-bottom:8px;" data-i18n="roles.r3.title">Hukuk & Danışmanlık</div>
         <div style="font-size:13px;color:var(--muted);line-height:1.6;" data-i18n="roles.r3.desc">Müvekkil görüşmeleri lokal kalır, buluta gitmiyor. Gizlilik kritikse Velnot en güvenli seçim.</div>
       </div>
-      <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px;">
-        <div style="font-size:28px;margin-bottom:12px;">💻</div>
+      <div class="vn-card" style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px;">
+        <div class="vn-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5 5 12l3.5 3.5M15.5 8.5 19 12l-3.5 3.5M13.2 6l-2.4 12"/></svg></div>
         <div style="font-size:15px;font-weight:700;margin-bottom:8px;" data-i18n="roles.r4.title">Yazılımcılar</div>
         <div style="font-size:13px;color:var(--muted);line-height:1.6;" data-i18n="roles.r4.desc">Tasarım toplantıları ve sprint review'larını otomatik dokümante et. Doğrudan kurulum, API key yok.</div>
       </div>
@@ -724,38 +850,38 @@
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:48px;max-width:900px;margin-left:auto;margin-right:auto;">
 
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
-        <div style="font-size:28px">🚫</div>
+      <div class="vn-card" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
+        <div class="vn-ico" style="margin-bottom:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V5.2"/><circle cx="12" cy="4" r="1.2"/><path d="M9.5 13h.01M14.5 13h.01"/><path d="M3.5 3.5l17 17"/></svg></div>
         <div style="font-size:13px;color:var(--muted)" data-i18n="compare.row1">Toplantıya bot eklenir mi?</div>
         <div style="font-size:16px;font-weight:700;color:var(--text)" data-i18n="compare.sna1">❌ Eklenmez</div>
       </div>
 
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
-        <div style="font-size:28px">🔒</div>
+      <div class="vn-card" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
+        <div class="vn-ico" style="margin-bottom:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
         <div style="font-size:13px;color:var(--muted)" data-i18n="compare.row2">Veriler nerede?</div>
         <div style="font-size:16px;font-weight:700;color:var(--text)" data-i18n="compare.sna2">💻 Sadece sende</div>
       </div>
 
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
-        <div style="font-size:28px">💻</div>
+      <div class="vn-card" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
+        <div class="vn-ico" style="margin-bottom:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
         <div style="font-size:13px;color:var(--muted)" data-i18n="compare.row3">Lokal çalışma</div>
         <div style="font-size:16px;font-weight:700;color:var(--text)" data-i18n="compare.sna3">✅ Evet</div>
       </div>
 
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
-        <div style="font-size:28px">🔑</div>
+      <div class="vn-card" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
+        <div class="vn-ico" style="margin-bottom:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.6 12.4 19 4M15.5 7.5l2.5 2.5"/></svg></div>
         <div style="font-size:13px;color:var(--muted)" data-i18n="compare.row4">API maliyeti</div>
         <div style="font-size:16px;font-weight:700;color:var(--text)" data-i18n="compare.sna4">Dahil</div>
       </div>
 
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
-        <div style="font-size:28px">🌍</div>
+      <div class="vn-card" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
+        <div class="vn-ico" style="margin-bottom:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></div>
         <div style="font-size:13px;color:var(--muted)" data-i18n="compare.row5">Dil desteği</div>
         <div style="font-size:16px;font-weight:700;color:var(--text)" data-i18n="compare.sna5">✅ 100+ Dil (AssemblyAI)</div>
       </div>
 
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
-        <div style="font-size:28px">💰</div>
+      <div class="vn-card" style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:8px;">
+        <div class="vn-ico" style="margin-bottom:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.4"/></svg></div>
         <div style="font-size:13px;color:var(--muted)" data-i18n="comp.row6">Aylık fiyat</div>
         <div style="font-size:16px;font-weight:700;color:var(--accent)" data-i18n="compare.pricing">✅ $10.99/ay'dan</div>
       </div>
@@ -934,7 +1060,7 @@
     <h2 class="section-title" data-i18n="privacy.title">Verilerinin kontrolü sende</h2>
 
     <div class="privacy-box">
-      <div class="privacy-icon">🔒</div>
+      <div class="privacy-icon vn-ico vn-ico-lg"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
       <div>
         <div class="privacy-title" data-i18n="privacy.boxTitle">Verilerinin tam kontrolü sende</div>
         <div class="privacy-items">
@@ -1036,7 +1162,7 @@
 <section style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
   <div class="container">
     <div class="email-box">
-      <div style="font-size: 32px; margin-bottom: 12px;">🍎</div>
+      <div class="vn-ico" style="margin:0 auto 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
       <div class="email-box-title" data-i18n="macos.title">macOS sürümü geliyor</div>
       <div class="email-box-sub" data-i18n="macos.sub">E-posta adresini bırak, macOS desteği hazır olduğunda ilk sen haber al.</div>
       <form class="email-form" onsubmit="handleEmailSubmit(event)">
@@ -1740,5 +1866,58 @@
   });
 </script>
 
+
+<script>
+// vn-depth-layer: beliriş, imleç ışığı, 3B eğilme, canlı sayaç. Hareket azaltma tercihi açıksa hiçbiri çalışmaz.
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var sel = '.section-label, .section-title, .section-sub, .feature-card, .vn-card, .step, .testimonial-card, .price-card, .privacy-box, .faq-item, .email-box, .stats-grid > div, .vn-stage';
+  var els = document.querySelectorAll(sel);
+  if (reduce || !('IntersectionObserver' in window)) { document.documentElement.classList.remove('vn-js'); }
+  else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(function (el) {
+      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.classList.add('rv'); el.style.setProperty('--d', Math.min(sibs, 6) * 70 + 'ms'); io.observe(el);
+    });
+  }
+  // Karşılaştırma değerlerinin başındaki emoji işaretlerini at (çeviri metinlerinden geliyor; dil değişince de çalışır)
+  var EMO = /^(?:[\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF])+\s*/;
+  document.querySelectorAll('[data-i18n^="compare.sna"], [data-i18n="compare.pricing"]').forEach(function (el) {
+    function strip() { var t = el.textContent, c = t.replace(EMO, ''); if (c !== t) el.textContent = c; }
+    strip(); new MutationObserver(strip).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+  if (reduce) return;
+  // Kartlarda imleci izleyen ışık
+  if (fine) document.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.feature-card, .vn-card, .testimonial-card');
+    if (!c) return; var r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+  // Maket: imleçle hafif 3B eğilme + yüzen etiketlerde paralaks
+  var stage = document.getElementById('vnStage');
+  if (stage && fine) {
+    var hero = stage.closest('.hero'), chips = stage.querySelectorAll('.vn-chip'), raf = 0, tx = 0, ty = 0;
+    function apply() { raf = 0;
+      stage.style.setProperty('--ry', (tx * 7).toFixed(2) + 'deg'); stage.style.setProperty('--rx', (6 - ty * 5).toFixed(2) + 'deg');
+      chips.forEach(function (c, i) { var k = 14 + i * 7; c.style.setProperty('--px', (tx * k).toFixed(1)); c.style.setProperty('--py', (ty * k).toFixed(1)); });
+    }
+    hero.addEventListener('pointermove', function (e) {
+      var r = stage.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+      if (!raf) raf = requestAnimationFrame(apply);
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(apply); });
+  }
+  // Kayıt sayacı gerçekten işlesin
+  var timer = document.querySelector('.app-preview .app-timer');
+  if (timer) { var sec = 24 * 60 + 17; setInterval(function () { if (document.hidden) return; sec++;
+    timer.textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); }, 1000); }
+})();
+</script>
 </body>
 </html>

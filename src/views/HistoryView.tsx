@@ -420,7 +420,7 @@ export default function HistoryView() {
                 value={editTranscript}
                 onChange={e => { setEditTranscript(e.target.value); setSaved(false); }}
                 onBlur={handleTranscriptBlur}
-                placeholder="Transkript burada görünecek..."
+                placeholder={t.history.transcriptPlaceholder}
                 style={{
                   width: '100%', minHeight: '200px', fontSize: '13px', lineHeight: '1.75',
                   color: '#aaa', background: 'transparent', border: 'none',
@@ -430,7 +430,7 @@ export default function HistoryView() {
             </Section>
 
             {/* Export section */}
-            <Section title="Dışa Aktar">
+            <Section title={t.history.export}>
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
                 {(['txt', 'md', 'pdf', 'docx'] as ExportFormat[]).map(fmt => (
                   <button

@@ -74,6 +74,7 @@ const createWindow = () => {
     minHeight: 560,
     backgroundColor: '#0f0f0f',
     titleBarStyle: 'hidden',
+    trafficLightPosition: { x: 14, y: 12 },
     titleBarOverlay: {
       color: '#120f0b',
       symbolColor: '#71717a',

@@ -1,7 +1,6 @@
 ﻿import React, { useState, useEffect, useRef } from 'react';
 import { useT, localizeError } from '../LanguageContext';
 import { DiarizationResult, Utterance } from '../types/api';
-import { LANGUAGES } from '../i18n';
 
 type State = 'idle' | 'recording' | 'transcribing' | 'transcribed' | 'analyzing' | 'done';
 type ProcessMode = 'summary' | 'action_plan' | 'meeting_notes';
@@ -621,11 +620,6 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
     savedSessionIdRef.current = null;
   };
 
-  const handleRecordingLangChange = async (value: string) => {
-    setRecordingLang(value);
-    await window.api.setSetting('language', value);
-  };
-
   const fmt = (s: number) =>
     `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
 
@@ -665,32 +659,6 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
           <p style={{ color: '#555', fontSize: '13px', marginTop: '2px' }}>{t.record.subtitle}</p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#888' }}>
-            <span>{t.settings.transcribeLang.title}</span>
-            <select
-              value={recordingLang}
-              onChange={e => void handleRecordingLangChange(e.target.value)}
-              disabled={state === 'recording' || isProcessing}
-              style={{
-                padding: '6px 10px',
-                borderRadius: '8px',
-                background: '#0d0b08',
-                border: '1px solid #2a2218',
-                color: '#e5e5e5',
-                fontSize: '12px',
-                outline: 'none',
-                cursor: state === 'recording' || isProcessing ? 'not-allowed' : 'pointer',
-                opacity: state === 'recording' || isProcessing ? 0.6 : 1,
-              }}
-            >
-              <option value="auto">🌐 Auto</option>
-              {LANGUAGES.map(opt => (
-                <option key={opt.code} value={opt.code}>
-                  {opt.flag} {opt.label}
-                </option>
-              ))}
-            </select>
-          </label>
           {isTrial && (
             <div style={{
               fontSize: '12px', padding: '4px 10px', borderRadius: '7px',
@@ -858,7 +826,7 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
                   outline: 'none', resize: 'vertical', fontFamily: 'inherit',
                 }}
               />
-              {editSaving && <div style={{ fontSize: '11px', color: '#555', marginTop: '4px' }}>Kaydediliyor...</div>}
+              {editSaving && <div style={{ fontSize: '11px', color: '#555', marginTop: '4px' }}>{t.settings.saving}</div>}
               <div style={{ fontSize: '11px', color: '#555', marginTop: '6px' }}>{copyHint}</div>
             </Card>
 

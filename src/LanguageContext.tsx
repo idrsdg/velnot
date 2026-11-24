@@ -18,7 +18,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     window.api.getSetting('ui_language').then(val => {
-      if (val && val in translations) setLangState(val as Lang);
+      if (val && val in translations) { setLangState(val as Lang); return; }
+      // First run: follow the system language when we have a translation for it
+      const sys = (navigator.language || 'en').slice(0, 2);
+      if (sys in translations) setLangState(sys as Lang);
     });
   }, []);
 

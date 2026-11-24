@@ -55,5 +55,10 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "update-electron-app": "^3.1.2"
+  },
+  "allowScripts": {
+    "electron@41.0.3": true,
+    "esbuild@0.21.5": true,
+    "fsevents@2.3.3": true
   }
 }

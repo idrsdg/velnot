@@ -62,6 +62,8 @@ function AppInner() {
     setShowTour(false);
   };
 
+  const isMac = navigator.userAgent.includes('Mac');
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: '#0d0b08', color: '#fafafa' }}>
       {showTour && <OnboardingModal onDone={handleTourDone} />}
@@ -71,6 +73,8 @@ function AppInner() {
         display: 'flex', height: '38px', flexShrink: 0,
         WebkitAppRegion: 'drag',
       } as React.CSSProperties & { WebkitAppRegion: string }}>
+        {/* macOS: keep the window buttons (traffic lights) clear of the logo */}
+        {isMac && <div style={{ width: '72px', flexShrink: 0, background: '#120f0b' }} />}
         {/* Logo section — aligns with sidebar width */}
         <div style={{
           width: '60px', background: '#120f0b', borderRight: '1px solid #2a2218',
