@@ -1,6 +1,11 @@
-﻿import React, { useState, useEffect, useCallback, useRef } from 'react';
+﻿import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { useT } from '../LanguageContext';
 import { SessionData, ActionItem, Utterance } from '../types/api';
+import { Pop, useSpring, useSpringSystem } from '../motion/react';
+import { SPRING_SOFT } from '../motion/spring';
+
+/** Width of the session list while a session is open beside it. */
+const LIST_OPEN_WIDTH = 300;
 
 function formatDate(ts: number, lang: string): string {
   const locale = lang === 'zh' ? 'zh-CN' : lang === 'ar' ? 'ar-SA' : lang === 'hi' ? 'hi-IN' : lang === 'es' ? 'es-ES' : lang === 'tr' ? 'tr-TR' : lang === 'fr' ? 'fr-FR' : lang === 'pt' ? 'pt-PT' : lang === 'de' ? 'de-DE' : 'en-US';
@@ -86,15 +91,49 @@ export default function HistoryView() {
   useEffect(() => {
     if (!contextMenu) return;
     const close = () => setContextMenu(null);
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setContextMenu(null); };
     window.addEventListener('click', close);
     window.addEventListener('contextmenu', close);
+    window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('click', close);
       window.removeEventListener('contextmenu', close);
+      window.removeEventListener('keydown', onKey);
     };
   }, [contextMenu]);
 
+  // The list column narrows to make room for the open session on a spring (large object: 90/14),
+  // instead of snapping from full width to 300px.
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const listSys = useSpringSystem((sys, settled) => {
+    if (!listRef.current) return;
+    const w = sys.value(listWidth);
+    listRef.current.style.width = settled && !selectedRef.current ? '100%' : `${Math.max(LIST_OPEN_WIDTH, w).toFixed(1)}px`;
+  });
+  const listWidth = useSpring(listSys, 0, SPRING_SOFT, 0.5);
+  const selectedRef = useRef<string | null>(null);
+  const listPlaced = useRef(false);
+
   const selectedSession = sessions.find(s => s.id === selected);
+  const hasDetail = !!selectedSession;
+  const lastContextMenu = useRef<{ x: number; y: number; session: SessionData } | null>(null);
+  // Kept during render so the menu opens at the click and keeps its place while it springs closed.
+  if (contextMenu) lastContextMenu.current = contextMenu;
+
+  useLayoutEffect(() => {
+    selectedRef.current = hasDetail ? 'open' : null;
+    const full = rootRef.current?.clientWidth ?? 0;
+    if (!listPlaced.current) {
+      listSys.jump(listWidth, hasDetail ? LIST_OPEN_WIDTH : full);
+      if (listRef.current) listRef.current.style.width = hasDetail ? `${LIST_OPEN_WIDTH}px` : '100%';
+      listPlaced.current = true;
+      return;
+    }
+    // Start from where the list really is (full width when closed), then spring to the new width.
+    if (hasDetail && listWidth.target !== LIST_OPEN_WIDTH) listSys.jump(listWidth, listRef.current?.getBoundingClientRect().width ?? full);
+    listSys.set(listWidth, hasDetail ? LIST_OPEN_WIDTH : full);
+  }, [hasDetail]);
 
   // Sync edit fields when selection changes
   useEffect(() => {
@@ -205,13 +244,17 @@ export default function HistoryView() {
   };
 
   return (
-    <div style={{ display: 'flex', height: '100%' }}>
-      {contextMenu && (
-        <div
+    <div ref={rootRef} style={{ display: 'flex', height: '100%', overflow: 'hidden' }}>
+      <Pop
+          open={!!contextMenu}
+          origin="0% 0%"
+          from={{ scale: 0.94, y: -4 }}
+          className="vn-pop"
+          role="menu"
           onClick={e => e.stopPropagation()}
           style={{
             position: 'fixed', zIndex: 1000,
-            top: contextMenu.y, left: contextMenu.x,
+            top: lastContextMenu.current?.y ?? 0, left: lastContextMenu.current?.x ?? 0,
             background: '#1c1814', border: '1px solid #2a2218',
             borderRadius: '8px', padding: '4px',
             boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
@@ -219,23 +262,24 @@ export default function HistoryView() {
           }}
         >
           <button
-            onClick={() => { setSelected(contextMenu.session.id); setContextMenu(null); }}
+            role="menuitem"
+            onClick={() => { if (lastContextMenu.current) setSelected(lastContextMenu.current.session.id); setContextMenu(null); }}
             style={ctxMenuItemStyle}
           >
-            Aç
+            {t.history.open}
           </button>
           <div style={{ height: '1px', background: '#2a2218', margin: '2px 0' }} />
           <button
-            onClick={() => { handleDelete(contextMenu.session.id); setContextMenu(null); }}
+            role="menuitem"
+            onClick={() => { if (lastContextMenu.current) handleDelete(lastContextMenu.current.session.id); setContextMenu(null); }}
             style={{ ...ctxMenuItemStyle, color: '#ef4444' }}
           >
             {t.history.delete}
           </button>
-        </div>
-      )}
+      </Pop>
       {/* List */}
-      <div style={{
-        width: selectedSession ? '300px' : '100%',
+      {/* Width is owned by the list spring (see listSys), never by React props. */}
+      <div ref={listRef} style={{
         borderRight: selectedSession ? '1px solid #222' : 'none',
         display: 'flex', flexDirection: 'column', flexShrink: 0,
       }}>
@@ -265,8 +309,11 @@ export default function HistoryView() {
           ) : sessions.map(s => {
             const summaryArr: string[] = (() => { try { return JSON.parse(s.summary || '[]'); } catch { return []; } })();
             return (
-              <div
+              <button
                 key={s.id}
+                type="button"
+                aria-pressed={selected === s.id}
+                data-press="off"
                 onClick={() => setSelected(s.id === selected ? null : s.id)}
                 onContextMenu={e => {
                   e.preventDefault();
@@ -274,27 +321,30 @@ export default function HistoryView() {
                   setContextMenu({ x: e.clientX, y: e.clientY, session: s });
                 }}
                 style={{
-                  padding: '16px 24px', borderBottom: '1px solid #2a2218',
+                  display: 'block', width: '100%', textAlign: 'left', font: 'inherit', color: 'inherit',
+                  border: 'none', borderBottom: '1px solid #2a2218',
+                  padding: '16px 24px',
                   cursor: 'pointer',
                   background: selected === s.id ? 'rgba(245,158,11,0.08)' : 'transparent',
                   borderLeft: selected === s.id ? '3px solid #f59e0b' : '3px solid transparent',
-                  transition: 'all 0.15s',
+                  transition: 'background-color 0.15s, border-color 0.15s',
+                  outlineOffset: '-2px',
                 }}
               >
-                <div style={{ fontSize: '14px', fontWeight: 600, marginBottom: '4px', color: selected === s.id ? '#fde68a' : '#e5e5e5' }}>
+                <span style={{ display: 'block', fontSize: '14px', fontWeight: 600, marginBottom: '4px', color: selected === s.id ? '#fde68a' : '#e5e5e5', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {s.title || t.history.untitled}
-                </div>
-                <div style={{ fontSize: '12px', color: '#444', display: 'flex', gap: '8px' }}>
+                </span>
+                <span style={{ fontSize: '12px', color: '#52525b', display: 'flex', gap: '8px' }}>
                   <span>{formatDate(s.created_at, lang)}</span>
                   <span>·</span>
                   <span>{formatDuration(s.duration_sec)}</span>
-                </div>
+                </span>
                 {summaryArr[0] && (
-                  <div style={{ fontSize: '12px', color: '#555', marginTop: '6px', lineHeight: '1.5' }}>
+                  <span style={{ display: 'block', fontSize: '12px', color: '#555', marginTop: '6px', lineHeight: '1.5' }}>
                     {summaryArr[0]}
-                  </div>
+                  </span>
                 )}
-              </div>
+              </button>
             );
           })}
         </div>
@@ -312,6 +362,7 @@ export default function HistoryView() {
         const audioSrc = `velnot://${selectedSession.id}`;
 
         return (
+          <Pop open key={selectedSession.id} from={{ scale: 1, x: 16, y: 0 }} style={{ flex: 1, minWidth: 0, display: 'flex' }}>
           <div style={{ flex: 1, overflowY: 'auto', padding: '28px', display: 'flex', flexDirection: 'column' }}>
             {/* Editable title */}
             <div style={{ marginBottom: '6px' }}>
@@ -460,7 +511,7 @@ export default function HistoryView() {
                     cursor: exporting ? 'not-allowed' : 'pointer', opacity: exporting ? 0.6 : 1,
                   }}
                 >
-                  {exporting ? '...' : 'İndir'}
+                  {exporting ? '...' : t.history.download}
                 </button>
               </div>
               {exportPath && (
@@ -508,6 +559,7 @@ export default function HistoryView() {
               </button>
             </div>
           </div>
+          </Pop>
         );
       })()}
     </div>
