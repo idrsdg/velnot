@@ -557,6 +557,21 @@
       .vn-stage .app-preview { transform: none; }
       .vn-aurora i { width: 320px; height: 320px; filter: blur(70px); }
     }
+    /* ══ Motion kit (motion.js): springs drive these; CSS keeps only colour transitions ══ */
+    .vn-motion .vn-stage .app-preview, .vn-motion .vn-chip { transition: none; }
+    .vn-motion .dl-modal { animation: none; }
+    .dl-modal-overlay.vn-closing { display: flex; pointer-events: none; }
+    .vn-motion .faq-answer, .vn-motion .faq-answer.open { max-height: none; height: 0; transition: background-color .25s, color .25s, border-color .25s; }
+    .vn-motion .faq-question .faq-icon, .vn-motion .faq-question.active .faq-icon { transition: none; }
+    .vn-motion #langMenu { will-change: transform, opacity; }
+    /* Hero mock: the app's record disc with its live level ring (signature) */
+    .vn-mrec { position: relative; width: 84px; height: 84px; margin: 0 auto 6px; display: grid; place-items: center; }
+    .vn-mrec-ring { position: absolute; left: 14px; top: 14px; width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(239,68,68,.9); opacity: .45; transform: scale(1.15); will-change: transform, opacity; }
+    .vn-mrec-disc { position: relative; width: 56px; height: 56px; border-radius: 50%; background: #ef4444; display: grid; place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 1px 2px rgba(0,0,0,.5), 0 12px 24px -12px rgba(239,68,68,.6); }
+    .vn-mrec-glyph { width: 15px; height: 15px; border-radius: 4px; background: #fff; }
+    .vn-mrec-label { text-align: center; font-size: 11px; font-weight: 600; color: #fca5a5; margin-bottom: 10px; }
+
     @media (prefers-reduced-motion: reduce) {
       .vn-aurora i, .vn-chip, .vn-chip-lines u, .app-preview .app-mini-line, .waveform .bar { animation: none !important; }
       .vn-js .rv { opacity: 1; } .vn-js .rv.in { animation: none; }
@@ -663,12 +678,10 @@
       </div>
       <div class="app-content">
         <div class="app-card">
-          <div class="waveform">
-            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
-          </div>
+          <div class="vn-mrec" aria-hidden="true"><span class="vn-mrec-ring"></span><span class="vn-mrec-disc"><span class="vn-mrec-glyph"></span></span></div>
+          <div class="vn-mrec-label" data-i18n="mock.stop">⏹ Durdur & Özetle</div>
           <div class="app-timer">24:17</div>
-          <div class="app-status" data-i18n="mock.status">⏺ Kayıt yapılıyor...</div>
-          <button class="app-stop-btn" data-i18n="mock.stop">⏹ Durdur & Özetle</button>
+          <div class="app-status" style="margin-bottom:0" data-i18n="mock.status">⏺ Kayıt yapılıyor...</div>
         </div>
         <div class="app-results">
           <div class="app-mini-card">
@@ -1827,7 +1840,7 @@
     localStorage.setItem('sna-lang', code);
     var lang = LANGS.find(function(l) { return l.code === code; });
     document.getElementById('langBtn').textContent = lang ? (lang.flag + ' ' + code.toUpperCase()) : '🌐';
-    document.getElementById('langMenu').style.display = 'none';
+    if (window.vnLangMenu) vnLangMenu.close(); else document.getElementById('langMenu').style.display = 'none';
     document.documentElement.setAttribute('lang', code);
     document.documentElement.setAttribute('dir', code === 'ar' ? 'rtl' : 'ltr');
     document.querySelectorAll('[data-i18n]').forEach(function(el) {
@@ -1852,11 +1865,11 @@
     document.getElementById('langBtn').addEventListener('click', function(e) {
       e.stopPropagation();
       var m = document.getElementById('langMenu');
-      m.style.display = m.style.display === 'block' ? 'none' : 'block';
+      if (window.vnLangMenu) vnLangMenu.toggle(); else m.style.display = m.style.display === 'block' ? 'none' : 'block';
     });
 
     document.addEventListener('click', function() {
-      document.getElementById('langMenu').style.display = 'none';
+      if (window.vnLangMenu) vnLangMenu.close(); else document.getElementById('langMenu').style.display = 'none';
     });
 
     var saved = localStorage.getItem('sna-lang');
@@ -1897,27 +1910,13 @@
     if (!c) return; var r = c.getBoundingClientRect();
     c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, { passive: true });
-  // Maket: imleçle hafif 3B eğilme + yüzen etiketlerde paralaks
-  var stage = document.getElementById('vnStage');
-  if (stage && fine) {
-    var hero = stage.closest('.hero'), chips = stage.querySelectorAll('.vn-chip'), raf = 0, tx = 0, ty = 0;
-    function apply() { raf = 0;
-      stage.style.setProperty('--ry', (tx * 7).toFixed(2) + 'deg'); stage.style.setProperty('--rx', (6 - ty * 5).toFixed(2) + 'deg');
-      chips.forEach(function (c, i) { var k = 14 + i * 7; c.style.setProperty('--px', (tx * k).toFixed(1)); c.style.setProperty('--py', (ty * k).toFixed(1)); });
-    }
-    hero.addEventListener('pointermove', function (e) {
-      var r = stage.getBoundingClientRect();
-      tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
-      ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
-      if (!raf) raf = requestAnimationFrame(apply);
-    }, { passive: true });
-    hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(apply); });
-  }
+  // Maket eğilmesi ve paralaks: motion.js (yay ile).
   // Kayıt sayacı gerçekten işlesin
   var timer = document.querySelector('.app-preview .app-timer');
   if (timer) { var sec = 24 * 60 + 17; setInterval(function () { if (document.hidden) return; sec++;
     timer.textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); }, 1000); }
 })();
 </script>
+<script src="/motion.js" defer></script>
 </body>
 </html>
