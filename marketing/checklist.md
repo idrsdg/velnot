@@ -108,7 +108,7 @@ Key features:
 - Backup & restore
 - Works with any meeting software
 
-Pricing: Free tier (3 sessions) · $10.99/mo · $89.99/yr · $219 lifetime
+Pricing: Free (2 meeting transcriptions per day)
 
 ### Kategoriler:
 Productivity, Meeting Tools, AI Tools, Transcription, Note Taking
