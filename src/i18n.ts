@@ -22,7 +22,7 @@ export const translations = {
     nav: { record: 'Kayıt', history: 'Geçmiş', settings: 'Ayarlar', language: 'Dil' },
     record: {
       title: 'Transkripsiyon',
-      subtitle: 'Toplantını sessizce yazıya dök',
+      subtitle: 'Toplantılarını yazıya dök ve özetle',
       start: '⏺  Kaydı Başlat',
       stop: '⏹  Durdur & Transkribe Et',
       processing: '⏳  İşleniyor...',
@@ -142,7 +142,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 Hoş geldin! Lisansını aktive et ve ilk toplantını kaydet.',
       tourWelcomeTitle: "Velnot'a Hoş Geldin!",
-      tourWelcomeDesc: 'Toplantılarını sessizce kaydet ve yapay zeka ile saniyeler içinde özetle.',
+      tourWelcomeDesc: 'Toplantılarını kaydet, yapay zeka ile saniyeler içinde yazıya dök ve özetle.',
       tourStep1Title: 'Toplantını Kaydet',
       tourStep1Desc: 'Mikrofon veya sistem sesini yakala. Whisper AI otomatik olarak metne dönüştürür.',
       tourStep2Title: '3 Farklı AI Modu',
@@ -173,7 +173,7 @@ export const translations = {
   en: {
     nav: { record: 'Record', history: 'History', settings: 'Settings', language: 'Language' },
     record: {
-      title: 'Transcription', subtitle: 'Silently transcribe your meetings',
+      title: 'Transcription', subtitle: 'Transcribe and summarize your meetings',
       start: '⏺  Start Recording', stop: '⏹  Stop & Transcribe',
       processing: '⏳  Processing...', newRecord: '↩  New Recording',
       trialEnded: 'Trial ended', getLicense: 'Get License →',
@@ -269,7 +269,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 Welcome! Start by activating your license.',
       tourWelcomeTitle: 'Welcome to Velnot!',
-      tourWelcomeDesc: 'Silently record your meetings and summarize them with AI in seconds.',
+      tourWelcomeDesc: 'Record your meetings, then transcribe and summarize them with AI in seconds.',
       tourStep1Title: 'Record Your Meetings',
       tourStep1Desc: 'Capture your microphone or system audio. Whisper AI transcribes it automatically.',
       tourStep2Title: '3 AI Processing Modes',
@@ -300,7 +300,7 @@ export const translations = {
   es: {
     nav: { record: 'Grabar', history: 'Historial', settings: 'Ajustes', language: 'Idioma' },
     record: {
-      title: 'Transcripción', subtitle: 'Transcribe tus reuniones en silencio',
+      title: 'Transcripción', subtitle: 'Transcribe y resume tus reuniones',
       start: '⏺  Iniciar Grabación', stop: '⏹  Detener y Transcribir',
       processing: '⏳  Procesando...', newRecord: '↩  Nueva Grabación',
       trialEnded: 'Prueba terminada', getLicense: 'Obtener Licencia →',
@@ -396,7 +396,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 ¡Bienvenido! Comienza activando tu licencia.',
       tourWelcomeTitle: '¡Bienvenido a Velnot!',
-      tourWelcomeDesc: 'Graba tus reuniones en silencio y resúmelas con IA en segundos.',
+      tourWelcomeDesc: 'Graba tus reuniones y transcríbelas y resúmelas con IA en segundos.',
       tourStep1Title: 'Graba tus Reuniones',
       tourStep1Desc: 'Captura tu micrófono o el audio del sistema. Whisper AI transcribe automáticamente.',
       tourStep2Title: '3 Modos de Procesamiento IA',
@@ -427,7 +427,7 @@ export const translations = {
   zh: {
     nav: { record: '录音', history: '历史', settings: '设置', language: '语言' },
     record: {
-      title: '转录', subtitle: '静默转录您的会议',
+      title: '转录', subtitle: '转录并总结您的会议',
       start: '⏺  开始录音', stop: '⏹  停止并转录',
       processing: '⏳  处理中...', newRecord: '↩  新录音',
       trialEnded: '试用已结束', getLicense: '获取许可证 →',
@@ -523,7 +523,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 欢迎！请先激活您的许可证以开始使用。',
       tourWelcomeTitle: '欢迎使用 Velnot！',
-      tourWelcomeDesc: '静默录制您的会议，使用 AI 在几秒内生成摘要。',
+      tourWelcomeDesc: '录制您的会议，使用 AI 在几秒内完成转录和摘要。',
       tourStep1Title: '录制您的会议',
       tourStep1Desc: '捕获麦克风或系统音频，Whisper AI 自动将其转录为文字。',
       tourStep2Title: '3 种 AI 处理模式',
@@ -554,7 +554,7 @@ export const translations = {
   ar: {
     nav: { record: 'تسجيل', history: 'السجل', settings: 'الإعدادات', language: 'اللغة' },
     record: {
-      title: 'النسخ', subtitle: 'انسخ اجتماعاتك بهدوء',
+      title: 'النسخ', subtitle: 'انسخ اجتماعاتك ولخّصها',
       start: '⏺  بدء التسجيل', stop: '⏹  إيقاف والنسخ',
       processing: '⏳  جارٍ المعالجة...', newRecord: '↩  تسجيل جديد',
       trialEnded: 'انتهت الفترة التجريبية', getLicense: 'الحصول على ترخيص →',
@@ -650,7 +650,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 مرحبًا! ابدأ بتفعيل ترخيصك.',
       tourWelcomeTitle: '!مرحبًا بك في Velnot',
-      tourWelcomeDesc: 'سجّل اجتماعاتك بصمت ولخّصها بالذكاء الاصطناعي في ثوانٍ.',
+      tourWelcomeDesc: 'سجّل اجتماعاتك وحوّلها إلى نص وملخّص بالذكاء الاصطناعي في ثوانٍ.',
       tourStep1Title: 'سجّل اجتماعاتك',
       tourStep1Desc: '.التقط صوت الميكروفون أو النظام. يقوم Whisper AI بالنسخ تلقائيًا',
       tourStep2Title: '3 أوضاع معالجة بالذكاء الاصطناعي',
@@ -681,7 +681,7 @@ export const translations = {
   hi: {
     nav: { record: 'रिकॉर्ड', history: 'इतिहास', settings: 'सेटिंग्स', language: 'भाषा' },
     record: {
-      title: 'ट्रांस्क्रिप्शन', subtitle: 'अपनी मीटिंग्स को चुपचाप ट्रांस्क्राइब करें',
+      title: 'ट्रांस्क्रिप्शन', subtitle: 'अपनी मीटिंग्स को ट्रांस्क्राइब करें और सारांश पाएं',
       start: '⏺  रिकॉर्डिंग शुरू करें', stop: '⏹  रोकें और ट्रांस्क्राइब करें',
       processing: '⏳  प्रोसेसिंग...', newRecord: '↩  नई रिकॉर्डिंग',
       trialEnded: 'ट्रायल समाप्त', getLicense: 'लाइसेंस लें →',
@@ -777,7 +777,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 स्वागत है! अपना लाइसेंस सक्रिय करके शुरू करें।',
       tourWelcomeTitle: 'Velnot में आपका स्वागत है!',
-      tourWelcomeDesc: 'अपनी मीटिंग चुपचाप रिकॉर्ड करें और AI से सेकंडों में सारांश पाएं।',
+      tourWelcomeDesc: 'अपनी मीटिंग रिकॉर्ड करें और AI से सेकंडों में ट्रांसक्रिप्ट और सारांश पाएं।',
       tourStep1Title: 'अपनी मीटिंग रिकॉर्ड करें',
       tourStep1Desc: 'माइक्रोफ़ोन या सिस्टम ऑडियो कैप्चर करें। Whisper AI स्वचालित रूप से ट्रांस्क्राइब करता है।',
       tourStep2Title: '3 AI प्रोसेसिंग मोड',
@@ -808,7 +808,7 @@ export const translations = {
   fr: {
     nav: { record: 'Enregistrer', history: 'Historique', settings: 'Paramètres', language: 'Langue' },
     record: {
-      title: 'Transcription', subtitle: 'Transcrivez vos réunions en silence',
+      title: 'Transcription', subtitle: 'Transcrivez et résumez vos réunions',
       start: '⏺  Démarrer', stop: '⏹  Arrêter et Transcrire',
       processing: '⏳  Traitement...', newRecord: '↩  Nouvel Enregistrement',
       trialEnded: 'Essai terminé', getLicense: 'Obtenir une Licence →',
@@ -904,7 +904,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 Bienvenue ! Commencez par activer votre licence.',
       tourWelcomeTitle: 'Bienvenue sur Velnot !',
-      tourWelcomeDesc: 'Enregistrez vos réunions discrètement et résumez-les avec l\'IA en quelques secondes.',
+      tourWelcomeDesc: 'Enregistrez vos réunions, puis transcrivez-les et résumez-les avec l\'IA en quelques secondes.',
       tourStep1Title: 'Enregistrez vos Réunions',
       tourStep1Desc: 'Capturez votre microphone ou l\'audio système. Whisper AI transcrit automatiquement.',
       tourStep2Title: '3 Modes de Traitement IA',
@@ -935,7 +935,7 @@ export const translations = {
   pt: {
     nav: { record: 'Gravar', history: 'Histórico', settings: 'Configurações', language: 'Idioma' },
     record: {
-      title: 'Transcrição', subtitle: 'Transcreva suas reuniões silenciosamente',
+      title: 'Transcrição', subtitle: 'Transcreva e resuma suas reuniões',
       start: '⏺  Iniciar Gravação', stop: '⏹  Parar e Transcrever',
       processing: '⏳  Processando...', newRecord: '↩  Nova Gravação',
       trialEnded: 'Período de teste encerrado', getLicense: 'Obter Licença →',
@@ -1031,7 +1031,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 Bem-vindo! Comece ativando sua licença.',
       tourWelcomeTitle: 'Bem-vindo ao Velnot!',
-      tourWelcomeDesc: 'Grave suas reuniões silenciosamente e resuma com IA em segundos.',
+      tourWelcomeDesc: 'Grave suas reuniões e transcreva e resuma com IA em segundos.',
       tourStep1Title: 'Grave suas Reuniões',
       tourStep1Desc: 'Capture seu microfone ou áudio do sistema. Whisper AI transcreve automaticamente.',
       tourStep2Title: '3 Modos de Processamento IA',
@@ -1062,7 +1062,7 @@ export const translations = {
   de: {
     nav: { record: 'Aufnehmen', history: 'Verlauf', settings: 'Einstellungen', language: 'Sprache' },
     record: {
-      title: 'Transkription', subtitle: 'Transkribieren Sie Ihre Meetings lautlos',
+      title: 'Transkription', subtitle: 'Meetings transkribieren und zusammenfassen',
       start: '⏺  Aufnahme starten', stop: '⏹  Stoppen & Transkribieren',
       processing: '⏳  Verarbeitung...', newRecord: '↩  Neue Aufnahme',
       trialEnded: 'Testphase beendet', getLicense: 'Lizenz erhalten →',
@@ -1158,7 +1158,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 Willkommen! Aktivieren Sie zuerst Ihre Lizenz.',
       tourWelcomeTitle: 'Willkommen bei Velnot!',
-      tourWelcomeDesc: 'Nehmen Sie Ihre Meetings still auf und fassen Sie sie mit KI in Sekunden zusammen.',
+      tourWelcomeDesc: 'Nehmen Sie Ihre Meetings auf, transkribieren und fassen Sie sie mit KI in Sekunden zusammen.',
       tourStep1Title: 'Ihre Meetings Aufnehmen',
       tourStep1Desc: 'Erfassen Sie Ihr Mikrofon oder den Systemton. Whisper AI transkribiert automatisch.',
       tourStep2Title: '3 KI-Verarbeitungsmodi',
@@ -1188,7 +1188,7 @@ export const translations = {
   ru: {
     nav: { record: 'Запись', history: 'История', settings: 'Настройки', language: 'Язык' },
     record: {
-      title: 'Транскрипция', subtitle: 'Тихая транскрипция ваших встреч',
+      title: 'Транскрипция', subtitle: 'Транскрипция и резюме ваших встреч',
       start: '⏺  Начать запись', stop: '⏹  Остановить и транскрибировать',
       processing: '⏳  Обработка...', newRecord: '↩  Новая запись',
       trialEnded: 'Пробный период завершён', getLicense: 'Получить лицензию →',
@@ -1284,7 +1284,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 Добро пожаловать! Начните с активации лицензии.',
       tourWelcomeTitle: 'Добро пожаловать в Velnot!',
-      tourWelcomeDesc: 'Тихо записывайте встречи и суммируйте их с ИИ за секунды.',
+      tourWelcomeDesc: 'Записывайте встречи и получайте транскрипт и резюме от ИИ за секунды.',
       tourStep1Title: 'Записывайте встречи',
       tourStep1Desc: 'Захватите микрофон или системный звук. Whisper AI транскрибирует автоматически.',
       tourStep2Title: '3 режима обработки ИИ',
@@ -1315,7 +1315,7 @@ export const translations = {
   ja: {
     nav: { record: '録音', history: '履歴', settings: '設定', language: '言語' },
     record: {
-      title: '文字起こし', subtitle: '会議を静かに文字起こし',
+      title: '文字起こし', subtitle: '会議を文字起こしして要約',
       start: '⏺  録音開始', stop: '⏹  停止して文字起こし',
       processing: '⏳  処理中...', newRecord: '↩  新しい録音',
       trialEnded: 'トライアル終了', getLicense: 'ライセンスを取得 →',
@@ -1411,7 +1411,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 ようこそ！まずライセンスを有効化してください。',
       tourWelcomeTitle: 'Velnotへようこそ！',
-      tourWelcomeDesc: '会議を静かに録音し、AIで数秒で要約します。',
+      tourWelcomeDesc: '会議を録音し、AIで数秒で文字起こしと要約を作成します。',
       tourStep1Title: '会議を録音する',
       tourStep1Desc: 'マイクまたはシステム音声をキャプチャします。Whisper AIが自動的に文字起こしします。',
       tourStep2Title: '3つのAI処理モード',
@@ -1442,7 +1442,7 @@ export const translations = {
   id: {
     nav: { record: 'Rekam', history: 'Riwayat', settings: 'Pengaturan', language: 'Bahasa' },
     record: {
-      title: 'Transkripsi', subtitle: 'Transkripsi rapat Anda secara diam-diam',
+      title: 'Transkripsi', subtitle: 'Transkripsi dan ringkas rapat Anda',
       start: '⏺  Mulai Rekam', stop: '⏹  Berhenti & Transkripsi',
       processing: '⏳  Memproses...', newRecord: '↩  Rekaman Baru',
       trialEnded: 'Uji coba berakhir', getLicense: 'Dapatkan Lisensi →',
@@ -1538,7 +1538,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 Selamat datang! Mulai dengan mengaktifkan lisensi Anda.',
       tourWelcomeTitle: 'Selamat Datang di Velnot!',
-      tourWelcomeDesc: 'Rekam rapat Anda secara diam-diam dan ringkas dengan AI dalam hitungan detik.',
+      tourWelcomeDesc: 'Rekam rapat Anda, lalu transkripsi dan ringkas dengan AI dalam hitungan detik.',
       tourStep1Title: 'Rekam Rapat Anda',
       tourStep1Desc: 'Tangkap mikrofon atau audio sistem. Whisper AI mentranskripsikan secara otomatis.',
       tourStep2Title: '3 Mode Pemrosesan AI',
@@ -1569,7 +1569,7 @@ export const translations = {
   ko: {
     nav: { record: '녹음', history: '기록', settings: '설정', language: '언어' },
     record: {
-      title: '전사', subtitle: '회의를 조용히 전사하세요',
+      title: '전사', subtitle: '회의를 전사하고 요약하세요',
       start: '⏺  녹음 시작', stop: '⏹  중지 및 전사',
       processing: '⏳  처리 중...', newRecord: '↩  새 녹음',
       trialEnded: '체험 종료', getLicense: '라이선스 구매 →',
@@ -1665,7 +1665,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 환영합니다! 라이선스를 활성화하여 시작하세요.',
       tourWelcomeTitle: 'Velnot에 오신 것을 환영합니다!',
-      tourWelcomeDesc: '회의를 조용히 녹음하고 AI로 몇 초 안에 요약하세요.',
+      tourWelcomeDesc: '회의를 녹음하고 AI로 몇 초 안에 전사하고 요약하세요.',
       tourStep1Title: '회의 녹음',
       tourStep1Desc: '마이크 또는 시스템 오디오를 캡처하세요. Whisper AI가 자동으로 전사합니다.',
       tourStep2Title: '3가지 AI 처리 모드',
@@ -1696,7 +1696,7 @@ export const translations = {
   bn: {
     nav: { record: 'রেকর্ড', history: 'ইতিহাস', settings: 'সেটিংস', language: 'ভাষা' },
     record: {
-      title: 'ট্রান্সক্রিপশন', subtitle: 'আপনার মিটিং নীরবে ট্রান্সক্রাইব করুন',
+      title: 'ট্রান্সক্রিপশন', subtitle: 'আপনার মিটিং ট্রান্সক্রাইব ও সারসংক্ষেপ করুন',
       start: '⏺  রেকর্ড শুরু করুন', stop: '⏹  থামুন এবং ট্রান্সক্রাইব করুন',
       processing: '⏳  প্রক্রিয়াকরণ...', newRecord: '↩  নতুন রেকর্ডিং',
       trialEnded: 'ট্রায়াল শেষ হয়েছে', getLicense: 'লাইসেন্স পান →',
@@ -1792,7 +1792,7 @@ export const translations = {
     onboarding: {
       welcome: '👋 স্বাগতম! আপনার লাইসেন্স সক্রিয় করে শুরু করুন।',
       tourWelcomeTitle: 'Velnot-এ স্বাগতম!',
-      tourWelcomeDesc: 'নীরবে মিটিং রেকর্ড করুন এবং AI দিয়ে সেকেন্ডের মধ্যে সারসংক্ষেপ করুন।',
+      tourWelcomeDesc: 'মিটিং রেকর্ড করুন এবং AI দিয়ে সেকেন্ডের মধ্যে ট্রান্সক্রিপ্ট ও সারসংক্ষেপ পান।',
       tourStep1Title: 'আপনার মিটিং রেকর্ড করুন',
       tourStep1Desc: 'মাইক্রোফোন বা সিস্টেম অডিও ক্যাপচার করুন। Whisper AI স্বয়ংক্রিয়ভাবে ট্রান্সক্রাইব করে।',
       tourStep2Title: '৩টি AI প্রক্রিয়াকরণ মোড',
