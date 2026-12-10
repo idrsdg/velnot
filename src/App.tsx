@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import RecordingView from './views/RecordingView';
 import HistoryView from './views/HistoryView';
 import SettingsView from './views/SettingsView';
@@ -6,6 +6,7 @@ import LicenseView from './views/LicenseView';
 import OnboardingModal from './views/OnboardingModal';
 import { LanguageProvider, useT } from './LanguageContext';
 import { LANGUAGES, Lang } from './i18n';
+import { Pop, Reveal, useSpring, useSpringSystem } from './motion/react';
 
 type View = 'recording' | 'history' | 'settings' | 'license';
 
@@ -51,8 +52,10 @@ function AppInner() {
   useEffect(() => {
     if (!showLangMenu) return;
     const handler = () => setShowLangMenu(false);
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowLangMenu(false); };
     window.addEventListener('click', handler);
-    return () => window.removeEventListener('click', handler);
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('click', handler); window.removeEventListener('keydown', onKey); };
   }, [showLangMenu]);
 
   const isTrial = licenseStatus?.type === 'trial';
@@ -63,6 +66,12 @@ function AppInner() {
   };
 
   const isMac = navigator.userAgent.includes('Mac');
+  const asideRef = useRef<HTMLElement | null>(null);
+  const navRefs = {
+    recording: useRef<HTMLButtonElement | null>(null),
+    history: useRef<HTMLButtonElement | null>(null),
+    settings: useRef<HTMLButtonElement | null>(null),
+  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: '#0d0b08', color: '#fafafa' }}>
@@ -107,13 +116,13 @@ function AppInner() {
       {/* Sidebar + Main */}
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
       {/* Sidebar */}
-      <aside style={{
+      <aside ref={asideRef} style={{
         width: '60px', background: '#120f0b', borderRight: '1px solid #2a2218',
         display: 'flex', flexDirection: 'column', alignItems: 'center',
-        padding: '16px 0', gap: '6px', flexShrink: 0,
+        padding: '16px 0', gap: '6px', flexShrink: 0, position: 'relative',
       }}>
-        <NavBtn icon="🎙️" label={t.nav.record} active={activeView === 'recording'} onClick={() => setActiveView('recording')} />
-        <NavBtn icon="📑" label={t.nav.history} active={activeView === 'history'} onClick={() => setActiveView('history')} />
+        <NavBtn btnRef={navRefs.recording} icon="🎙️" label={t.nav.record} active={activeView === 'recording'} onClick={() => setActiveView('recording')} />
+        <NavBtn btnRef={navRefs.history} icon="📑" label={t.nav.history} active={activeView === 'history'} onClick={() => setActiveView('history')} />
 
         <div style={{ flex: 1 }} />
 
@@ -128,16 +137,23 @@ function AppInner() {
               color: showLangMenu ? '#fff' : '#71717a',
               fontSize: '18px', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              transition: 'all 0.15s',
+              transition: 'background-color 0.15s, color 0.15s',
+              position: 'relative', zIndex: 1,
             }}
+            aria-expanded={showLangMenu}
+            aria-haspopup="menu"
           >
             🌐
           </button>
 
-          {showLangMenu && (
-            <div
-              onClick={e => e.stopPropagation()}
-              style={{
+          <Pop
+            open={showLangMenu}
+            origin="0% 100%"
+            from={{ scale: 0.94, x: -6, y: 0 }}
+            className="vn-pop"
+            role="menu"
+            onClick={e => e.stopPropagation()}
+            style={{
                 position: 'absolute', bottom: '0', left: '52px',
                 background: '#120f0b', border: '1px solid #2a2218', borderRadius: '10px',
                 padding: '6px', minWidth: '148px', zIndex: 100,
@@ -147,6 +163,8 @@ function AppInner() {
               {LANGUAGES.map(l => (
                 <button
                   key={l.code}
+                  role="menuitemradio"
+                  aria-checked={lang === l.code}
                   onClick={() => { setLang(l.code as Lang); setShowLangMenu(false); }}
                   style={{
                     display: 'flex', alignItems: 'center', gap: '8px',
@@ -160,15 +178,17 @@ function AppInner() {
                   <span>{l.label}</span>
                 </button>
               ))}
-            </div>
-          )}
+          </Pop>
         </div>
 
-        <NavBtn icon="⚙️" label={t.nav.settings} active={activeView === 'settings'} onClick={() => setActiveView('settings')} />
+        <NavBtn btnRef={navRefs.settings} icon="⚙️" label={t.nav.settings} active={activeView === 'settings'} onClick={() => setActiveView('settings')} />
+        {/* Last child on purpose: its layout effect measures the buttons, whose refs attach in tree order. */}
+        <NavIndicator container={asideRef} target={activeView === 'license' ? null : navRefs[activeView]} />
       </aside>
 
       {/* Main content */}
       <main style={{ flex: 1, overflow: 'auto' }}>
+        <Reveal key={activeView} y={6} style={{ height: '100%' }}>
         {activeView === 'recording' && (
           <RecordingView licenseStatus={licenseStatus} onSessionSaved={refreshLicense} onGetLicense={() => setActiveView('license')} />
         )}
@@ -177,6 +197,7 @@ function AppInner() {
         {activeView === 'license' && (
           <LicenseView onActivated={() => { refreshLicense(); setActiveView('recording'); }} />
         )}
+        </Reveal>
       </main>
       </div>
     </div>
@@ -191,23 +212,78 @@ export default function App() {
   );
 }
 
-function NavBtn({ icon, label, active, onClick }: {
+function NavBtn({ icon, label, active, onClick, btnRef }: {
   icon: string; label: string; active: boolean; onClick: () => void;
+  btnRef?: React.MutableRefObject<HTMLButtonElement | null>;
 }) {
   return (
     <button
+      ref={btnRef}
       onClick={onClick}
       title={label}
+      aria-label={label}
+      aria-current={active ? 'page' : undefined}
       style={{
         width: '44px', height: '44px', borderRadius: '10px', border: 'none',
-        background: active ? 'linear-gradient(135deg, #f59e0b, #fb923c)' : 'transparent',
+        // The active background is the travelling NavIndicator behind the buttons.
+        background: 'transparent',
         color: active ? '#fff' : '#71717a',
         fontSize: '20px', cursor: 'pointer',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        transition: 'all 0.15s',
+        transition: 'color 0.15s',
+        position: 'relative', zIndex: 1,
       }}
     >
       {icon}
     </button>
+  );
+}
+
+/**
+ * The active-view highlight: one pill that travels between the nav buttons on a spring (the same node
+ * moves; it never blinks off one button and on at another). Fades out when no nav item is active.
+ */
+function NavIndicator({ container, target }: {
+  container: React.MutableRefObject<HTMLElement | null>;
+  target: React.MutableRefObject<HTMLButtonElement | null> | null;
+}) {
+  const el = useRef<HTMLDivElement | null>(null);
+  const placed = useRef(false);
+  const sys = useSpringSystem((s) => {
+    if (!el.current) return;
+    el.current.style.transform = `translate3d(0, ${s.value(y).toFixed(2)}px, 0)`;
+    el.current.style.opacity = Math.max(0, Math.min(1, s.value(shown))).toFixed(3);
+  });
+  const y = useSpring(sys, 0);
+  const shown = useSpring(sys, 0);
+
+  const measure = () => (target?.current ? target.current.offsetTop : null);
+
+  useLayoutEffect(() => {
+    const top = measure();
+    if (top == null) { sys.set(shown, 0); return; }
+    if (!placed.current) { sys.jump(y, top); sys.jump(shown, 1); placed.current = true; }
+    else { sys.set(y, top); sys.set(shown, 1); }
+  }, [target]);
+
+  useEffect(() => {
+    const c = container.current;
+    if (!c || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => { const top = measure(); if (top != null) sys.jump(y, top); });
+    ro.observe(c);
+    return () => ro.disconnect();
+  });
+
+  return (
+    <div
+      ref={el}
+      aria-hidden="true"
+      style={{
+        position: 'absolute', left: '8px', top: 0, width: '44px', height: '44px', borderRadius: '10px',
+        background: 'linear-gradient(135deg, #f59e0b, #fb923c)',
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), 0 6px 16px -8px rgba(245,158,11,0.7)',
+        opacity: 0, pointerEvents: 'none', zIndex: 0,
+      }}
+    />
   );
 }
