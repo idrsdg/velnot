@@ -160,6 +160,10 @@ export default function HistoryView() {
     if (!selectedSession) return;
 
     // Rebuild transcript from utterances with renamed speaker labels
+    const utterances: Utterance[] = (() => {
+      try { return selectedSession.utterances ? JSON.parse(selectedSession.utterances) : []; }
+      catch { return []; }
+    })();
     let newTranscript = editTranscript;
     if (utterances.length > 0) {
       newTranscript = utterances.map(u => {
