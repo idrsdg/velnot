@@ -1,5 +1,7 @@
 ﻿import React, { useState, useEffect, useRef } from 'react';
 import { useT } from '../LanguageContext';
+import Toggle from '../motion/Toggle';
+import { Pop, Reveal, useSpring, useSpringSystem } from '../motion/react';
 
 interface LicenseStatus {
   type: string;
@@ -73,51 +75,28 @@ export default function SettingsView({ onSaved, licenseStatus, onGetLicense }: {
 
       {/* Windows startup */}
       <SettingCard title={t.settings.startup?.title ?? 'Launch at Startup'} desc={t.settings.startup?.desc ?? 'Automatically start Velnot when your computer boots.'}>
-        <div
-          onClick={() => {
-            const next = !startupEnabled;
+        <Toggle
+          checked={startupEnabled}
+          label={t.settings.startup?.title ?? 'Launch at Startup'}
+          onChange={next => {
             setStartupEnabled(next);
             (window.api as any).setStartup?.(next);
           }}
-          style={{
-            width: '44px', height: '24px', borderRadius: '12px',
-            background: startupEnabled ? '#f59e0b' : '#333',
-            cursor: 'pointer', position: 'relative', transition: 'background 0.2s',
-          }}
-        >
-          <div style={{
-            position: 'absolute', top: '3px',
-            left: startupEnabled ? '23px' : '3px',
-            width: '18px', height: '18px', borderRadius: '9px',
-            background: '#fff', transition: 'left 0.2s',
-          }} />
-        </div>
+        />
       </SettingCard>
 
       {/* Auto delete */}
       <SettingCard title={t.settings.autoDelete.title} desc={t.settings.autoDelete.desc}>
-        <div
-          onClick={() => setAutoDelete(!autoDelete)}
-          style={{
-            width: '44px', height: '24px', borderRadius: '12px',
-            background: autoDelete ? '#f59e0b' : '#333',
-            cursor: 'pointer', position: 'relative', transition: 'background 0.2s',
-          }}
-        >
-          <div style={{
-            position: 'absolute', top: '3px',
-            left: autoDelete ? '23px' : '3px',
-            width: '18px', height: '18px', borderRadius: '9px',
-            background: '#fff', transition: 'left 0.2s',
-          }} />
-        </div>
+        <Toggle checked={autoDelete} label={t.settings.autoDelete.title} onChange={setAutoDelete} />
       </SettingCard>
 
       {/* Error */}
       {status === 'error' && (
-        <div style={{ padding: '10px 14px', borderRadius: '8px', background: '#1a0a0a', border: '1px solid #3a1a1a', color: '#f87171', fontSize: '13px', marginBottom: '12px' }}>
-          {errorMsg}
-        </div>
+        <Reveal y={-4}>
+          <div role="alert" style={{ padding: '10px 14px', borderRadius: '8px', background: '#1a0a0a', border: '1px solid #3a1a1a', color: '#f87171', fontSize: '13px', marginBottom: '12px' }}>
+            {errorMsg}
+          </div>
+        </Reveal>
       )}
 
       {/* Save */}
@@ -192,9 +171,7 @@ function UsageCard({ usage, t, onGetLicense, licenseStatus }: { usage: UsageInfo
 
       {!isUnlimited && (
         <>
-          <div style={{ height: '6px', borderRadius: '3px', background: '#1e1e1e', overflow: 'hidden', marginBottom: '12px' }}>
-            <div style={{ height: '100%', width: `${pct}%`, background: barColor, borderRadius: '3px', transition: 'width 0.4s' }} />
-          </div>
+          <UsageBar pct={pct} color={barColor} />
           <div style={{ fontSize: '12px', color: '#555', marginBottom: showUpgrade ? '12px' : '0' }}>
             {usage.used} {t.settings.usage?.recordsUsed ?? 'sessions used'}
           </div>
@@ -407,7 +384,7 @@ function AccountSection({ t }: { t: any }) {
           </div>
         </>
       ) : state === 'sent' ? (
-        <div style={{ fontSize: '13px', color: '#fde68a', lineHeight: '1.6' }}>{at.checkEmail}</div>
+        <Reveal y={-4}><div role="status" style={{ fontSize: '13px', color: '#fde68a', lineHeight: '1.6' }}>{at.checkEmail}</div></Reveal>
       ) : (
         <>
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -473,14 +450,18 @@ function LangDropdown({ value, onChange }: { value: string; onChange: (v: string
     const handler = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('mousedown', handler); document.removeEventListener('keydown', onKey); };
   }, [open]);
 
   return (
     <div ref={ref} style={{ position: 'relative', display: 'inline-block' }}>
       <button
         onClick={() => setOpen(v => !v)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
         style={{
           display: 'flex', alignItems: 'center', gap: '8px',
           padding: '8px 12px', borderRadius: '8px',
@@ -497,16 +478,18 @@ function LangDropdown({ value, onChange }: { value: string; onChange: (v: string
         <span style={{ color: '#555', fontSize: '10px', marginLeft: '4px' }}>▼</span>
       </button>
 
-      {open && (
-        <div style={{
+      <Pop open={open} origin="0% 0%" from={{ scale: 0.96, y: -6 }} className="vn-pop" role="listbox" style={{
           position: 'absolute', top: 'calc(100% + 4px)', left: 0,
           background: '#120f0b', border: '1px solid #2a2218', borderRadius: '10px',
           padding: '4px', minWidth: '160px', zIndex: 200,
           boxShadow: '0 8px 24px rgba(0,0,0,0.7)',
+          maxHeight: '320px', overflowY: 'auto',
         }}>
           {LANG_OPTIONS.map(opt => (
             <button
               key={opt.value}
+              role="option"
+              aria-selected={opt.value === value}
               onClick={() => { onChange(opt.value); setOpen(false); }}
               style={{
                 display: 'flex', alignItems: 'center', gap: '8px',
@@ -521,8 +504,22 @@ function LangDropdown({ value, onChange }: { value: string; onChange: (v: string
               {opt.value === value && <span style={{ marginLeft: 'auto', color: '#f59e0b', fontSize: '11px' }}>✓</span>}
             </button>
           ))}
-        </div>
-      )}
+      </Pop>
+    </div>
+  );
+}
+
+/** Usage meter: the fill springs from empty to its value when the card appears and on every change. */
+function UsageBar({ pct, color }: { pct: number; color: string }) {
+  const fill = useRef<HTMLDivElement | null>(null);
+  const sys = useSpringSystem((s) => {
+    if (fill.current) fill.current.style.transform = `scaleX(${Math.max(0, s.value(w) / 100).toFixed(4)})`;
+  });
+  const w = useSpring(sys, 0, undefined, 0.05);
+  useEffect(() => { sys.set(w, pct); }, [pct]);
+  return (
+    <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} style={{ height: '6px', borderRadius: '3px', background: '#1e1e1e', overflow: 'hidden', marginBottom: '12px' }}>
+      <div ref={fill} style={{ height: '100%', width: '100%', background: color, borderRadius: '3px', transformOrigin: '0 50%', transform: 'scaleX(0)', transition: 'background-color 0.3s' }} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 ﻿import React, { useState } from 'react';
 import { useT, localizeError } from '../LanguageContext';
+import { Reveal } from '../motion/react';
 
 const CHECKOUT_URLS = {
   monthly:  'https://velnot.lemonsqueezy.com/checkout/buy/86f794c7-9a13-46b2-93a3-3082f0fc25a3',
@@ -150,12 +151,14 @@ export default function LicenseView({ onActivated }: { onActivated: () => void }
             }}
           />
           {error && (
-            <div style={{
-              padding: '10px 14px', borderRadius: '8px', marginBottom: '10px',
-              background: '#1a0a0a', border: '1px solid #3a1a1a', color: '#f87171', fontSize: '13px',
-            }}>
-              {error}
-            </div>
+            <Reveal y={-4}>
+              <div role="alert" style={{
+                padding: '10px 14px', borderRadius: '8px', marginBottom: '10px',
+                background: '#1a0a0a', border: '1px solid #3a1a1a', color: '#f87171', fontSize: '13px',
+              }}>
+                {error}
+              </div>
+            </Reveal>
           )}
           <button
             onClick={activate}
