@@ -1,0 +1,80 @@
+/* Motion kit — Velnot renderer.
+   Motion itself comes from src/motion/spring.ts (inline styles written per frame). Transitions here are
+   for colour only. Velnot is a quiet tool: flat surfaces, one glass material (dialogs), one signature
+   interaction (record button + level ring). */
+
+/* Keyboard focus that is visible on the dark UI, without changing pointer clicks. */
+button:focus-visible, [role="switch"]:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* ── Record button + level ring (signature) ───────────────────────────────── */
+.vn-rec {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 4px 8px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.vn-rec:disabled { cursor: default; }
+.vn-rec:focus-visible { outline: none; }
+.vn-rec-stage { position: relative; width: 124px; height: 124px; display: grid; place-items: center; }
+.vn-rec-ring {
+  position: absolute; left: 18px; top: 18px; width: 88px; height: 88px; border-radius: 50%;
+  border: 2px solid rgba(239, 68, 68, 0.9); box-sizing: border-box; pointer-events: none;
+  will-change: transform, opacity;
+}
+.vn-rec-disc {
+  position: relative; width: 88px; height: 88px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(145deg, #f59e0b, #fb923c);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 30px -14px rgba(245, 158, 11, 0.55);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+.vn-rec[data-mode="recording"] .vn-rec-disc {
+  background: #ef4444;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 30px -14px rgba(239, 68, 68, 0.6);
+}
+.vn-rec[data-mode="busy"] .vn-rec-disc {
+  background: #2a2218;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.vn-rec-glyph { display: block; width: 26px; height: 26px; border-radius: 13px; background: #fff; }
+.vn-rec[data-mode="busy"] .vn-rec-glyph { background: #52525b; }
+.vn-rec-label { font-size: 13px; font-weight: 600; color: #d4d4d8; letter-spacing: 0.01em; transition: color 0.2s ease; }
+.vn-rec[data-mode="recording"] .vn-rec-label { color: #fca5a5; }
+.vn-rec[data-mode="busy"] .vn-rec-label { color: #71717a; }
+.vn-rec:focus-visible .vn-rec-disc { box-shadow: 0 0 0 3px #120f0b, 0 0 0 5px #fbbf24; }
+
+/* ── Switch ───────────────────────────────────────────────────────────────── */
+.vn-switch {
+  position: relative; width: 44px; height: 24px; padding: 0; border: 0; border-radius: 12px;
+  background: #333; cursor: pointer; transition: background-color 0.2s ease; flex-shrink: 0;
+}
+.vn-switch[data-on="true"] { background: #f59e0b; }
+.vn-switch-knob {
+  position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 9px;
+  background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Glass dialog (the one glass material) ───────────────────────────────── */
+.vn-glass-overlay {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 6, 4, 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
+}
+.vn-glass-sheet {
+  position: relative; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(40, 31, 22, 0.72), rgba(22, 17, 12, 0.78));
+  -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.35), 0 40px 90px -30px rgba(0, 0, 0, 0.9);
+}
+/* Specular top edge: a thin light along the rim, brightest in the middle. */
+.vn-glass-sheet::before {
+  content: ''; position: absolute; left: 12%; right: 12%; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+}
+
+/* ── Popovers (language, context menus): solid, open in place ─────────────── */
+.vn-pop { will-change: transform, opacity; }
