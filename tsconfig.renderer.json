@@ -1,0 +1,27 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ESNext"
+    ],
+    "types": []
+  },
+  "include": [
+    "src/main.tsx",
+    "src/App.tsx",
+    "src/LanguageContext.tsx",
+    "src/i18n.ts",
+    "src/views/**/*",
+    "src/motion/**/*",
+    "src/types/**/*",
+    "src/dev/**/*"
+  ],
+  "exclude": [
+    "src/**/*.test.ts"
+  ]
+}

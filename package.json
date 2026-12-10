@@ -12,7 +12,10 @@
     "package": "electron-forge package",
     "make": "electron-forge make",
     "publish": "electron-forge publish",
-    "lint": "eslint --ext .ts,.tsx ."
+    "lint": "eslint --ext .ts,.tsx .",
+    "typecheck": "tsc -p tsconfig.renderer.json",
+    "test": "vitest run",
+    "build:renderer": "vite build -c vite.renderer.config.ts --outDir .vite/renderer-check"
   },
   "keywords": [],
   "author": {
@@ -46,7 +49,8 @@
     "pngjs": "^7.0.0",
     "tailwindcss": "^4.2.2",
     "typescript": "~4.5.4",
-    "vite": "^5.4.21"
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
   },
   "dependencies": {
     "docx": "^9.6.1",
