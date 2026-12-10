@@ -1,6 +1,10 @@
 ﻿import React, { useState, useEffect, useRef } from 'react';
 import { useT, localizeError } from '../LanguageContext';
 import { DiarizationResult, Utterance } from '../types/api';
+import RecordButton from '../motion/RecordButton';
+import Dialog from '../motion/Dialog';
+import { AutoHeight, Pop, Reveal } from '../motion/react';
+import { levelFromRms, rmsFromTimeDomain } from '../motion/level';
 
 type State = 'idle' | 'recording' | 'transcribing' | 'transcribed' | 'analyzing' | 'done';
 type ProcessMode = 'summary' | 'action_plan' | 'meeting_notes';
@@ -22,7 +26,6 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
   const [title, setTitle] = useState('');
   const [summary, setSummary] = useState<string[]>([]);
   const [actions, setActions] = useState<{ task: string; owner: string; deadline: string }[]>([]);
-  const [bars, setBars] = useState<number[]>(Array(20).fill(4));
   const [error, setError] = useState('');
   const [hasSysAudio, setHasSysAudio] = useState(false);
   const [activeMode, setActiveMode] = useState<ProcessMode | null>(null);
@@ -43,7 +46,8 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
   const timerRef    = useRef<ReturnType<typeof setInterval> | null>(null);
   const liveTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const processingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const rafRef      = useRef<number | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const levelBufRef = useRef<Uint8Array | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef   = useRef<Blob[]>([]);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -63,6 +67,9 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
   const audioSavedForSessionRef = useRef<string | null>(null);
   const isSessionFinalizedRef = useRef(false);
   const previewTranscriptRef = useRef<HTMLTextAreaElement | null>(null);
+  // The copy menu springs closed after copyMenu is cleared; keep its last position/text for that motion.
+  const lastCopyMenu = useRef<{ x: number; y: number; source: 'preview' | 'editor'; allText: string } | null>(null);
+  if (copyMenu) lastCopyMenu.current = copyMenu;
   const editorTranscriptRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
@@ -107,7 +114,7 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
       timerRef.current && clearInterval(timerRef.current);
       liveTimerRef.current && clearInterval(liveTimerRef.current);
       processingTimerRef.current && clearInterval(processingTimerRef.current);
-      rafRef.current && cancelAnimationFrame(rafRef.current);
+      analyserRef.current = null;
       audioCtxRef.current?.close();
       micStreamRef.current?.getTracks().forEach(tr => tr.stop());
       sysStreamRef.current?.getTracks().forEach(tr => tr.stop());
@@ -268,7 +275,8 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
       audioCtxRef.current = ctx;
       const dest = ctx.createMediaStreamDestination();
       const analyser = ctx.createAnalyser();
-      analyser.fftSize = 64;
+      // ~21 ms of samples at 48 kHz: enough for a steady RMS, short enough to feel live.
+      analyser.fftSize = 1024;
       const micSrc = ctx.createMediaStreamSource(micStream);
       micSrc.connect(analyser);
       micSrc.connect(dest);
@@ -279,17 +287,9 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
         sysSrc.connect(dest);
       }
 
-      const dataArray = new Uint8Array(analyser.frequencyBinCount);
-      const animate = () => {
-        analyser.getByteFrequencyData(dataArray);
-        const newBars = Array.from({ length: 20 }, (_, i) => {
-          const v = dataArray[Math.floor(i * dataArray.length / 20)] / 255;
-          return Math.max(4, Math.round(v * 40));
-        });
-        setBars(newBars);
-        rafRef.current = requestAnimationFrame(animate);
-      };
-      animate();
+      // The record button samples the level once per drawn frame (readLevel); no React state per frame.
+      levelBufRef.current = new Uint8Array(analyser.fftSize);
+      analyserRef.current = analyser;
 
       chunksRef.current = [];
       lastLiveChunkRef.current = 0;
@@ -348,8 +348,7 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
 
     timerRef.current && clearInterval(timerRef.current);
     liveTimerRef.current && clearInterval(liveTimerRef.current);
-    rafRef.current && cancelAnimationFrame(rafRef.current);
-    setBars(Array(20).fill(4));
+    analyserRef.current = null;
     endedAtRef.current = Date.now();
     setState('transcribing');
 
@@ -613,7 +612,6 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
     setActions([]);
     setError('');
     setActiveMode(null);
-    setBars(Array(20).fill(4));
     setSavedSessionId(null);
     setEditTranscript('');
     audioBlobRef.current = null;
@@ -646,6 +644,14 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
   const exportTitle = (t.record as any).downloadsTitle ?? 'Dosya Olarak İndir';
   const exportHint = (t.record as any).downloadsHint ?? 'TXT, MD, PDF veya DOCX olarak dışa aktar.';
   const exportReadyLabel = (t.record as any).downloadsReady ?? 'Dosya oluşturuldu:';
+
+  const readLevel = () => {
+    const analyser = analyserRef.current;
+    const buf = levelBufRef.current;
+    if (!analyser || !buf) return 0;
+    analyser.getByteTimeDomainData(buf);
+    return levelFromRms(rmsFromTimeDomain(buf));
+  };
 
   // Audio src for saved session
   const audioSrc = savedSessionId ? `velnot://${savedSessionId}` : null;
@@ -685,36 +691,34 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
       )}
 
       {error && (
-        <div style={{ padding: '10px 14px', borderRadius: '8px', background: '#1a0a0a', border: '1px solid #3a1a1a', color: '#f87171', fontSize: '13px' }}>
-          {error}
-        </div>
+        <Reveal y={-4}>
+          <div role="alert" style={{ padding: '10px 14px', borderRadius: '8px', background: '#1a0a0a', border: '1px solid #3a1a1a', color: '#f87171', fontSize: '13px' }}>
+            {error}
+          </div>
+        </Reveal>
       )}
 
       {!isExpired && (
         <div style={{
           background: '#120f0b', borderRadius: '14px', padding: '28px',
-          border: `1px solid ${state === 'recording' ? '#f59e0b' : '#222'}`,
+          border: `1px solid ${state === 'recording' ? 'rgba(239,68,68,0.45)' : '#222'}`,
           transition: 'border-color 0.3s',
         }}>
-          {state === 'recording' && (
-            <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', justifyContent: 'center' }}>
-              <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '6px', background: 'rgba(245,158,11,0.08)', border: '1px solid #f59e0b', color: '#fde68a' }}>{t.record.mic}</span>
-              {hasSysAudio
-                ? <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '6px', background: 'rgba(5,150,105,0.1)', border: '1px solid rgba(5,150,105,0.3)', color: '#34d399' }}>{t.record.sysAudio}</span>
-                : <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '6px', background: '#1c1814', border: '1px solid #2a2218', color: '#52525b' }}>{t.record.noSysAudio}</span>
-              }
+          <AutoHeight>
+          {/* Record button + live level ring (signature) */}
+          {(state === 'idle' || state === 'recording' || isProcessing) && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
+              <RecordButton
+                mode={state === 'recording' ? 'recording' : state === 'idle' ? 'idle' : 'busy'}
+                label={state === 'recording' ? t.record.stop : state === 'idle' ? t.record.start : t.record.processing}
+                onClick={state === 'recording' ? stopRecording : state === 'idle' ? handleStartClick : () => {}}
+                readLevel={readLevel}
+              />
             </div>
           )}
 
-          {/* Waveform */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px', height: '44px', marginBottom: '20px' }}>
-            {bars.map((h, i) => (
-              <div key={i} style={{ width: '3px', height: `${h}px`, borderRadius: '2px', background: state === 'recording' ? '#f59e0b' : '#2a2218' }} />
-            ))}
-          </div>
-
           {/* Timer */}
-          <div style={{ textAlign: 'center', marginBottom: '22px' }}>
+          <div style={{ textAlign: 'center', marginBottom: (state === 'done' || (state === 'transcribed' && error)) ? '22px' : '0' }}>
             <div style={{ fontSize: '38px', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: state === 'recording' ? '#fde68a' : '#333', letterSpacing: '-1px' }}>
               {fmt(elapsed)}
             </div>
@@ -726,29 +730,38 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
             </div>
           </div>
 
+          {/* Input chips sit below the timer, so the record button never moves when recording starts. */}
+          {state === 'recording' && (
+            <Reveal y={-4} style={{ display: 'flex', gap: '8px', marginTop: '14px', justifyContent: 'center' }}>
+              <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '6px', background: 'rgba(245,158,11,0.08)', border: '1px solid #f59e0b', color: '#fde68a' }}>{t.record.mic}</span>
+              {hasSysAudio
+                ? <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '6px', background: 'rgba(5,150,105,0.1)', border: '1px solid rgba(5,150,105,0.3)', color: '#34d399' }}>{t.record.sysAudio}</span>
+                : <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '6px', background: '#1c1814', border: '1px solid #2a2218', color: '#52525b' }}>{t.record.noSysAudio}</span>
+              }
+            </Reveal>
+          )}
+
           {/* Live transcript preview during recording */}
           {state === 'recording' && liveTranscript && (
-            <div style={{ marginBottom: '16px', padding: '12px 14px', borderRadius: '8px', background: '#120a04', border: '1px solid #2a1a0a', fontSize: '12px', color: '#fb923c', lineHeight: '1.6', maxHeight: '80px', overflowY: 'auto' }}>
+            <div style={{ margin: '16px 0 0', padding: '12px 14px', borderRadius: '8px', background: '#120a04', border: '1px solid #2a1a0a', fontSize: '12px', color: '#fb923c', lineHeight: '1.6', maxHeight: '80px', overflowY: 'auto' }}>
               {liveTranscript}
               <span style={{ display: 'inline-block', width: '2px', height: '13px', background: '#fb923c', marginLeft: '2px', animation: 'blink 1s step-end infinite', verticalAlign: 'text-bottom' }} />
             </div>
           )}
 
           {/* Buttons */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            {state === 'idle' && <Btn color="#f59e0b" onClick={handleStartClick}>{t.record.start}</Btn>}
-            {state === 'recording' && <Btn color="#ef4444" onClick={stopRecording}>{t.record.stop}</Btn>}
-            {isProcessing && <Btn color="#333" onClick={() => {}} disabled>{t.record.processing}</Btn>}
-            {(state === 'done' || (state === 'transcribed' && error)) && (
+          {(state === 'done' || (state === 'transcribed' && error)) && (
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <Btn color="#374151" onClick={() => reset()}>{t.record.newRecord}</Btn>
-            )}
-          </div>
+            </div>
+          )}
+          </AutoHeight>
         </div>
       )}
 
       {/* Transcript + mode selection */}
       {state === 'transcribed' && !error && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', flex: 1, minHeight: 0 }}>
+        <Reveal style={{ display: 'flex', flexDirection: 'column', gap: '14px', flex: 1, minHeight: 0 }}>
           <Card title={t.record.results.transcript}>
             <textarea
               ref={previewTranscriptRef}
@@ -768,7 +781,7 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
             <div style={{ fontSize: '12px', color: '#fb923c', fontWeight: 600, marginBottom: '14px', letterSpacing: '0.06em' }}>
               {t.record.transcriptReady}
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
               {MODES.map(m => (
                 <button
                   key={m.key}
@@ -779,7 +792,7 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
                     display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
                     transition: 'border-color 0.15s, background 0.15s',
                   }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#f59e0b'; (e.currentTarget as HTMLButtonElement).style.background = '#111'; }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#f59e0b'; (e.currentTarget as HTMLButtonElement).style.background = '#1c1814'; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#2a2218'; (e.currentTarget as HTMLButtonElement).style.background = '#0d0b08'; }}
                 >
                   <span style={{ fontSize: '22px' }}>{m.icon}</span>
@@ -806,12 +819,12 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
               </Btn>
             </div>
           </div>
-        </div>
+        </Reveal>
       )}
 
       {/* Results */}
       {transcript && (state === 'done' || state === 'analyzing') && (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', flex: 1, minHeight: 0 }}>
+        <Reveal style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', flex: 1, minHeight: 0 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <Card title={t.record.results.transcript}>
               <textarea
@@ -871,7 +884,7 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
               <div style={{ fontSize: '15px', fontWeight: 700, color: '#e5e5e5', padding: '0 2px' }}>{title}</div>
             )}
             {summary.length > 0 && (
-              <Card title={resultTitle}>
+              <Reveal><Card title={resultTitle}>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '7px' }}>
                   {summary.map((item, i) => (
                     <li key={i} style={{ fontSize: '13px', color: '#ccc', display: 'flex', gap: '8px', lineHeight: '1.5' }}>
@@ -880,10 +893,10 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
                     </li>
                   ))}
                 </ul>
-              </Card>
+              </Card></Reveal>
             )}
             {actions.length > 0 && (
-              <Card title={t.record.results.actions}>
+              <Reveal><Card title={t.record.results.actions}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {actions.map((a, i) => (
                     <div key={i} style={{ background: '#0d0b08', borderRadius: '8px', padding: '10px 12px', border: '1px solid #1e1e1e', fontSize: '12px' }}>
@@ -894,7 +907,7 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
                     </div>
                   ))}
                 </div>
-              </Card>
+              </Card></Reveal>
             )}
             {state === 'done' && (
               <Card title={exportTitle}>
@@ -933,22 +946,28 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
               </div>
             )}
             {state === 'done' && isSessionFinalized && (
-              <div style={{ fontSize: '12px', color: '#fde68a', padding: '8px 12px', background: 'rgba(245,158,11,0.08)', borderRadius: '8px', border: '1px solid rgba(245,158,11,0.2)' }}>
-                {t.record.savedToHistory}
-              </div>
+              <Reveal y={-4}>
+                <div role="status" style={{ fontSize: '12px', color: '#fde68a', padding: '8px 12px', background: 'rgba(245,158,11,0.08)', borderRadius: '8px', border: '1px solid rgba(245,158,11,0.2)' }}>
+                  {t.record.savedToHistory}
+                </div>
+              </Reveal>
             )}
           </div>
-        </div>
+        </Reveal>
       )}
 
-      {copyMenu && (
-        <div
-          onClick={e => e.stopPropagation()}
-          style={{
+      <Pop
+        open={!!copyMenu}
+        origin="0% 0%"
+        from={{ scale: 0.94, y: -4 }}
+        className="vn-pop"
+        role="menu"
+        onClick={e => e.stopPropagation()}
+        style={{
             position: 'fixed',
             zIndex: 1000,
-            top: copyMenu.y,
-            left: copyMenu.x,
+            top: lastCopyMenu.current?.y ?? 0,
+            left: lastCopyMenu.current?.x ?? 0,
             background: '#1c1814',
             border: '1px solid #2a2218',
             borderRadius: '8px',
@@ -957,27 +976,19 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
             minWidth: '170px',
           }}
         >
-          <button onClick={() => void handleCopySelection()} style={ctxMenuItemStyle}>{copySelectionLabel}</button>
-          <button onClick={() => void copyToClipboard(copyMenu.allText).then(() => setCopyMenu(null))} style={ctxMenuItemStyle}>{copyAllLabel}</button>
-          <button onClick={handleSelectAll} style={ctxMenuItemStyle}>{selectAllLabel}</button>
-        </div>
-      )}
+          <button role="menuitem" onClick={() => void handleCopySelection()} style={ctxMenuItemStyle}>{copySelectionLabel}</button>
+          <button role="menuitem" onClick={() => void copyToClipboard(lastCopyMenu.current?.allText ?? '').then(() => setCopyMenu(null))} style={ctxMenuItemStyle}>{copyAllLabel}</button>
+          <button role="menuitem" onClick={handleSelectAll} style={ctxMenuItemStyle}>{selectAllLabel}</button>
+      </Pop>
 
       <style>{`
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
       `}</style>
 
       {/* Consent Modal */}
-      {showConsent && (
-        <div style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200,
-        }}>
-          <div style={{
-            background: '#1a1108', border: '1px solid #3a2a14', borderRadius: '16px',
-            padding: '28px 32px', maxWidth: '480px', width: '90%',
-          }}>
-            <div style={{ fontSize: '18px', fontWeight: 700, marginBottom: '14px', color: '#fafafa' }}>
+      <Dialog open={showConsent} onClose={() => setShowConsent(false)} labelledBy="vn-consent-title">
+          <div style={{ padding: '28px 32px' }}>
+            <div id="vn-consent-title" style={{ fontSize: '18px', fontWeight: 700, marginBottom: '14px', color: '#fafafa' }}>
               ⚠️ {(t as any).consent.title}
             </div>
             <p style={{ fontSize: '13px', color: '#aaa', lineHeight: '1.75', marginBottom: '20px' }}>
@@ -1016,8 +1027,7 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
               </button>
             </div>
           </div>
-        </div>
-      )}
+      </Dialog>
     </div>
   );
 }
