@@ -578,6 +578,7 @@
       .vn-stage .app-preview, .vn-chip, .feature-card, .vn-card, .testimonial-card, .price-card { transition: none; }
       .btn-primary::after, .nav-cta::after { display: none; }
     }
+    .vn-win-line strong { color: #666; }
   </style>
 </head>
 <body>
@@ -591,7 +592,7 @@
     <div class="dl-modal-sub" data-i18n-html="modal.sub">E-postana indirme linkini gönderelim.<br>Ücretsiz — hemen teslim.</div>
     <div id="dlFormWrap">
       <form class="dl-modal-form" onsubmit="handleDlSubmit(event)">
-        <input class="dl-modal-input" type="email" name="email" placeholder="e-posta@adresin.com" id="dlEmail" required />
+        <input class="dl-modal-input" type="email" name="email" placeholder="email@example.com" id="dlEmail" required />
         <button class="dl-modal-btn" type="submit" data-i18n="modal.btn">⬇ Link Gönder</button>
       </form>
     </div>
@@ -599,10 +600,10 @@
       <p id="dlSuccessMsg">✅ İndirme linki emailinize gönderildi! Gelen kutunuzu kontrol edin.</p>
     </div>
     <div style="margin-top:14px;padding:10px 14px;background:rgba(255,255,255,.03);border:1px solid #2a2a2a;border-radius:8px;font-size:11px;color:#555;line-height:1.8;">
-      <div style="color:#777;font-weight:600;margin-bottom:4px;">⚠️ Windows uyarı verirse:</div>
-      <div>• <strong style="color:#666">Edge indirme uyarısı:</strong> "Tut" → "Yine de tut"</div>
-      <div>• <strong style="color:#666">SmartScreen (Windows protected your PC):</strong> "More info" → "Run anyway"</div>
-      <div style="margin-top:6px;color:#444;">Uygulama <a href="https://github.com/idrsdg/velnot" target="_blank" style="color:#555;">açık kaynaklıdır</a>, tüm kodu inceleyebilirsiniz.</div>
+      <div style="color:#777;font-weight:600;margin-bottom:4px;" data-i18n="win.title">⚠️ Windows uyarı verirse:</div>
+      <div class="vn-win-line">• <span data-i18n-html="win.edge"><strong>Edge indirme uyarısı:</strong> "Tut" → "Yine de tut"</span></div>
+      <div class="vn-win-line">• <span data-i18n-html="win.smart"><strong>SmartScreen (Windows bilgisayarınızı korudu):</strong> "Ek bilgi" → "Yine de çalıştır"</span></div>
+      <div style="margin-top:6px;color:#444;" data-i18n-html="win.source">Uygulama <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">açık kaynaklıdır</a>, tüm kodu inceleyebilirsiniz.</div>
     </div>
   </div>
 </div>
@@ -1414,6 +1415,7 @@
 
   const T = {
     tr: {
+      win: { title: '⚠️ Windows uyarı verirse:', edge: '<strong>Edge indirme uyarısı:</strong> "Tut" → "Yine de tut"', smart: '<strong>SmartScreen (Windows bilgisayarınızı korudu):</strong> "Ek bilgi" → "Yine de çalıştır"', source: 'Uygulama <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">açık kaynaklıdır</a>, tüm kodu inceleyebilirsiniz.' },
       nav: { features: 'Özellikler', how: 'Nasıl Çalışır', pricing: 'Fiyat', faq: 'SSS', privacy: 'Gizlilik', download: 'Ücretsiz İndir' },
       hero: { badge: '🚀 Windows için şimdi mevcut', h1: 'Toplantılarını<br><span>akıllıca not al.</span>', sub: 'Ses kendi bilgisayarında işlenir — transkript, özet ve aksiyon listesi 60 saniyede hazır.' },
       features: { label: 'Özellikler', title: 'İhtiyacın olan her şey, fazlası yok', sub: 'Toplantılarına odaklan. Notları biz halledelim.' },
@@ -1441,6 +1443,7 @@
       users: { label: 'Kullanıcılar', title: 'İlk kullananlar ne diyor?', t1: '"Zoom toplantılarımda artık not almak zorunda kalmıyorum. Durdur & Özetle\'ye basıyorum, 30 saniyede her şey hazır."', t1role: 'Proje Yöneticisi', t2: '"Müşteri görüşmelerinde çok işe yarıyor. Transkript + özet + aksiyon listesi tek seferde geliyor. $10.99/ay\'dan başlayan fiyatlar ve API key gerektirmemesi rakip uygulamalara göre çok daha mantıklı."', t2role: 'Satış Danışmanı', t3: '"Türkçe desteği mükemmel. Diğer araçlarda Türkçe transkript kalitesi berbattı. Doğruluğu neredeyse hatasız. Verilerimin buluta gitmemesi de benim için kritikti."', t3role: 'Yazılım Geliştirici' },
     },
     en: {
+      win: { title: '⚠️ If Windows shows a warning:', edge: '<strong>Edge download warning:</strong> "Keep" → "Keep anyway"', smart: '<strong>SmartScreen (Windows protected your PC):</strong> "More info" → "Run anyway"', source: 'The app is <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">open source</a> — you can review all the code.' },
       nav: { features: 'Features', how: 'How It Works', pricing: 'Pricing', faq: 'FAQ', privacy: 'Privacy', download: 'Free Download' },
       hero: { badge: '🚀 Now available for Windows', h1: 'Take meeting notes<br><span>the smart way.</span>', sub: 'Audio is processed on your computer — transcript, summary and action list ready in 60 seconds.' },
       features: { label: 'Features', title: "Everything you need, nothing you don't", sub: 'Focus on your meetings. Let us handle the notes.' },
@@ -1472,6 +1475,7 @@
       users: { label: 'Users', title: 'What early adopters say', t1: '"I no longer need to take notes in my Zoom meetings. I press Stop & Summarize and everything is ready in 30 seconds."', t1role: 'Project Manager', t2: '"Very useful in client meetings. Transcript + summary + action list all at once. Starting at $10.99/mo with no API key required — much more sensible than competitor subscriptions at $17-18/mo."', t2role: 'Sales Consultant', t3: '"Turkish support is excellent. In other tools, Turkish transcript quality was terrible. The accuracy\'s nearly flawless. Not having my data go to the cloud was also critical for me."', t3role: 'Software Developer', t4: '"I manage distributed teams across three time zones. Velnot automatically handles notes for every standup and planning session. Keeping recordings on my own machine matters for sensitive client calls."', t4role: 'Engineering Manager', t5: '"As a lawyer, data confidentiality is non-negotiable. Velnot processes everything locally — nothing leaves my machine. The transcription accuracy on multi-speaker calls is outstanding. No API key needed makes it incredibly easy to set up."', t5role: 'Legal Counsel', t6: '"Works perfectly with Google Meet and Slack Huddle. AssemblyAI transcription quality is excellent. Starting at $10.99/month with no API key required — far better than $17-18/month subscriptions elsewhere."', t6role: 'Product Lead' },
     },
     es: {
+      win: { title: '⚠️ Si Windows muestra una advertencia:', edge: '<strong>Aviso de descarga de Edge:</strong> "Conservar" → "Conservar de todas formas"', smart: '<strong>SmartScreen (Windows protegió su PC):</strong> "Más información" → "Ejecutar de todas formas"', source: 'La app es <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">de código abierto</a>: puedes revisar todo el código.' },
       nav: { features: 'Características', how: 'Cómo Funciona', pricing: 'Precios', faq: 'FAQ', privacy: 'Privacidad', download: 'Descargar Gratis' },
       hero: { badge: '🚀 Disponible ahora para Windows', h1: 'Toma notas de reuniones<br><span>de forma inteligente.</span>', sub: 'El audio se procesa en tu computadora — transcripción, resumen y lista de acciones en 60 segundos.' },
       features: { label: 'Características', title: 'Todo lo que necesitas, nada más', sub: 'Enfócate en tus reuniones. Nosotros nos encargamos de las notas.' },
@@ -1506,6 +1510,7 @@
       account: { label: 'Cuenta', title: '¿Ya tienes licencia? Inicia sesión', sub: 'Ingresa el email con el que compraste, te enviaremos un enlace de acceso.', emailPlaceholder: 'email de tu compra', sendLink: 'Enviar Magic Link', sending: 'Enviando...', checkEmail: '📧 Revisa tu email. El enlace es válido por 15 minutos.', notFound: 'No se encontró ninguna licencia para este email.' },
     },
     fr: {
+      win: { title: '⚠️ Si Windows affiche un avertissement :', edge: '<strong>Avertissement de téléchargement Edge :</strong> « Conserver » → « Conserver quand même »', smart: '<strong>SmartScreen (Windows a protégé votre ordinateur) :</strong> « Informations complémentaires » → « Exécuter quand même »', source: 'L\'application est <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">open source</a> : vous pouvez consulter tout le code.' },
       nav: { features: 'Fonctionnalités', how: 'Comment ça marche', pricing: 'Tarifs', faq: 'FAQ', privacy: 'Confidentialité', download: 'Télécharger gratuitement' },
       hero: { badge: '🚀 Disponible maintenant pour Windows', h1: 'Prenez des notes de réunion<br><span>de façon intelligente.</span>', sub: 'L\'audio est traité sur votre ordinateur — transcription, résumé et liste d\'actions en 60 secondes.' },
       features: { label: 'Fonctionnalités', title: 'Tout ce dont vous avez besoin, rien de plus', sub: "Concentrez-vous sur vos réunions. On s'occupe des notes." },
@@ -1540,6 +1545,7 @@
       account: { label: 'Compte', title: 'Vous avez une licence ? Connectez-vous', sub: "Entrez l'email utilisé lors de votre achat, nous vous enverrons un lien de connexion.", emailPlaceholder: "email d'achat", sendLink: 'Envoyer un Magic Link', sending: 'Envoi...', checkEmail: '📧 Vérifiez votre email. Le lien est valide 15 minutes.', notFound: 'Aucune licence trouvée pour cet email.' },
     },
     de: {
+      win: { title: '⚠️ Falls Windows eine Warnung anzeigt:', edge: '<strong>Edge-Downloadwarnung:</strong> „Beibehalten“ → „Trotzdem beibehalten“', smart: '<strong>SmartScreen (Der Computer wurde durch Windows geschützt):</strong> „Weitere Informationen“ → „Trotzdem ausführen“', source: 'Die App ist <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">Open Source</a> – Sie können den gesamten Code einsehen.' },
       nav: { features: 'Funktionen', how: 'Wie es funktioniert', pricing: 'Preise', faq: 'FAQ', privacy: 'Datenschutz', download: 'Kostenlos herunterladen' },
       hero: { badge: '🚀 Jetzt für Windows verfügbar', h1: 'Besprechungen<br><span>intelligent dokumentieren.</span>', sub: 'Audio wird auf Ihrem Computer verarbeitet — Transkript, Zusammenfassung und Aufgabenliste in 60 Sekunden.' },
       features: { label: 'Funktionen', title: 'Alles was Sie brauchen, nichts mehr', sub: 'Konzentrieren Sie sich auf Ihre Meetings. Wir kümmern uns um die Notizen.' },
@@ -1574,6 +1580,7 @@
       account: { label: 'Konto', title: 'Haben Sie eine Lizenz? Anmelden', sub: 'Geben Sie die E-Mail ein, die Sie beim Kauf verwendet haben, und wir senden Ihnen einen Anmeldelink.', emailPlaceholder: 'Kauf-E-Mail', sendLink: 'Magic Link senden', sending: 'Wird gesendet...', checkEmail: '📧 Prüfen Sie Ihre E-Mail. Der Link ist 15 Minuten gültig.', notFound: 'Keine Lizenz für diese E-Mail gefunden.' },
     },
     pt: {
+      win: { title: '⚠️ Se o Windows mostrar um aviso:', edge: '<strong>Aviso de download do Edge:</strong> "Manter" → "Manter mesmo assim"', smart: '<strong>SmartScreen (O Windows protegeu o computador):</strong> "Mais informações" → "Executar assim mesmo"', source: 'O app é <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">de código aberto</a> — você pode revisar todo o código.' },
       nav: { features: 'Recursos', how: 'Como Funciona', pricing: 'Preços', faq: 'FAQ', privacy: 'Privacidade', download: 'Download Gratuito' },
       hero: { badge: '🚀 Disponível agora para Windows', h1: 'Tome notas de reuniões<br><span>de forma inteligente.</span>', sub: 'O áudio é processado no seu computador — transcrição, resumo e lista de ações em 60 segundos.' },
       features: { label: 'Recursos', title: 'Tudo que você precisa, nada mais', sub: 'Foque nas suas reuniões. Nós cuidamos das notas.' },
@@ -1608,6 +1615,7 @@
       account: { label: 'Conta', title: 'Já tem licença? Entre', sub: 'Insira o email usado na compra e enviaremos um link de acesso.', emailPlaceholder: 'email da sua compra', sendLink: 'Enviar Magic Link', sending: 'Enviando...', checkEmail: '📧 Verifique seu email. O link é válido por 15 minutos.', notFound: 'Nenhuma licença encontrada para este email.' },
     },
     zh: {
+      win: { title: '⚠️ 如果 Windows 显示警告：', edge: '<strong>Edge 下载警告：</strong> “保留” → “仍然保留”', smart: '<strong>SmartScreen（Windows 已保护你的电脑）：</strong> “更多信息” → “仍要运行”', source: '本应用<a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">开源</a>，你可以查看全部代码。' },
       nav: { features: '功能', how: '使用方式', pricing: '价格', faq: '常见问题', privacy: '隐私', download: '免费下载' },
       hero: { badge: '🚀 Windows版本现已发布', h1: '用智能方式<br><span>记录会议笔记。</span>', sub: '音频在你的电脑上处理，60 秒内生成转录、摘要和行动清单。' },
       features: { label: '功能', title: '您需要的一切，不多也不少', sub: '专注于会议，让我们处理笔记。' },
@@ -1642,6 +1650,7 @@
       cta: { title: '用智能方式记录<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">下一场会议</span>', sub: '本地处理 · 无云端 · 无需信用卡', feat1: '即时安装', feat2: 'Windows 10/11', feat3: '自动更新', feat4: '开源' },
       account: { label: '账户', title: '已有许可证？登录', sub: '输入购买时使用的邮箱，我们会向你发送应用登录链接。', emailPlaceholder: '购买时使用的邮箱', sendLink: '发送 Magic Link', sending: '发送中...', checkEmail: '📧 请检查你的邮箱。链接 15 分钟内有效。', notFound: '未找到与该邮箱关联的许可证。' },
     },    ar: {
+      win: { title: '⚠️ إذا ظهر تحذير من Windows:', edge: '<strong>تحذير التنزيل في Edge:</strong> "الاحتفاظ" ← "الاحتفاظ على أي حال"', smart: '<strong>SmartScreen (قام Windows بحماية الكمبيوتر):</strong> "مزيد من المعلومات" ← "تشغيل على أي حال"', source: 'التطبيق <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">مفتوح المصدر</a>، ويمكنك مراجعة الكود بالكامل.' },
       nav: { features: 'المميزات', how: 'كيف يعمل', pricing: 'الأسعار', faq: 'الأسئلة الشائعة', privacy: 'الخصوصية', download: 'تحميل مجاني' },
       hero: { badge: '🚀 متاح الآن لـ Windows', h1: 'سجّل ملاحظات اجتماعاتك<br><span>بطريقة ذكية.</span>', sub: 'تتم معالجة الصوت على جهازك — وسيصبح النص والملخص وقائمة الإجراءات جاهزة خلال 60 ثانية.' },
       features: { label: 'المميزات', title: 'كل ما تحتاجه، لا أكثر', sub: 'ركّز على اجتماعاتك. دعنا نتولى الملاحظات.' },
@@ -1676,6 +1685,7 @@
       cta: { title: 'سجّل ملاحظات<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">اجتماعك القادم بذكاء</span>', sub: 'معالجة محلية · بدون سحابة · بدون بطاقة ائتمان', feat1: 'تثبيت فوري', feat2: 'Windows 10/11', feat3: 'تحديثات تلقائية', feat4: 'مفتوح المصدر' },
       account: { label: 'الحساب', title: 'هل لديك ترخيص بالفعل؟ سجّل الدخول', sub: 'أدخل البريد الإلكتروني الذي استخدمته عند الشراء وسنرسل لك رابط تسجيل الدخول للتطبيق.', emailPlaceholder: 'البريد المستخدم عند الشراء', sendLink: 'إرسال رابط سحري', sending: 'جارٍ الإرسال...', checkEmail: '📧 تحقق من بريدك الإلكتروني. الرابط صالح لمدة 15 دقيقة.', notFound: 'لم يتم العثور على ترخيص لهذا البريد الإلكتروني.' },
     },    hi: {
+      win: { title: '⚠️ अगर Windows चेतावनी दिखाए:', edge: '<strong>Edge डाउनलोड चेतावनी:</strong> "Keep" (रखें) → "Keep anyway" (फिर भी रखें)', smart: '<strong>SmartScreen (Windows protected your PC):</strong> "More info" (अधिक जानकारी) → "Run anyway" (फिर भी चलाएँ)', source: 'ऐप <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">ओपन सोर्स</a> है — आप पूरा कोड देख सकते हैं।' },
       nav: { features: 'सुविधाएं', how: 'यह कैसे काम करता है', pricing: 'मूल्य', faq: 'FAQ', privacy: 'गोपनीयता', download: 'मुफ्त डाउनलोड' },
       hero: { badge: '🚀 Windows के लिए अभी उपलब्ध', h1: 'मीटिंग नोट्स लें<br><span>स्मार्ट तरीके से।</span>', sub: 'ऑडियो आपके कंप्यूटर पर प्रोसेस होता है — ट्रांसक्रिप्ट, सारांश और एक्शन लिस्ट 60 सेकंड में तैयार।' },
       features: { label: 'सुविधाएं', title: 'जो चाहिए वो सब, बाकी कुछ नहीं', sub: 'अपनी मीटिंग पर ध्यान दें। नोट्स हम संभालते हैं।' },
@@ -1710,6 +1720,7 @@
       cta: { title: 'अगली मीटिंग के नोट्स<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">स्मार्ट तरीके से लें</span>', sub: 'लोकल प्रोसेसिंग · कोई क्लाउड नहीं · क्रेडिट कार्ड की ज़रूरत नहीं', feat1: 'तत्काल इंस्टॉलेशन', feat2: 'Windows 10/11', feat3: 'स्वचालित अपडेट', feat4: 'ओपन सोर्स' },
       account: { label: 'अकाउंट', title: 'क्या आपके पास पहले से लाइसेंस है? साइन इन करें', sub: 'खरीदते समय इस्तेमाल किया गया ईमेल दर्ज करें, हम ऐप के लिए लॉगिन लिंक भेजेंगे।', emailPlaceholder: 'खरीद में इस्तेमाल किया गया ईमेल', sendLink: 'मैजिक लिंक भेजें', sending: 'भेजा जा रहा है...', checkEmail: '📧 अपना ईमेल देखें। लिंक 15 मिनट तक मान्य है।', notFound: 'इस ईमेल के लिए कोई लाइसेंस नहीं मिला।' },
     },    ru: {
+      win: { title: '⚠️ Если Windows показывает предупреждение:', edge: '<strong>Предупреждение Edge при загрузке:</strong> «Сохранить» → «Всё равно сохранить»', smart: '<strong>SmartScreen (Система Windows защитила ваш компьютер):</strong> «Подробнее» → «Выполнить в любом случае»', source: 'Приложение с <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">открытым исходным кодом</a> — весь код можно посмотреть.' },
       nav: { features: 'Функции', how: 'Как это работает', pricing: 'Цены', faq: 'FAQ', privacy: 'Конфиденциальность', download: 'Скачать бесплатно' },
       hero: { badge: '⚡ Windows 10/11 · Сейчас бесплатно', h1: 'Сосредоточьтесь на каждой встрече,<br><span>заметки возьмёт на себя ИИ.</span>', sub: 'Аудио обрабатывается на вашем компьютере — транскрипт, резюме и список задач готовы за 60 секунд.', dlBtn: '⬇ Начать бесплатно', howBtn: 'Как это работает?', guarantee: '✅ Сейчас бесплатно · Пожизненные обновления · Локальная обработка', note: 'Работает с вашим ключом OpenAI · Данные не уходят в облако', noCreditCard: 'Без кредитной карты · Установка 2 минуты' },
       trust: { local: '100% Локально', openSource: 'Открытый код', langs: '50+ языков' },
@@ -1733,6 +1744,7 @@
       cta: { title: 'Записывайте заметки<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">следующей встречи умно</span>', sub: 'Локальная обработка · Нет облака · Без кредитной карты', feat1: 'Мгновенная установка', feat2: 'Windows 10/11', feat3: 'Автоматические обновления', feat4: 'Открытый код' },
       account: { label: 'Аккаунт', title: 'Уже есть лицензия? Войдите', sub: 'Введите email, который вы использовали при покупке, и мы отправим ссылку для входа в приложение.', emailPlaceholder: 'email, использованный при покупке', sendLink: 'Отправить Magic Link', sending: 'Отправка...', checkEmail: '📧 Проверьте почту. Ссылка действует 15 минут.', notFound: 'Для этого email лицензия не найдена.' },
     },    ja: {
+      win: { title: '⚠️ Windows で警告が表示された場合:', edge: '<strong>Edge のダウンロード警告:</strong> 「保存」→「保持する」', smart: '<strong>SmartScreen（Windows によって PC が保護されました）:</strong> 「詳細情報」→「実行」', source: 'このアプリは<a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">オープンソース</a>です。すべてのコードを確認できます。' },
       nav: { features: '機能', how: '使い方', pricing: '料金', faq: 'FAQ', privacy: 'プライバシー', download: '無料ダウンロード' },
       hero: { badge: '⚡ Windows 10/11 · 今すぐ無料', h1: 'すべての会議に集中して、<br><span>AIがノートを取ります。</span>', sub: '音声はあなたのPCで処理され、文字起こし・サマリー・アクションリストが60秒で完成します。', dlBtn: '⬇ 無料で始める', howBtn: '使い方は？', guarantee: '✅ 今すぐ無料 · 生涯アップデート · ローカル処理', note: '自分のOpenAI APIキーを使用 · データはクラウドに送られません', noCreditCard: 'クレジットカード不要 · 2分でインストール' },
       trust: { local: '100% ローカル', openSource: 'オープンソース', langs: '50以上の言語' },
@@ -1756,6 +1768,7 @@
       cta: { title: '次の会議のメモを<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">スマートに取ろう</span>', sub: 'ローカル処理 · クラウドなし · クレジットカード不要', feat1: '即時インストール', feat2: 'Windows 10/11', feat3: '自動更新', feat4: 'オープンソース' },
       account: { label: 'アカウント', title: 'ライセンスをお持ちですか？サインイン', sub: '購入時に使ったメールアドレスを入力すると、アプリ用のログインリンクを送信します。', emailPlaceholder: '購入時に使ったメールアドレス', sendLink: 'Magic Linkを送信', sending: '送信中...', checkEmail: '📧 メールを確認してください。リンクは15分間有効です。', notFound: 'このメールアドレスのライセンスが見つかりません。' },
     },    id: {
+      win: { title: '⚠️ Jika Windows menampilkan peringatan:', edge: '<strong>Peringatan unduhan Edge:</strong> "Simpan" → "Tetap simpan"', smart: '<strong>SmartScreen (Windows melindungi PC Anda):</strong> "Info selengkapnya" → "Tetap jalankan"', source: 'Aplikasi ini <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">open source</a> — Anda bisa memeriksa seluruh kodenya.' },
       nav: { features: 'Fitur', how: 'Cara Kerja', pricing: 'Harga', faq: 'FAQ', privacy: 'Privasi', download: 'Unduh Gratis' },
       hero: { badge: '⚡ Windows 10/11 · Gratis Sekarang', h1: 'Fokus penuh di setiap rapat,<br><span>biarkan AI menangani catatan.</span>', sub: 'Audio diproses di komputer Anda — transkrip, ringkasan, dan daftar tindakan siap dalam 60 detik.', dlBtn: '⬇ Mulai Gratis', howBtn: 'Cara Kerja?', guarantee: '✅ Gratis Sekarang · Update Seumur Hidup · Pemrosesan Lokal', note: 'Gunakan kunci OpenAI Anda sendiri · Data tidak ke cloud', noCreditCard: 'Tanpa kartu kredit · Instalasi 2 menit' },
       trust: { local: '100% Lokal', openSource: 'Open Source', langs: '50+ Bahasa' },
@@ -1779,6 +1792,7 @@
       cta: { title: 'Catat rapat berikutnya<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">dengan cara cerdas</span>', sub: 'Pemrosesan lokal · Tanpa cloud · Tanpa kartu kredit', feat1: 'Instalasi instan', feat2: 'Windows 10/11', feat3: 'Update otomatis', feat4: 'Open source' },
       account: { label: 'Akun', title: 'Sudah punya lisensi? Masuk', sub: 'Masukkan email yang Anda gunakan saat membeli dan kami akan mengirim tautan masuk untuk aplikasi.', emailPlaceholder: 'email yang digunakan saat membeli', sendLink: 'Kirim Magic Link', sending: 'Mengirim...', checkEmail: '📧 Periksa email Anda. Tautan berlaku selama 15 menit.', notFound: 'Tidak ada lisensi untuk email ini.' },
     },    ko: {
+      win: { title: '⚠️ Windows 경고가 표시되면:', edge: '<strong>Edge 다운로드 경고:</strong> "유지" → "그래도 계속"', smart: '<strong>SmartScreen (Windows의 PC 보호):</strong> "추가 정보" → "실행"', source: '이 앱은 <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">오픈 소스</a>이므로 전체 코드를 확인할 수 있습니다.' },
       nav: { features: '기능', how: '사용 방법', pricing: '가격', faq: 'FAQ', privacy: '개인정보', download: '무료 다운로드' },
       hero: { badge: '⚡ Windows 10/11 · 지금 무료', h1: '모든 회의에 집중하세요,<br><span>AI가 노트를 처리합니다.</span>', sub: '오디오는 컴퓨터에서 처리되며, 트랜스크립트·요약·실행 항목이 60초 안에 준비됩니다.', dlBtn: '⬇ 무료로 시작', howBtn: '사용 방법?', guarantee: '✅ 지금 무료 · 평생 업데이트 · 로컬 처리', note: '본인의 OpenAI 키 사용 · 데이터가 클라우드로 가지 않습니다', noCreditCard: '신용카드 불필요 · 2분 설치' },
       trust: { local: '100% 로컬', openSource: '오픈소스', langs: '50개 이상 언어' },
@@ -1802,6 +1816,7 @@
       cta: { title: '다음 회의 메모를<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">스마트하게 기록하세요</span>', sub: '로컬 처리 · 클라우드 없음 · 신용카드 불필요', feat1: '즉시 설치', feat2: 'Windows 10/11', feat3: '자동 업데이트', feat4: '오픈소스' },
       account: { label: '계정', title: '이미 라이선스가 있나요? 로그인', sub: '구매할 때 사용한 이메일을 입력하면 앱 로그인 링크를 보내드립니다.', emailPlaceholder: '구매 시 사용한 이메일', sendLink: '매직 링크 보내기', sending: '전송 중...', checkEmail: '📧 이메일을 확인하세요. 링크는 15분 동안 유효합니다.', notFound: '이 이메일에 대한 라이선스를 찾을 수 없습니다.' },
     },    bn: {
+      win: { title: '⚠️ Windows সতর্কতা দেখালে:', edge: '<strong>Edge ডাউনলোড সতর্কতা:</strong> "Keep" (রাখুন) → "Keep anyway" (তবুও রাখুন)', smart: '<strong>SmartScreen (Windows protected your PC):</strong> "More info" (আরও তথ্য) → "Run anyway" (তবুও চালান)', source: 'অ্যাপটি <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">ওপেন সোর্স</a> — আপনি সব কোড দেখতে পারেন।' },
       nav: { features: 'বৈশিষ্ট্য', how: 'কীভাবে কাজ করে', pricing: 'মূল্য', faq: 'FAQ', privacy: 'গোপনীয়তা', download: 'বিনামূল্যে ডাউনলোড' },
       hero: { badge: '⚡ Windows 10/11 · এখন বিনামূল্যে', h1: 'প্রতিটি মিটিংয়ে মনোযোগ দিন,<br><span>AI নোট নেবে।</span>', sub: 'অডিও আপনার কম্পিউটারে প্রক্রিয়া হয় — ট্রান্সক্রিপ্ট, সারাংশ ও কাজের তালিকা ৬০ সেকেন্ডে প্রস্তুত।', dlBtn: '⬇ বিনামূল্যে শুরু করুন', howBtn: 'কীভাবে কাজ করে?', guarantee: '✅ এখন বিনামূল্যে · আজীবন আপডেট · লোকাল প্রসেসিং', note: 'আপনার নিজস্ব OpenAI কী ব্যবহার করে · ডেটা ক্লাউডে যায় না', noCreditCard: 'ক্রেডিট কার্ডের প্রয়োজন নেই · ২ মিনিটে ইনস্টল' },
       trust: { local: '১০০% লোকাল', openSource: 'ওপেন সোর্স', langs: '৫০+ ভাষা' },
