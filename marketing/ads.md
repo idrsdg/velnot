@@ -124,7 +124,7 @@ I built **Velnot** because I kept watching this happen. The fix is embarrassingl
 - Records any meeting on Windows (Teams, Zoom, any call)
 - Transcribes it accurately
 - Outputs a structured action plan: decisions, next steps, owners
-- No bot joining your call. No one knows you're recording.
+- Works with any meeting app. Recordings stay on your machine.
 
 Free tier to try. Plans start at $10.99/mo.
 
@@ -228,7 +228,7 @@ No bots joining your calls. No calendar integrations. No browser extensions. Jus
 - One-click recording from the system tray
 - 14 languages supported (transcription + full UI)
 - Desktop-first: your recordings stay on your machine
-- No bot in your meeting — nobody knows you're recording
+- Recordings and transcripts stay on your machine
 
 **Who it's for:**
 Managers, founders, consultants, students, remote workers — anyone who's ever sent a "per our conversation" email.
@@ -368,7 +368,7 @@ Most meeting recorders join your call as a bot.
 
 Everyone sees it. Some people get weird about it.
 
-Velnot records at the system level. No bot. No notification. Just you and your meeting.
+Velnot records your computer's audio and turns it into a transcript, summary and action items.
 
 → velnot.com
 
@@ -395,7 +395,7 @@ We call this "alignment" — but mostly it's just hoping everyone remembers the 
 
 I built a fix: Velnot records your meetings and turns them into structured action plans. Decisions. Next steps. Owners.
 
-No bot in the call. No calendar integration. Just a Windows app that quietly does its job.
+No bot in the call. No calendar integration. Just a Windows app that does its job.
 
 Try it free: https://velnot.com
 

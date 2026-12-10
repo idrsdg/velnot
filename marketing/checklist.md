@@ -88,15 +88,15 @@
 Velnot
 
 ### Tagline (80 karakter):
-Record any meeting. Get an AI action plan. No bot. No integrations.
+Record any meeting. Get a transcript, summary and AI action plan.
 
 ### Kısa Açıklama (150 karakter):
-Windows desktop app that records meetings, transcribes them, and generates structured AI action plans. No bot joins your call.
+Windows desktop app that records meetings, transcribes them, and generates structured AI action plans. Processed on your computer.
 
 ### Uzun Açıklama:
 Velnot is a Windows desktop app that records any meeting — Teams, Zoom, Google Meet, phone calls, any audio — transcribes it accurately, and generates a structured AI action plan with decisions, next steps, and owners.
 
-No bot joins your call. No calendar integrations. No browser extensions. Your recordings stay on your machine. One click from the system tray.
+No calendar integrations. No browser extensions. Your recordings stay on your machine. One click from the system tray.
 
 Key features:
 - One-click system audio + mic recording
