@@ -3,12 +3,7 @@ import { useT } from '../LanguageContext';
 import Toggle from '../motion/Toggle';
 import { Pop, Reveal, useSpring, useSpringSystem } from '../motion/react';
 
-interface LicenseStatus {
-  type: string;
-  sessionsUsed?: number;
-  sessionsLimit?: number;
-  daysLeft?: number;
-}
+import type { LicenseStatus } from '../types/api';
 
 interface UsageInfo {
   used: number;
@@ -63,7 +58,7 @@ export default function SettingsView({ onSaved, licenseStatus, onGetLicense }: {
       {licenseStatus && <PlanCard status={licenseStatus} t={t} onGetLicense={onGetLicense} />}
 
       {/* Usage Card */}
-      {usage && <UsageCard usage={usage} t={t} onGetLicense={onGetLicense} licenseStatus={licenseStatus} />}
+      {usage && licenseStatus?.type === 'licensed' && <UsageCard usage={usage} t={t} onGetLicense={onGetLicense} licenseStatus={licenseStatus} />}
 
       {/* Transcription Language */}
       <SettingCard title={t.settings.transcribeLang.title} desc={t.settings.transcribeLang.desc}>
@@ -154,7 +149,7 @@ function UsageCard({ usage, t, onGetLicense, licenseStatus }: { usage: UsageInfo
   const isDanger  = !isUnlimited && pct >= 100;
 
   const barColor = isDanger ? '#ef4444' : isWarning ? '#f59e0b' : '#f59e0b';
-  const tier = licenseStatus?.type ?? '';
+  const tier: string = licenseStatus?.type ?? '';
   const showUpgrade = tier === 'starter' || tier === 'monthly';
 
   return (
@@ -194,26 +189,16 @@ function UsageCard({ usage, t, onGetLicense, licenseStatus }: { usage: UsageInfo
   );
 }
 
-function PlanCard({ status, t, onGetLicense }: { status: { type: string; sessionsUsed?: number; sessionsLimit?: number; daysLeft?: number }; t: any; onGetLicense?: () => void }) {
-  const isTrial = status.type === 'trial';
-  const isExpired = status.type === 'expired';
+function PlanCard({ status, t, onGetLicense }: { status: LicenseStatus; t: any; onGetLicense?: () => void }) {
+  const isTrial = status.type === 'free';
+  const isExpired = status.type === 'limit';
   const isActive = !isTrial && !isExpired;
 
-  const planLabel = isTrial
-    ? t.settings.plan.trial
-    : isExpired
-    ? t.settings.plan.expired
-    : status.type === 'starter' || status.type === 'monthly'
-    ? t.settings.plan.starter ?? t.settings.plan.monthly
-    : status.type === 'pro' || status.type === 'yearly'
-    ? t.settings.plan.pro ?? t.settings.plan.yearly
-    : status.type === 'unlimited' || status.type === 'lifetime'
-    ? t.settings.plan.unlimited ?? t.settings.plan.lifetime
-    : t.settings.plan.active;
+  const planLabel = isTrial || isExpired ? t.settings.plan.trial : t.settings.plan.active;
 
-  const badgeColor = isExpired ? '#ef4444' : isTrial ? '#f59e0b' : '#22c55e';
-  const bgColor = isExpired ? 'rgba(239,68,68,0.08)' : isTrial ? 'rgba(245,158,11,0.08)' : 'rgba(34,197,94,0.08)';
-  const borderColor = isExpired ? '#3a1a1a' : isTrial ? '#2a2218' : '#1a3a1a';
+  const badgeColor = isTrial || isExpired ? '#f59e0b' : '#22c55e';
+  const bgColor = isTrial || isExpired ? 'rgba(245,158,11,0.08)' : 'rgba(34,197,94,0.08)';
+  const borderColor = isTrial || isExpired ? '#2a2218' : '#1a3a1a';
 
   return (
     <div style={{ marginBottom: '20px', padding: '18px 20px', background: bgColor, borderRadius: '12px', border: `1px solid ${borderColor}` }}>
@@ -224,20 +209,12 @@ function PlanCard({ status, t, onGetLicense }: { status: { type: string; session
         </span>
       </div>
 
-      {isTrial && (
+      {(isTrial || isExpired) && (
         <div style={{ fontSize: '12px', color: '#aaa', marginBottom: '12px', lineHeight: '1.6' }}>
-          {status.sessionsUsed !== undefined && status.sessionsLimit !== undefined && (
-            <div>{t.settings.plan.sessionsUsed(status.sessionsUsed, status.sessionsLimit)}</div>
+          {status.usedToday !== undefined && status.dailyLimit !== undefined && (
+            <div>{t.settings.plan.sessionsUsed(status.usedToday, status.dailyLimit)}</div>
           )}
-          {status.daysLeft !== undefined && (
-            <div>{t.settings.plan.daysLeft(status.daysLeft)}</div>
-          )}
-        </div>
-      )}
-
-      {isExpired && (
-        <div style={{ fontSize: '12px', color: '#f87171', marginBottom: '12px' }}>
-          {t.license.expired}
+          <div style={{ color: '#777' }}>{t.settings.plan.renews}</div>
         </div>
       )}
 

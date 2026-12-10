@@ -55,6 +55,8 @@ contextBridge.exposeInMainWorld('api', {
   getLicenseStatus: () =>
     ipcRenderer.invoke('license:getStatus'),
 
+  startMeetingTranscription: () =>
+    ipcRenderer.invoke('license:startMeeting'),
   activateLicense: (key: string) =>
     ipcRenderer.invoke('license:activate', key),
 

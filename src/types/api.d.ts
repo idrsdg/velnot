@@ -39,10 +39,10 @@ export interface AISummaryResult {
 }
 
 export interface LicenseStatus {
-  type: 'trial' | 'licensed' | 'expired';
-  sessionsUsed?: number;
-  sessionsLimit?: number;
-  daysLeft?: number;
+  type: 'free' | 'limit' | 'licensed';
+  usedToday?: number;
+  dailyLimit?: number;
+  remainingToday?: number;
 }
 
 declare global {
@@ -85,6 +85,7 @@ declare global {
 
       // License
       getLicenseStatus: () => Promise<LicenseStatus>;
+      startMeetingTranscription: () => Promise<{ ok: boolean; status: LicenseStatus }>;
       activateLicense: (key: string) => Promise<{ success: boolean; error?: string }>;
       getLicenseUsage?: () => Promise<{ used: number; limit: number; remaining: number }>;
 

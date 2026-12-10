@@ -1,6 +1,6 @@
 ﻿import React, { useState, useEffect, useRef } from 'react';
 import { useT, localizeError } from '../LanguageContext';
-import { DiarizationResult, Utterance } from '../types/api';
+import { DiarizationResult, LicenseStatus, Utterance } from '../types/api';
 import RecordButton from '../motion/RecordButton';
 import Dialog from '../motion/Dialog';
 import { AutoHeight, Pop, Reveal } from '../motion/react';
@@ -11,12 +11,13 @@ type ProcessMode = 'summary' | 'action_plan' | 'meeting_notes';
 type ExportFormat = 'txt' | 'md' | 'pdf' | 'docx';
 
 interface Props {
-  licenseStatus?: { type: string; sessionsUsed?: number; sessionsLimit?: number; daysLeft?: number } | null;
+  licenseStatus?: LicenseStatus | null;
+  onLicenseChange?: (status: LicenseStatus) => void;
   onSessionSaved?: () => void;
   onGetLicense?: () => void;
 }
 
-export default function RecordingView({ licenseStatus, onSessionSaved, onGetLicense }: Props = {}) {
+export default function RecordingView({ licenseStatus, onLicenseChange, onSessionSaved, onGetLicense }: Props = {}) {
   const { t } = useT();
   const [state, setState] = useState<State>('idle');
   const [elapsed, setElapsed] = useState(0);
@@ -363,6 +364,13 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
     sysStreamRef.current?.getTracks().forEach(tr => tr.stop());
     audioCtxRef.current?.close();
 
+    // Free plan: this meeting uses one of today's transcriptions (or stops here at the limit).
+    try {
+      const allowance = await window.api.startMeetingTranscription();
+      onLicenseChange?.(allowance.status);
+      if (!allowance.ok) { setState('idle'); return; }
+    } catch { /* license check unavailable: the transcribe handlers still enforce the limit */ }
+
     try {
       const lang = recordingLang || 'auto';
       const arrayBuffer = await audioBlob.arrayBuffer();
@@ -622,8 +630,9 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
     `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
 
   const isProcessing = state === 'transcribing' || state === 'analyzing';
-  const isExpired = licenseStatus?.type === 'expired';
-  const isTrial   = licenseStatus?.type === 'trial';
+  // At the free daily limit only the idle screen changes; a meeting already being processed stays.
+  const atLimit = licenseStatus?.type === 'limit' && state === 'idle';
+  const freeLeft = licenseStatus?.type === 'free' ? licenseStatus.remainingToday : undefined;
 
   const MODES: { key: ProcessMode; icon: string }[] = [
     { key: 'summary',       icon: '📄' },
@@ -665,29 +674,26 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
           <p style={{ color: '#555', fontSize: '13px', marginTop: '2px' }}>{t.record.subtitle}</p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-          {isTrial && (
-            <div style={{
-              fontSize: '12px', padding: '4px 10px', borderRadius: '7px',
-              background: 'rgba(245,158,11,.1)', border: '1px solid rgba(245,158,11,.3)',
-              color: '#f59e0b', fontWeight: 600,
-            }}>
-              {t.record.trialBadge(licenseStatus!.sessionsUsed!, licenseStatus!.sessionsLimit!, licenseStatus!.daysLeft!)}
+          {freeLeft !== undefined && (
+            <div style={{ fontSize: '12px', color: '#777' }}>
+              {t.record.freeLeft(freeLeft)}
             </div>
           )}
         </div>
       </div>
 
-      {isExpired && (
-        <div style={{ padding: '24px', borderRadius: '14px', textAlign: 'center', background: '#120f0b', border: '1px solid #3a2a00' }}>
-          <div style={{ fontSize: '32px', marginBottom: '10px' }}>🔒</div>
-          <div style={{ fontSize: '16px', fontWeight: 700, marginBottom: '6px' }}>{t.record.trialEnded}</div>
-          <button
-            onClick={() => onGetLicense?.()}
-            style={{ padding: '9px 22px', borderRadius: '9px', border: 'none', background: '#f59e0b', color: '#fff', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
-          >
-            {t.record.getLicense}
-          </button>
-        </div>
+      {atLimit && (
+        <Reveal y={6}>
+          <div role="status" style={{ padding: '28px 24px', borderRadius: '14px', textAlign: 'center', background: '#120f0b', border: '1px solid #222' }}>
+            <div style={{ fontSize: '15px', color: '#d4d4d8', lineHeight: 1.6, maxWidth: '420px', margin: '0 auto 16px' }}>{t.record.trialEnded}</div>
+            <button
+              onClick={() => onGetLicense?.()}
+              style={{ padding: '9px 22px', borderRadius: '9px', border: 'none', background: '#f59e0b', color: '#fff', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+            >
+              {t.record.getLicense}
+            </button>
+          </div>
+        </Reveal>
       )}
 
       {error && (
@@ -698,7 +704,7 @@ export default function RecordingView({ licenseStatus, onSessionSaved, onGetLice
         </Reveal>
       )}
 
-      {!isExpired && (
+      {!atLimit && (
         <div style={{
           background: '#120f0b', borderRadius: '14px', padding: '28px',
           border: `1px solid ${state === 'recording' ? 'rgba(239,68,68,0.45)' : '#222'}`,

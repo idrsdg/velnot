@@ -49,7 +49,13 @@ let sessions: SessionData[] = [
   },
 ];
 
-const license = (q.get('license') ?? 'trial') as 'trial' | 'licensed' | 'expired';
+const license = (q.get('license') ?? 'free') as 'free' | 'limit' | 'licensed';
+// Free plan stand-in: ?used=N transcriptions already used today (limit 2).
+const FREE_LIMIT = 2;
+let freeUsed = Math.min(FREE_LIMIT, Number(q.get('used') ?? (license === 'limit' ? FREE_LIMIT : 1)));
+const freeStatus = () => (license === 'licensed'
+  ? { type: 'licensed' }
+  : { type: freeUsed >= FREE_LIMIT ? 'limit' : 'free', usedToday: freeUsed, dailyLimit: FREE_LIMIT, remainingToday: Math.max(0, FREE_LIMIT - freeUsed) });
 let menuNav: ((v: string) => void) | null = null;
 
 (window as any).api = {
@@ -68,7 +74,12 @@ let menuNav: ((v: string) => void) | null = null;
   saveAudio: async () => '/dev/null',
   saveNote: async () => '/tmp/velnot-note.md',
   exportSession: async (_d: unknown, f: string) => { await wait(400); return `~/Documents/Velnot/weekly-product-sync.${f}`; },
-  getLicenseStatus: async () => (license === 'trial' ? { type: 'trial', sessionsUsed: 1, sessionsLimit: 3, daysLeft: 6 } : { type: license }),
+  getLicenseStatus: async () => freeStatus(),
+  startMeetingTranscription: async () => {
+    if (license === 'licensed') return { ok: true, status: freeStatus() };
+    if (freeUsed >= FREE_LIMIT) return { ok: false, status: freeStatus() };
+    freeUsed += 1; return { ok: true, status: freeStatus() };
+  },
   activateLicense: async () => { await wait(500); return { success: false, error: 'Invalid license key' }; },
   getLicenseUsage: async () => ({ used: 7, limit: 10, remaining: 3 }),
   openExternal: async () => {},

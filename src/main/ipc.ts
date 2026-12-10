@@ -7,7 +7,7 @@ import { saveNoteAsText, saveNoteAsMarkdown, saveNoteAsDocx, saveNoteAsPdf, expo
 import path from 'node:path';
 import fs from 'node:fs';
 import { saveSessionAudio } from './audio';
-import { getLicenseStatus, activateLicense } from './license';
+import { getLicenseStatus, activateLicense, startMeetingTranscription, assertCanTranscribe } from './license';
 
 export function registerIpcHandlers() {
   // ── Database ──────────────────────────────────────────────
@@ -57,6 +57,7 @@ export function registerIpcHandlers() {
   });
 
   ipcMain.handle('audio:transcribe', async (_e, audioData: ArrayBuffer, language: string) => {
+    assertCanTranscribe();
     // Check quota before processing
     const usage = await getUsage();
     if (usage.limit !== -1 && usage.remaining <= 0) {
@@ -67,10 +68,12 @@ export function registerIpcHandlers() {
 
   // Real-time chunk transcription (always Whisper, no diarization overhead)
   ipcMain.handle('audio:transcribeChunk', async (_e, audioData: ArrayBuffer, language: string) => {
+    assertCanTranscribe();
     return transcribeChunk(Buffer.from(audioData), language || 'tr');
   });
 
   ipcMain.handle('audio:transcribeFast', async (_e, audioData: ArrayBuffer, language: string) => {
+    assertCanTranscribe();
     const usage = await getUsage();
     if (usage.limit !== -1 && usage.remaining <= 0) {
       throw new Error('QUOTA_EXCEEDED');
@@ -102,6 +105,10 @@ export function registerIpcHandlers() {
   // ── License ───────────────────────────────────────────────
   ipcMain.handle('license:getStatus', () => {
     return getLicenseStatus();
+  });
+
+  ipcMain.handle('license:startMeeting', () => {
+    return startMeetingTranscription();
   });
 
   ipcMain.handle('license:activate', async (_e, key: string) => {

@@ -6,6 +6,7 @@ import LicenseView from './views/LicenseView';
 import OnboardingModal from './views/OnboardingModal';
 import { LanguageProvider, useT } from './LanguageContext';
 import { LANGUAGES, Lang } from './i18n';
+import type { LicenseStatus } from './types/api';
 import { Pop, Reveal, useSpring, useSpringSystem } from './motion/react';
 
 type View = 'recording' | 'history' | 'settings' | 'license';
@@ -13,14 +14,13 @@ type View = 'recording' | 'history' | 'settings' | 'license';
 function AppInner() {
   const { t, lang, setLang } = useT();
   const [activeView, setActiveView] = useState<View>('recording');
-  const [licenseStatus, setLicenseStatus] = useState<{ type: string; sessionsUsed?: number; sessionsLimit?: number; daysLeft?: number } | null>(null);
+  const [licenseStatus, setLicenseStatus] = useState<LicenseStatus | null>(null);
   const [showLangMenu, setShowLangMenu] = useState(false);
   const [showTour, setShowTour] = useState(false);
 
   const refreshLicense = async () => {
     const status = await window.api.getLicenseStatus();
     setLicenseStatus(status);
-    if (status.type === 'expired') setActiveView('license');
     return status;
   };
 
@@ -42,7 +42,7 @@ function AppInner() {
   useEffect(() => {
     const unsub = window.api.onAuthLogin?.(() => {
       refreshLicense().then((status: any) => {
-        if (status && status.type !== 'expired') setActiveView('recording');
+        if (status) setActiveView('recording');
       });
     });
     return () => { unsub?.(); };
@@ -57,8 +57,6 @@ function AppInner() {
     window.addEventListener('keydown', onKey);
     return () => { window.removeEventListener('click', handler); window.removeEventListener('keydown', onKey); };
   }, [showLangMenu]);
-
-  const isTrial = licenseStatus?.type === 'trial';
 
   const handleTourDone = () => {
     window.api.setSetting('onboarding_done', '1');
@@ -190,7 +188,7 @@ function AppInner() {
       <main style={{ flex: 1, overflow: 'auto' }}>
         <Reveal key={activeView} y={6} style={{ height: '100%' }}>
         {activeView === 'recording' && (
-          <RecordingView licenseStatus={licenseStatus} onSessionSaved={refreshLicense} onGetLicense={() => setActiveView('license')} />
+          <RecordingView licenseStatus={licenseStatus} onLicenseChange={setLicenseStatus} onSessionSaved={refreshLicense} onGetLicense={() => setActiveView('license')} />
         )}
         {activeView === 'history' && <HistoryView />}
         {activeView === 'settings' && <SettingsView onSaved={() => {}} licenseStatus={licenseStatus} onGetLicense={() => setActiveView('license')} />}
