@@ -4,5 +4,12 @@
       "memory": 128,
       "maxDuration": 10
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/download/Velnot-Setup.exe",
+      "destination": "https://github.com/idrsdg/velnot/releases/latest/download/Velnot-Setup.exe",
+      "permanent": false
+    }
+  ]
 }

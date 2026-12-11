@@ -25,7 +25,6 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@idrsdg_" />
   <meta name="twitter:title" content="Velnot — AI Meeting Notes for Windows" />
   <meta name="twitter:description" content="Record meetings on your computer and get a transcript, AI summary and action items." />
   <meta name="twitter:image" content="https://velnot.com/og-image.png" />
@@ -603,7 +602,6 @@
       <div style="color:#777;font-weight:600;margin-bottom:4px;" data-i18n="win.title">⚠️ Windows uyarı verirse:</div>
       <div class="vn-win-line">• <span data-i18n-html="win.edge"><strong>Edge indirme uyarısı:</strong> "Tut" → "Yine de tut"</span></div>
       <div class="vn-win-line">• <span data-i18n-html="win.smart"><strong>SmartScreen (Windows bilgisayarınızı korudu):</strong> "Ek bilgi" → "Yine de çalıştır"</span></div>
-      <div style="margin-top:6px;color:#444;" data-i18n-html="win.source">Uygulama <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">açık kaynaklıdır</a>, tüm kodu inceleyebilirsiniz.</div>
     </div>
   </div>
 </div>
@@ -647,7 +645,7 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg> <span data-i18n="trust.local">Konuşmacı ayrımı</span>
     </div>
     <div class="vn-trust" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:6px 12px;border:1px solid var(--border);border-radius:8px;">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6" r="2.2"/><circle cx="6.5" cy="18" r="2.2"/><circle cx="17.5" cy="8" r="2.2"/><path d="M6.5 8.2v7.6M17.5 10.2c0 3.5-4 3.3-8.5 5"/></svg> <span data-i18n="trust.openSource">Açık Kaynak</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6" r="2.2"/><circle cx="6.5" cy="18" r="2.2"/><circle cx="17.5" cy="8" r="2.2"/><path d="M6.5 8.2v7.6M17.5 10.2c0 3.5-4 3.3-8.5 5"/></svg>
     </div>
     <div class="vn-trust" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:6px 12px;border:1px solid var(--border);border-radius:8px;">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg> <span data-i18n="trust.langs">50+ Dil</span>
@@ -1121,7 +1119,6 @@
   <div data-i18n="footer.rights">© 2026 Velnot. Tüm hakları saklıdır.</div>
   <div style="display:flex;gap:24px;flex-wrap:wrap;">
     <a href="mailto:support@velnot.com">support@velnot.com</a>
-    <a href="https://github.com/idrsdg/velnot" target="_blank">GitHub</a>
     <a href="/privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
     <a href="/terms.html" data-i18n="footer.terms">Terms of Service</a>
   </div>
@@ -1130,7 +1127,7 @@
 <script>
   // ── Supabase tracking ──
   // Direkt en son .exe — GitHub latest release redirect kullanır
-  const DL_URL = 'https://github.com/idrsdg/velnot/releases/latest/download/Velnot-Setup.exe';
+  const DL_URL = '/download/Velnot-Setup.exe';
   const SB_URL = 'https://cahxwxoxqncsgpudsiji.supabase.co/rest/v1/events';
   const SB_KEY = 'sb_publishable_NmaKxlUG91EZNYXUm76jyQ_Z3O1d-_k';
 
@@ -1326,7 +1323,7 @@
 
   const T = {
     tr: {
-      win: { title: '⚠️ Windows uyarı verirse:', edge: '<strong>Edge indirme uyarısı:</strong> "Tut" → "Yine de tut"', smart: '<strong>SmartScreen (Windows bilgisayarınızı korudu):</strong> "Ek bilgi" → "Yine de çalıştır"', source: 'Uygulama <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">açık kaynaklıdır</a>, tüm kodu inceleyebilirsiniz.' },
+      win: { title: '⚠️ Windows uyarı verirse:', edge: '<strong>Edge indirme uyarısı:</strong> "Tut" → "Yine de tut"', smart: '<strong>SmartScreen (Windows bilgisayarınızı korudu):</strong> "Ek bilgi" → "Yine de çalıştır"' },
       nav: { features: 'Özellikler', how: 'Nasıl Çalışır', faq: 'SSS', privacy: 'Gizlilik', download: 'Ücretsiz İndir' },
       hero: { badge: '🚀 Windows için şimdi mevcut', h1: 'Toplantılarını<br><span>akıllıca not al.</span>', sub: 'Toplantını bilgisayarından kaydet; transkript, özet ve aksiyon listesi 60 saniyede hazır.' },
       features: { label: 'Özellikler', title: 'İhtiyacın olan her şey, fazlası yok', sub: 'Toplantılarına odaklan. Notları biz halledelim.' },
@@ -1341,7 +1338,7 @@
       cta: { title: 'Bir sonraki toplantını<br>akıllıca not al', sub: 'Konuşmacı ayrımı · 50+ dil · Kredi kartı gerekmez', note: 'Windows 10/11 · API key gerekmez · macOS yakında' },
       modal: { title: 'İndirme linkin geliyor', sub: 'E-postana indirme linkini gönderelim.<br>Ücretsiz — hemen teslim.', btn: '⬇ Link Gönder', checkEmail: '✅ İndirme linki emailine gönderildi! Gelen kutunu kontrol et.' },
       hero: { badge: '⚡ Windows 10/11 · Şu an ücretsiz', h1: 'Toplantında tam odaklan,<br><span>notları AI\'a bırak.</span>', sub: 'Toplantını bilgisayarından kaydet; transkript, özet ve aksiyon listesi 60 saniyede hazır.', dlBtn: '⬇ Ücretsiz Başla', howBtn: 'Nasıl çalışır?', noCreditCard: 'API key gerekmez · Kurulum 2 dakika' },
-      trust: { local: 'Konuşmacı ayrımı', openSource: 'Açık Kaynak', langs: '50+ Dil' },
+      trust: { local: 'Konuşmacı ayrımı', langs: '50+ Dil' },
       works: { label: 'Her toplantı aracıyla çalışır', andMore: '+ daha fazlası' },
       roles: { label: 'Kimler Kullanıyor', title: 'Her profesyonel için', r1: { title: 'Proje Yöneticileri', desc: 'Sprint toplantılarını ve müşteri görüşmelerini otomatik kaydet. Aksiyon maddeleri anında listele.' }, r2: { title: 'Satış Ekipleri', desc: 'Müşteri demo görüşmelerini kaydet, özeti CRM\'e yapıştır. Hiç not almadan tam odaklanarak sat.' }, r3: { title: 'Hukuk & Danışmanlık', desc: 'Müvekkil görüşmelerinin transkripti ve özeti dakikalar içinde hazır; notlar kendi bilgisayarında saklanır.' }, r4: { title: 'Yazılımcılar', desc: 'Tasarım toplantıları ve sprint review\'larını otomatik dokümante et. Doğrudan kurulum, API key yok.' } },
       footer: { rights: '© 2026 Velnot. Tüm hakları saklıdır.', privacy: 'Gizlilik Politikası', terms: 'Kullanım Koşulları' },
@@ -1351,7 +1348,7 @@
       users: { label: 'Kullanıcılar', title: 'İlk kullananlar ne diyor?', t1: '"Zoom toplantılarımda artık not almak zorunda kalmıyorum. Durdur & Özetle\'ye basıyorum, 30 saniyede her şey hazır."', t1role: 'Proje Yöneticisi', t2: '"Müşteri görüşmelerinde çok işe yarıyor. Transkript + özet + aksiyon listesi tek seferde geliyor ve API key gerektirmiyor."', t2role: 'Satış Danışmanı', t3: '"Türkçe desteği mükemmel. Diğer araçlarda Türkçe transkript kalitesi berbattı. Doğruluğu neredeyse hatasız."', t3role: 'Yazılım Geliştirici' },
     },
     en: {
-      win: { title: '⚠️ If Windows shows a warning:', edge: '<strong>Edge download warning:</strong> "Keep" → "Keep anyway"', smart: '<strong>SmartScreen (Windows protected your PC):</strong> "More info" → "Run anyway"', source: 'The app is <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">open source</a> — you can review all the code.' },
+      win: { title: '⚠️ If Windows shows a warning:', edge: '<strong>Edge download warning:</strong> "Keep" → "Keep anyway"', smart: '<strong>SmartScreen (Windows protected your PC):</strong> "More info" → "Run anyway"' },
       nav: { features: 'Features', how: 'How It Works', faq: 'FAQ', privacy: 'Privacy', download: 'Free Download' },
       hero: { badge: '🚀 Now available for Windows', h1: 'Take meeting notes<br><span>the smart way.</span>', sub: 'Record meetings on your computer; transcript, summary and action list ready in 60 seconds.' },
       features: { label: 'Features', title: "Everything you need, nothing you don't", sub: 'Focus on your meetings. Let us handle the notes.' },
@@ -1370,7 +1367,7 @@
       privacy: { label: 'Privacy', title: 'You control your data', boxTitle: 'Full control of your data', item1: 'Optional: audio files are deleted automatically after transcription (Settings)', item2: 'Transcripts and summaries are saved in the app folder on your computer', item3: 'Your license key is stored securely (safeStorage)', item4: 'No usage analytics or telemetry collected', item5: 'Audio is sent to the Velnot server for transcription; AssemblyAI creates the speaker-labeled transcript and GPT-4o-mini writes the summary' },
       faq: { label: 'FAQ', title: 'Your questions answered', q1: 'Do I need participants\' consent to record?', q2: 'Do I need an API key?', q3: 'Where is my data stored?', q4: 'When will Mac and Linux support come?', q5: 'Does it work with Zoom, Teams, Google Meet?', a1: 'Yes. Tell participants and get their consent before you start recording — recording laws vary by country. Velnot records your computer\'s audio output and microphone, and asks you to confirm consent before your first recording.', a2: 'No. Velnot uses its own API infrastructure — just download and start.', a3: 'Audio is sent to the Velnot server for transcription: AssemblyAI creates the speaker-labeled transcript and GPT-4o-mini writes the summary. The resulting transcripts and summaries are saved in the app folder on your computer (AppData/Velnot). In Settings you can turn on automatic deletion of audio files after transcription.', a4: 'Currently only Windows is supported. A macOS version is in development — the Apple Developer certificate process is underway. Leave your email below to be notified when macOS support is ready.', a5: 'Yes, since it records system audio, it works with any meeting software: Zoom, Microsoft Teams, Google Meet, Webex, Slack Huddle, and more. You can even use it for a YouTube video or podcast.', q7: 'Is Velnot free?', a7: 'Yes. The free plan gives you <strong>2 meeting transcriptions every day</strong> — no credit card or sign-up required. They renew daily.', q8: 'Which languages does it support?', a8: 'Velnot uses <strong>AssemblyAI</strong> for transcription, which supports <strong>100+ languages</strong> including English, Turkish, Spanish, French, German, Arabic, Hindi, Japanese, Korean, Chinese, Indonesian, Portuguese, Russian, Bengali and many more. The AI summary is generated in the same language as the transcript.' },
       hero: { badge: '⚡ Windows 10/11 · Free to start', h1: 'Stay focused in every meeting,<br><span>let AI handle the notes.</span>', sub: 'Record meetings on your computer; transcript, summary and action list ready in 60 seconds.', dlBtn: '⬇ Get Started Free', howBtn: 'How does it work?', noCreditCard: 'No API key needed · 2 minute setup' },
-      trust: { local: 'Speaker labels', openSource: 'Open Source', langs: '50+ Languages' },
+      trust: { local: 'Speaker labels', langs: '50+ Languages' },
       works: { label: 'Works with any meeting tool', andMore: '+ more' },
       roles: { label: 'Who Uses It', title: 'Built for every professional', r1: { title: 'Project Managers', desc: 'Auto-record sprint meetings and client calls. Action items extracted instantly.' }, r2: { title: 'Sales Teams', desc: 'Record client demos, paste the summary into your CRM. Sell with full focus, zero note-taking.' }, r3: { title: 'Legal & Consulting', desc: 'Client meeting transcripts and summaries in minutes; notes are saved on your own computer.' }, r4: { title: 'Developers', desc: 'Auto-document design meetings and sprint reviews. Direct setup, no API key.' } },
       stats: { langs: 'Language support', processing: 'Average processing time', bots: 'Recordings stored on your device', price: 'Free transcriptions every day' },
@@ -1380,7 +1377,7 @@
       users: { label: 'Users', title: 'What early adopters say', t1: '"I no longer need to take notes in my Zoom meetings. I press Stop & Summarize and everything is ready in 30 seconds."', t1role: 'Project Manager', t2: '"Very useful in client meetings. Transcript + summary + action list all at once, with no API key required."', t2role: 'Sales Consultant', t3: '"Turkish support is excellent. In other tools, Turkish transcript quality was terrible. The accuracy\'s nearly flawless."', t3role: 'Software Developer', t4: '"I manage distributed teams across three time zones. Velnot automatically handles notes for every standup and planning session. Keeping recordings on my own machine matters for sensitive client calls."', t4role: 'Engineering Manager', t5: '"As a lawyer, I need accurate records of client calls. The transcription accuracy on multi-speaker calls is outstanding, and since no API key is needed, setup is incredibly easy."', t5role: 'Legal Counsel', t6: '"Works perfectly with Google Meet and Slack Huddle. AssemblyAI transcription quality is excellent, and there\'s no API key to set up."', t6role: 'Product Lead' },
     },
     es: {
-      win: { title: '⚠️ Si Windows muestra una advertencia:', edge: '<strong>Aviso de descarga de Edge:</strong> "Conservar" → "Conservar de todas formas"', smart: '<strong>SmartScreen (Windows protegió su PC):</strong> "Más información" → "Ejecutar de todas formas"', source: 'La app es <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">de código abierto</a>: puedes revisar todo el código.' },
+      win: { title: '⚠️ Si Windows muestra una advertencia:', edge: '<strong>Aviso de descarga de Edge:</strong> "Conservar" → "Conservar de todas formas"', smart: '<strong>SmartScreen (Windows protegió su PC):</strong> "Más información" → "Ejecutar de todas formas"' },
       nav: { features: 'Características', how: 'Cómo Funciona', faq: 'FAQ', privacy: 'Privacidad', download: 'Descargar Gratis' },
       hero: { badge: '🚀 Disponible ahora para Windows', h1: 'Toma notas de reuniones<br><span>de forma inteligente.</span>', sub: 'Graba tus reuniones desde tu computadora; transcripción, resumen y lista de acciones en 60 segundos.' },
       features: { label: 'Características', title: 'Todo lo que necesitas, nada más', sub: 'Enfócate en tus reuniones. Nosotros nos encargamos de las notas.' },
@@ -1402,7 +1399,7 @@
       mock: { status: '⏺ Grabando...', stop: '⏹ Detener y Resumir', transcript: 'Transcripción', summary: 'Resumen' },
       users: { label: 'Usuarios', title: '¿Qué dicen los primeros usuarios?', t1: '"Ya no necesito tomar notas en mis reuniones de Zoom. Presiono Detener y Resumir, todo listo en 30 segundos."', t1role: 'Gerente de Proyecto', t2: '"Muy útil en reuniones con clientes. Transcripción + resumen + lista de acciones de una vez, sin necesitar API key."', t2role: 'Consultora de Ventas', t3: '"El soporte turco es excelente. En otras herramientas la calidad era terrible. Con AssemblyAI es casi perfecto."', t3role: 'Desarrollador de Software' },
       hero: { badge: '⚡ Windows 10/11 · Gratis para empezar', h1: 'Enfócate en cada reunión,<br><span>deja que la IA tome las notas.</span>', sub: 'Graba tus reuniones desde tu computadora; transcripción, resumen y lista de acciones en 60 segundos.', dlBtn: '⬇ Empezar gratis', howBtn: '¿Cómo funciona?', noCreditCard: 'No necesitas API key · Configuración en 2 minutos' },
-      trust: { local: 'Separación de hablantes', openSource: 'Código abierto', langs: '50+ idiomas' },
+      trust: { local: 'Separación de hablantes', langs: '50+ idiomas' },
       works: { label: 'Funciona con cualquier herramienta de reunión', andMore: '+ más' },
       roles: { label: 'Quiénes lo usan', title: 'Para cada profesional', r1: { title: 'Gestores de Proyecto', desc: 'Auto-graba sprints y llamadas de clientes. Extrae tareas al instante.' }, r2: { title: 'Equipos de Ventas', desc: 'Graba demos, pega el resumen en tu CRM. Vende con total concentración, sin notas.' }, r3: { title: 'Legal y Consultoría', desc: 'Transcripciones y resúmenes de reuniones con clientes en minutos; las notas se guardan en tu computadora.' }, r4: { title: 'Desarrolladores', desc: 'Auto-documenta reuniones de diseño y sprint reviews. Configuración directa, sin API key.' } },
       stats: { langs: 'Idiomas', processing: 'Tiempo promedio de procesamiento', bots: 'Grabaciones guardadas en tu dispositivo', price: 'Transcripciones gratis cada día' },
@@ -1411,7 +1408,7 @@
       account: { label: 'Cuenta', title: '¿Ya tienes licencia? Inicia sesión', sub: 'Ingresa el email con el que compraste, te enviaremos un enlace de acceso.', emailPlaceholder: 'email de tu compra', sendLink: 'Enviar Magic Link', sending: 'Enviando...', checkEmail: '📧 Revisa tu email. El enlace es válido por 15 minutos.', notFound: 'No se encontró ninguna licencia para este email.' },
     },
     fr: {
-      win: { title: '⚠️ Si Windows affiche un avertissement :', edge: '<strong>Avertissement de téléchargement Edge :</strong> « Conserver » → « Conserver quand même »', smart: '<strong>SmartScreen (Windows a protégé votre ordinateur) :</strong> « Informations complémentaires » → « Exécuter quand même »', source: 'L\'application est <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">open source</a> : vous pouvez consulter tout le code.' },
+      win: { title: '⚠️ Si Windows affiche un avertissement :', edge: '<strong>Avertissement de téléchargement Edge :</strong> « Conserver » → « Conserver quand même »', smart: '<strong>SmartScreen (Windows a protégé votre ordinateur) :</strong> « Informations complémentaires » → « Exécuter quand même »' },
       nav: { features: 'Fonctionnalités', how: 'Comment ça marche', faq: 'FAQ', privacy: 'Confidentialité', download: 'Télécharger gratuitement' },
       hero: { badge: '🚀 Disponible maintenant pour Windows', h1: 'Prenez des notes de réunion<br><span>de façon intelligente.</span>', sub: 'Enregistrez vos réunions depuis votre ordinateur ; transcription, résumé et liste d\'actions en 60 secondes.' },
       features: { label: 'Fonctionnalités', title: 'Tout ce dont vous avez besoin, rien de plus', sub: "Concentrez-vous sur vos réunions. On s'occupe des notes." },
@@ -1433,7 +1430,7 @@
       mock: { status: '⏺ Enregistrement...', stop: '⏹ Arrêter et Résumer', transcript: 'Transcription', summary: 'Résumé' },
       users: { label: 'Utilisateurs', title: 'Ce que disent les premiers utilisateurs', t1: '"Je n\'ai plus besoin de prendre des notes dans mes réunions Zoom. J\'appuie sur Arrêter et Résumer, tout est prêt en 30 secondes."', t1role: 'Chef de Projet', t2: '"Très utile dans les réunions clients. Transcription + résumé + liste d\'actions en une seule fois, sans clé API."', t2role: 'Conseillère Commerciale', t3: '"Le support turc est excellent. Dans les autres outils, la qualité était terrible. Avec AssemblyAI, c\'est presque parfait."', t3role: 'Développeur Logiciel' },
       hero: { badge: '⚡ Windows 10/11 · Gratuit pour commencer', h1: 'Restez concentré en réunion,<br><span>laissez l\'IA s\'occuper des notes.</span>', sub: 'Enregistrez vos réunions depuis votre ordinateur ; transcription, résumé et liste d\'actions en 60 secondes.', dlBtn: '⬇ Commencer gratuitement', howBtn: 'Comment ça marche ?', noCreditCard: 'Aucune clé API requise · Configuration en 2 minutes' },
-      trust: { local: 'Identification des intervenants', openSource: 'Open source', langs: '50+ langues' },
+      trust: { local: 'Identification des intervenants', langs: '50+ langues' },
       works: { label: 'Fonctionne avec tous vos outils de réunion', andMore: '+ plus' },
       roles: { label: 'Qui l\'utilise', title: 'Pour chaque professionnel', r1: { title: 'Chefs de Projet', desc: 'Enregistrez automatiquement les sprints et appels clients. Extrayez les actions instantanément.' }, r2: { title: 'Équipes de Vente', desc: 'Enregistrez les démos clients, collez le résumé dans votre CRM. Vendez sans prendre de notes.' }, r3: { title: 'Juridique & Conseil', desc: 'Transcriptions et résumés de vos rendez-vous clients en quelques minutes ; les notes sont enregistrées sur votre ordinateur.' }, r4: { title: 'Développeurs', desc: 'Documentez automatiquement les réunions de design et sprint reviews. Configuration directe, sans clé API.' } },
       stats: { langs: 'Langues', processing: 'Temps de traitement moyen', bots: 'Enregistrements stockés sur votre appareil', price: 'Transcriptions gratuites chaque jour' },
@@ -1442,7 +1439,7 @@
       account: { label: 'Compte', title: 'Vous avez une licence ? Connectez-vous', sub: "Entrez l'email utilisé lors de votre achat, nous vous enverrons un lien de connexion.", emailPlaceholder: "email d'achat", sendLink: 'Envoyer un Magic Link', sending: 'Envoi...', checkEmail: '📧 Vérifiez votre email. Le lien est valide 15 minutes.', notFound: 'Aucune licence trouvée pour cet email.' },
     },
     de: {
-      win: { title: '⚠️ Falls Windows eine Warnung anzeigt:', edge: '<strong>Edge-Downloadwarnung:</strong> „Beibehalten“ → „Trotzdem beibehalten“', smart: '<strong>SmartScreen (Der Computer wurde durch Windows geschützt):</strong> „Weitere Informationen“ → „Trotzdem ausführen“', source: 'Die App ist <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">Open Source</a> – Sie können den gesamten Code einsehen.' },
+      win: { title: '⚠️ Falls Windows eine Warnung anzeigt:', edge: '<strong>Edge-Downloadwarnung:</strong> „Beibehalten“ → „Trotzdem beibehalten“', smart: '<strong>SmartScreen (Der Computer wurde durch Windows geschützt):</strong> „Weitere Informationen“ → „Trotzdem ausführen“' },
       nav: { features: 'Funktionen', how: 'Wie es funktioniert', faq: 'FAQ', privacy: 'Datenschutz', download: 'Kostenlos herunterladen' },
       hero: { badge: '🚀 Jetzt für Windows verfügbar', h1: 'Besprechungen<br><span>intelligent dokumentieren.</span>', sub: 'Nehmen Sie Meetings auf Ihrem Computer auf; Transkript, Zusammenfassung und Aufgabenliste in 60 Sekunden.' },
       features: { label: 'Funktionen', title: 'Alles was Sie brauchen, nichts mehr', sub: 'Konzentrieren Sie sich auf Ihre Meetings. Wir kümmern uns um die Notizen.' },
@@ -1464,7 +1461,7 @@
       mock: { status: '⏺ Aufzeichnung...', stop: '⏹ Stoppen & Zusammenfassen', transcript: 'Transkript', summary: 'Zusammenfassung' },
       users: { label: 'Benutzer', title: 'Was sagen die ersten Nutzer?', t1: '"Ich muss keine Notizen mehr in meinen Zoom-Meetings machen. Ich drücke Stopp & Zusammenfassen, alles fertig in 30 Sekunden."', t1role: 'Projektmanager', t2: '"Sehr nützlich in Kundengesprächen. Transkript + Zusammenfassung + Aktionsliste auf einmal, ganz ohne API-Schlüssel."', t2role: 'Vertriebsberaterin', t3: '"Die türkische Unterstützung ist ausgezeichnet. In anderen Tools war die Qualität schrecklich. Mit AssemblyAI ist es fast fehlerfrei."', t3role: 'Softwareentwickler' },
       hero: { badge: '⚡ Windows 10/11 · Kostenlos starten', h1: 'Fokussiert in jedes Meeting,<br><span>KI übernimmt die Notizen.</span>', sub: 'Nehmen Sie Meetings auf Ihrem Computer auf; Transkript, Zusammenfassung und Aufgabenliste in 60 Sekunden.', dlBtn: '⬇ Kostenlos starten', howBtn: 'Wie funktioniert es?', noCreditCard: 'Kein API-Schlüssel erforderlich · 2 Minuten Einrichtung' },
-      trust: { local: 'Sprechererkennung', openSource: 'Open Source', langs: '50+ Sprachen' },
+      trust: { local: 'Sprechererkennung', langs: '50+ Sprachen' },
       works: { label: 'Funktioniert mit jedem Meeting-Tool', andMore: '+ mehr' },
       roles: { label: 'Wer es nutzt', title: 'Für jeden Profi', r1: { title: 'Projektmanager', desc: 'Automatisch Sprint-Meetings und Kundengespräche aufnehmen. Aktionspunkte sofort extrahieren.' }, r2: { title: 'Vertriebsteams', desc: 'Kunden-Demos aufnehmen, Zusammenfassung ins CRM einfügen. Vollständig fokussiert verkaufen, ohne Notizen.' }, r3: { title: 'Recht & Beratung', desc: 'Transkripte und Zusammenfassungen von Mandantengesprächen in Minuten; Notizen werden auf Ihrem Computer gespeichert.' }, r4: { title: 'Entwickler', desc: 'Design-Meetings und Sprint-Reviews automatisch dokumentieren. Direkte Einrichtung, kein API-Schlüssel.' } },
       stats: { langs: 'Sprachen', processing: 'Durchschnittliche Verarbeitungszeit', bots: 'Aufnahmen bleiben auf Ihrem Gerät', price: 'Kostenlose Transkriptionen pro Tag' },
@@ -1473,7 +1470,7 @@
       account: { label: 'Konto', title: 'Haben Sie eine Lizenz? Anmelden', sub: 'Geben Sie die E-Mail ein, die Sie beim Kauf verwendet haben, und wir senden Ihnen einen Anmeldelink.', emailPlaceholder: 'Kauf-E-Mail', sendLink: 'Magic Link senden', sending: 'Wird gesendet...', checkEmail: '📧 Prüfen Sie Ihre E-Mail. Der Link ist 15 Minuten gültig.', notFound: 'Keine Lizenz für diese E-Mail gefunden.' },
     },
     pt: {
-      win: { title: '⚠️ Se o Windows mostrar um aviso:', edge: '<strong>Aviso de download do Edge:</strong> "Manter" → "Manter mesmo assim"', smart: '<strong>SmartScreen (O Windows protegeu o computador):</strong> "Mais informações" → "Executar assim mesmo"', source: 'O app é <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">de código aberto</a> — você pode revisar todo o código.' },
+      win: { title: '⚠️ Se o Windows mostrar um aviso:', edge: '<strong>Aviso de download do Edge:</strong> "Manter" → "Manter mesmo assim"', smart: '<strong>SmartScreen (O Windows protegeu o computador):</strong> "Mais informações" → "Executar assim mesmo"' },
       nav: { features: 'Recursos', how: 'Como Funciona', faq: 'FAQ', privacy: 'Privacidade', download: 'Download Gratuito' },
       hero: { badge: '🚀 Disponível agora para Windows', h1: 'Tome notas de reuniões<br><span>de forma inteligente.</span>', sub: 'Grave suas reuniões no seu computador; transcrição, resumo e lista de ações em 60 segundos.' },
       features: { label: 'Recursos', title: 'Tudo que você precisa, nada mais', sub: 'Foque nas suas reuniões. Nós cuidamos das notas.' },
@@ -1495,7 +1492,7 @@
       mock: { status: '⏺ Gravando...', stop: '⏹ Parar e Resumir', transcript: 'Transcrição', summary: 'Resumo' },
       users: { label: 'Usuários', title: 'O que os primeiros usuários dizem?', t1: '"Não preciso mais tomar notas nas minhas reuniões Zoom. Aperto Parar e Resumir, tudo pronto em 30 segundos."', t1role: 'Gerente de Projetos', t2: '"Muito útil em reuniões com clientes. Transcrição + resumo + lista de ações de uma vez, sem precisar de chave API."', t2role: 'Consultora de Vendas', t3: '"O suporte ao turco é excelente. Em outras ferramentas, a qualidade era terrível. Com AssemblyAI é quase perfeito."', t3role: 'Desenvolvedor de Software' },
       hero: { badge: '⚡ Windows 10/11 · Grátis para começar', h1: 'Foque em cada reunião,<br><span>deixe a IA cuidar das notas.</span>', sub: 'Grave suas reuniões no seu computador; transcrição, resumo e lista de ações em 60 segundos.', dlBtn: '⬇ Começar grátis', howBtn: 'Como funciona?', noCreditCard: 'Nenhuma chave API necessária · Configuração em 2 minutos' },
-      trust: { local: 'Separação de falantes', openSource: 'Código aberto', langs: '50+ idiomas' },
+      trust: { local: 'Separação de falantes', langs: '50+ idiomas' },
       works: { label: 'Funciona com qualquer ferramenta de reunião', andMore: '+ mais' },
       roles: { label: 'Quem usa', title: 'Para cada profissional', r1: { title: 'Gerentes de Projeto', desc: 'Grave automaticamente reuniões de sprint e chamadas com clientes. Extraia tarefas instantaneamente.' }, r2: { title: 'Equipes de Vendas', desc: 'Grave demos de clientes, cole o resumo no CRM. Venda com foco total, sem tomar notas.' }, r3: { title: 'Jurídico e Consultoria', desc: 'Transcrições e resumos de reuniões com clientes em minutos; as notas ficam salvas no seu computador.' }, r4: { title: 'Desenvolvedores', desc: 'Documente automaticamente reuniões de design e sprint reviews. Configuração direta, sem chave API.' } },
       stats: { langs: 'Idiomas', processing: 'Tempo médio de processamento', bots: 'Gravações guardadas no seu dispositivo', price: 'Transcrições grátis todos os dias' },
@@ -1504,7 +1501,7 @@
       account: { label: 'Conta', title: 'Já tem licença? Entre', sub: 'Insira o email usado na compra e enviaremos um link de acesso.', emailPlaceholder: 'email da sua compra', sendLink: 'Enviar Magic Link', sending: 'Enviando...', checkEmail: '📧 Verifique seu email. O link é válido por 15 minutos.', notFound: 'Nenhuma licença encontrada para este email.' },
     },
     zh: {
-      win: { title: '⚠️ 如果 Windows 显示警告：', edge: '<strong>Edge 下载警告：</strong> “保留” → “仍然保留”', smart: '<strong>SmartScreen（Windows 已保护你的电脑）：</strong> “更多信息” → “仍要运行”', source: '本应用<a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">开源</a>，你可以查看全部代码。' },
+      win: { title: '⚠️ 如果 Windows 显示警告：', edge: '<strong>Edge 下载警告：</strong> “保留” → “仍然保留”', smart: '<strong>SmartScreen（Windows 已保护你的电脑）：</strong> “更多信息” → “仍要运行”' },
       nav: { features: '功能', how: '使用方式', faq: '常见问题', privacy: '隐私', download: '免费下载' },
       hero: { badge: '🚀 Windows版本现已发布', h1: '用智能方式<br><span>记录会议笔记。</span>', sub: '在电脑上录制会议，60 秒内生成转录、摘要和行动清单。' },
       features: { label: '功能', title: '您需要的一切，不多也不少', sub: '专注于会议，让我们处理笔记。' },
@@ -1526,7 +1523,7 @@
       mock: { status: '⏺ 录制中...', stop: '⏹ 停止并总结', transcript: '转录', summary: '摘要' },
       users: { label: '用户', title: '早期用户怎么说', t1: '"我不再需要在 Zoom 会议中记笔记了。我按停止并总结，30 秒内一切准备就绪。"', t1role: '项目经理', t2: '"在客户会议中非常有用。一次获得转录 + 摘要 + 行动列表，而且无需 API 密钥。"', t2role: '销售顾问', t3: '"土耳其语支持很出色。在其他工具中质量很差。用 AssemblyAI 几乎无误。"', t3role: '软件开发者' },
       hero: { badge: '⚡ Windows 10/11 · 现已免费', h1: '专注每一次会议，<br><span>让AI处理笔记。</span>', sub: '在电脑上录制会议，60 秒内生成转录、摘要和行动清单。', dlBtn: '⬇ 免费开始', howBtn: '如何使用？', noCreditCard: '无需API密钥 · 2分钟安装' },
-      trust: { local: '说话人区分', openSource: '开源', langs: '50+ 语言' },
+      trust: { local: '说话人区分', langs: '50+ 语言' },
       works: { label: '支持所有会议工具', andMore: '+ 更多' },
       roles: { label: '适用人群', title: '适合每位专业人士', r1: { title: '项目经理', desc: '自动生成会议记录和行动列表，告别手动记录。' }, r2: { title: '销售团队', desc: '完整记录客户通话，不遗漏任何承诺。' }, r3: { title: '法律与合规', desc: '精确转录，满足文档留存要求。' }, r4: { title: '开发者与技术团队', desc: '记录技术讨论，保留决策依据。' } },
       stats: { langs: '语言支持', processing: '平均处理时间', bots: '录音保存在你的设备上', price: '每天免费转录次数' },
@@ -1535,7 +1532,7 @@
       cta: { title: '用智能方式记录<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">下一场会议</span>', sub: '说话人区分 · 50+ 语言 · 无需信用卡', feat1: '即时安装', feat2: 'Windows 10/11', feat3: '自动更新', feat4: '开源' },
       account: { label: '账户', title: '已有许可证？登录', sub: '输入购买时使用的邮箱，我们会向你发送应用登录链接。', emailPlaceholder: '购买时使用的邮箱', sendLink: '发送 Magic Link', sending: '发送中...', checkEmail: '📧 请检查你的邮箱。链接 15 分钟内有效。', notFound: '未找到与该邮箱关联的许可证。' },
     },    ar: {
-      win: { title: '⚠️ إذا ظهر تحذير من Windows:', edge: '<strong>تحذير التنزيل في Edge:</strong> "الاحتفاظ" ← "الاحتفاظ على أي حال"', smart: '<strong>SmartScreen (قام Windows بحماية الكمبيوتر):</strong> "مزيد من المعلومات" ← "تشغيل على أي حال"', source: 'التطبيق <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">مفتوح المصدر</a>، ويمكنك مراجعة الكود بالكامل.' },
+      win: { title: '⚠️ إذا ظهر تحذير من Windows:', edge: '<strong>تحذير التنزيل في Edge:</strong> "الاحتفاظ" ← "الاحتفاظ على أي حال"', smart: '<strong>SmartScreen (قام Windows بحماية الكمبيوتر):</strong> "مزيد من المعلومات" ← "تشغيل على أي حال"' },
       nav: { features: 'المميزات', how: 'كيف يعمل', faq: 'الأسئلة الشائعة', privacy: 'الخصوصية', download: 'تحميل مجاني' },
       hero: { badge: '🚀 متاح الآن لـ Windows', h1: 'سجّل ملاحظات اجتماعاتك<br><span>بطريقة ذكية.</span>', sub: 'سجّل اجتماعاتك من جهازك، وستكون النص والملخص وقائمة الإجراءات جاهزة خلال 60 ثانية.' },
       features: { label: 'المميزات', title: 'كل ما تحتاجه، لا أكثر', sub: 'ركّز على اجتماعاتك. دعنا نتولى الملاحظات.' },
@@ -1557,7 +1554,7 @@
       mock: { status: '⏺ جارٍ التسجيل...', stop: '⏹ إيقاف وتلخيص', transcript: 'نص', summary: 'ملخص' },
       users: { label: 'المستخدمون', title: 'ماذا يقول المستخدمون الأوائل؟', t1: '"لم أعد بحاجة لتدوين ملاحظات في اجتماعات Zoom. أضغط إيقاف وتلخيص، كل شيء جاهز في 30 ثانية."', t1role: 'مدير مشروع', t2: '"مفيد جداً في اجتماعات العملاء. النص + الملخص + قائمة الإجراءات دفعة واحدة، دون الحاجة إلى مفتاح API."', t2role: 'مستشارة مبيعات', t3: '"دعم التركية ممتاز. في الأدوات الأخرى كانت الجودة سيئة. مع AssemblyAI تكاد تكون مثالية."', t3role: 'مطور برمجيات' },
       hero: { badge: '⚡ Windows 10/11 · مجاني الآن', h1: 'ركّز في كل اجتماع،<br><span>دع الذكاء الاصطناعي يتولى الملاحظات.</span>', sub: 'سجّل اجتماعاتك من جهازك، وستكون النص والملخص وقائمة الإجراءات جاهزة خلال 60 ثانية.', dlBtn: '⬇ ابدأ مجاناً', howBtn: 'كيف يعمل؟', noCreditCard: 'لا يلزم مفتاح API · التثبيت في دقيقتين' },
-      trust: { local: 'تمييز المتحدثين', openSource: 'مفتوح المصدر', langs: '50+ لغة' },
+      trust: { local: 'تمييز المتحدثين', langs: '50+ لغة' },
       works: { label: 'يعمل مع جميع أدوات الاجتماعات', andMore: '+ والمزيد' },
       roles: { label: 'من يستخدمه', title: 'لكل محترف', r1: { title: 'مديرو المشاريع', desc: 'محاضر اجتماعات وقوائم إجراءات تلقائية، بدون تدوين يدوي.' }, r2: { title: 'فرق المبيعات', desc: 'توثيق كامل لمكالمات العملاء دون تفويت أي التزام.' }, r3: { title: 'القانون والامتثال', desc: 'نسخ دقيق يلبي متطلبات الاحتفاظ بالوثائق.' }, r4: { title: 'المطورون والفرق التقنية', desc: 'توثيق النقاشات التقنية وحفظ سجل القرارات.' } },
       stats: { langs: 'دعم اللغات', processing: 'متوسط وقت المعالجة', bots: 'التسجيلات محفوظة على جهازك', price: 'عمليات نسخ مجانية يوميًا' },
@@ -1566,7 +1563,7 @@
       cta: { title: 'سجّل ملاحظات<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">اجتماعك القادم بذكاء</span>', sub: 'تمييز المتحدثين · 50+ لغة · بدون بطاقة ائتمان', feat1: 'تثبيت فوري', feat2: 'Windows 10/11', feat3: 'تحديثات تلقائية', feat4: 'مفتوح المصدر' },
       account: { label: 'الحساب', title: 'هل لديك ترخيص بالفعل؟ سجّل الدخول', sub: 'أدخل البريد الإلكتروني الذي استخدمته عند الشراء وسنرسل لك رابط تسجيل الدخول للتطبيق.', emailPlaceholder: 'البريد المستخدم عند الشراء', sendLink: 'إرسال رابط سحري', sending: 'جارٍ الإرسال...', checkEmail: '📧 تحقق من بريدك الإلكتروني. الرابط صالح لمدة 15 دقيقة.', notFound: 'لم يتم العثور على ترخيص لهذا البريد الإلكتروني.' },
     },    hi: {
-      win: { title: '⚠️ अगर Windows चेतावनी दिखाए:', edge: '<strong>Edge डाउनलोड चेतावनी:</strong> "Keep" (रखें) → "Keep anyway" (फिर भी रखें)', smart: '<strong>SmartScreen (Windows protected your PC):</strong> "More info" (अधिक जानकारी) → "Run anyway" (फिर भी चलाएँ)', source: 'ऐप <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">ओपन सोर्स</a> है — आप पूरा कोड देख सकते हैं।' },
+      win: { title: '⚠️ अगर Windows चेतावनी दिखाए:', edge: '<strong>Edge डाउनलोड चेतावनी:</strong> "Keep" (रखें) → "Keep anyway" (फिर भी रखें)', smart: '<strong>SmartScreen (Windows protected your PC):</strong> "More info" (अधिक जानकारी) → "Run anyway" (फिर भी चलाएँ)' },
       nav: { features: 'सुविधाएं', how: 'यह कैसे काम करता है', faq: 'FAQ', privacy: 'गोपनीयता', download: 'मुफ्त डाउनलोड' },
       hero: { badge: '🚀 Windows के लिए अभी उपलब्ध', h1: 'मीटिंग नोट्स लें<br><span>स्मार्ट तरीके से।</span>', sub: 'अपने कंप्यूटर से मीटिंग रिकॉर्ड करें — ट्रांसक्रिप्ट, सारांश और एक्शन लिस्ट 60 सेकंड में तैयार।' },
       features: { label: 'सुविधाएं', title: 'जो चाहिए वो सब, बाकी कुछ नहीं', sub: 'अपनी मीटिंग पर ध्यान दें। नोट्स हम संभालते हैं।' },
@@ -1588,7 +1585,7 @@
       mock: { status: '⏺ रिकॉर्डिंग हो रही है...', stop: '⏹ रोकें और सारांश करें', transcript: 'ट्रांसक्रिप्ट', summary: 'सारांश' },
       users: { label: 'उपयोगकर्ता', title: 'शुरुआती उपयोगकर्ता क्या कहते हैं?', t1: '"अब मुझे Zoom मीटिंग में नोट्स नहीं लेने पड़ते। मैं रोकें और सारांश दबाता हूं, 30 सेकंड में सब कुछ तैयार।"', t1role: 'प्रोजेक्ट मैनेजर', t2: '"क्लाइंट मीटिंग में बहुत उपयोगी। ट्रांसक्रिप्ट + सारांश + एक्शन लिस्ट एक बार में, और कोई API key नहीं चाहिए।"', t2role: 'सेल्स कंसल्टेंट', t3: '"तुर्की समर्थन बेहतरीन है। दूसरे टूल्स में गुणवत्ता खराब थी। AssemblyAI के साथ लगभग बेदाग।"', t3role: 'सॉफ्टवेयर डेवलपर' },
       hero: { badge: '⚡ Windows 10/11 · अभी मुफ्त', h1: 'हर मीटिंग में पूरा ध्यान दें,<br><span>AI नोट्स संभाल लेगा।</span>', sub: 'अपने कंप्यूटर से मीटिंग रिकॉर्ड करें — ट्रांसक्रिप्ट, सारांश और एक्शन लिस्ट 60 सेकंड में तैयार।', dlBtn: '⬇ मुफ्त शुरू करें', howBtn: 'यह कैसे काम करता है?', noCreditCard: 'क्रेडिट कार्ड की ज़रूरत नहीं · 2 मिनट में इंस्टॉल' },
-      trust: { local: 'स्पीकर पहचान', openSource: 'ओपन सोर्स', langs: '50+ भाषाएं' },
+      trust: { local: 'स्पीकर पहचान', langs: '50+ भाषाएं' },
       works: { label: 'सभी मीटिंग टूल्स के साथ काम करता है', andMore: '+ और अधिक' },
       roles: { label: 'कौन उपयोग करता है', title: 'हर प्रोफेशनल के लिए', r1: { title: 'प्रोजेक्ट मैनेजर', desc: 'स्वचालित मीटिंग मिनट्स और एक्शन लिस्ट, मैन्युअल नोट्स की ज़रूरत नहीं।' }, r2: { title: 'सेल्स टीम', desc: 'क्लाइंट कॉल का पूरा रिकॉर्ड, कोई प्रतिबद्धता नहीं छूटेगी।' }, r3: { title: 'लीगल और कंप्लायंस', desc: 'सटीक ट्रांसक्रिप्शन जो दस्तावेज़ीकरण आवश्यकताओं को पूरा करे।' }, r4: { title: 'डेवलपर्स और टेक टीम', desc: 'तकनीकी चर्चाओं का रिकॉर्ड, निर्णयों का इतिहास सुरक्षित।' } },
       stats: { langs: 'भाषा समर्थन', processing: 'औसत प्रोसेसिंग समय', bots: 'रिकॉर्डिंग आपके डिवाइस पर सुरक्षित', price: 'रोज़ मुफ्त ट्रांसक्रिप्शन' },
@@ -1597,10 +1594,10 @@
       cta: { title: 'अगली मीटिंग के नोट्स<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">स्मार्ट तरीके से लें</span>', sub: 'स्पीकर पहचान · 50+ भाषाएं · क्रेडिट कार्ड की ज़रूरत नहीं', feat1: 'तत्काल इंस्टॉलेशन', feat2: 'Windows 10/11', feat3: 'स्वचालित अपडेट', feat4: 'ओपन सोर्स' },
       account: { label: 'अकाउंट', title: 'क्या आपके पास पहले से लाइसेंस है? साइन इन करें', sub: 'खरीदते समय इस्तेमाल किया गया ईमेल दर्ज करें, हम ऐप के लिए लॉगिन लिंक भेजेंगे।', emailPlaceholder: 'खरीद में इस्तेमाल किया गया ईमेल', sendLink: 'मैजिक लिंक भेजें', sending: 'भेजा जा रहा है...', checkEmail: '📧 अपना ईमेल देखें। लिंक 15 मिनट तक मान्य है।', notFound: 'इस ईमेल के लिए कोई लाइसेंस नहीं मिला।' },
     },    ru: {
-      win: { title: '⚠️ Если Windows показывает предупреждение:', edge: '<strong>Предупреждение Edge при загрузке:</strong> «Сохранить» → «Всё равно сохранить»', smart: '<strong>SmartScreen (Система Windows защитила ваш компьютер):</strong> «Подробнее» → «Выполнить в любом случае»', source: 'Приложение с <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">открытым исходным кодом</a> — весь код можно посмотреть.' },
+      win: { title: '⚠️ Если Windows показывает предупреждение:', edge: '<strong>Предупреждение Edge при загрузке:</strong> «Сохранить» → «Всё равно сохранить»', smart: '<strong>SmartScreen (Система Windows защитила ваш компьютер):</strong> «Подробнее» → «Выполнить в любом случае»' },
       nav: { features: 'Функции', how: 'Как это работает', faq: 'FAQ', privacy: 'Конфиденциальность', download: 'Скачать бесплатно' },
       hero: { badge: '⚡ Windows 10/11 · Сейчас бесплатно', h1: 'Сосредоточьтесь на каждой встрече,<br><span>заметки возьмёт на себя ИИ.</span>', sub: 'Записывайте встречи на своём компьютере — транскрипт, резюме и список задач готовы за 60 секунд.', dlBtn: '⬇ Начать бесплатно', howBtn: 'Как это работает?', noCreditCard: 'Без кредитной карты · Установка 2 минуты' },
-      trust: { local: 'Разделение по спикерам', openSource: 'Открытый код', langs: '50+ языков' },
+      trust: { local: 'Разделение по спикерам', langs: '50+ языков' },
       works: { label: 'Работает со всеми инструментами для встреч', andMore: '+ ещё' },
       features: { label: 'Функции', title: 'Всё что нужно, ничего лишнего', sub: 'Сосредоточьтесь на встрече. Заметки — наша забота.' },
       feat: { '1': { title: 'Запись на вашем компьютере', desc: 'Записывает аудиовыход и микрофон компьютера и превращает запись в транскрипт, резюме и список задач.' }, '2': { title: 'Автоматическая транскрипция', desc: 'Высокоточный перевод речи в текст с AssemblyAI, поддержка 99 языков.' }, '3': { title: 'AI-резюме и задачи', desc: 'GPT-4o-mini суммирует встречу в 3-5 пунктах и составляет список задач.' }, '4': { title: 'Заметки на вашем устройстве', desc: 'Транскрипты и резюме сохраняются в папке приложения на вашем компьютере; удаляйте их когда угодно.' }, '5': { title: 'Идентификация говорящих', desc: 'AssemblyAI добавляет метки "Говорящий A / Говорящий B" — кто что сказал.' }, '6': { title: 'Полнотекстовый поиск', desc: 'Мгновенный поиск по прошлым записям встреч.' } },
@@ -1618,10 +1615,10 @@
       cta: { title: 'Записывайте заметки<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">следующей встречи умно</span>', sub: 'Разделение по спикерам · 50+ языков · Без кредитной карты', feat1: 'Мгновенная установка', feat2: 'Windows 10/11', feat3: 'Автоматические обновления', feat4: 'Открытый код' },
       account: { label: 'Аккаунт', title: 'Уже есть лицензия? Войдите', sub: 'Введите email, который вы использовали при покупке, и мы отправим ссылку для входа в приложение.', emailPlaceholder: 'email, использованный при покупке', sendLink: 'Отправить Magic Link', sending: 'Отправка...', checkEmail: '📧 Проверьте почту. Ссылка действует 15 минут.', notFound: 'Для этого email лицензия не найдена.' },
     },    ja: {
-      win: { title: '⚠️ Windows で警告が表示された場合:', edge: '<strong>Edge のダウンロード警告:</strong> 「保存」→「保持する」', smart: '<strong>SmartScreen（Windows によって PC が保護されました）:</strong> 「詳細情報」→「実行」', source: 'このアプリは<a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">オープンソース</a>です。すべてのコードを確認できます。' },
+      win: { title: '⚠️ Windows で警告が表示された場合:', edge: '<strong>Edge のダウンロード警告:</strong> 「保存」→「保持する」', smart: '<strong>SmartScreen（Windows によって PC が保護されました）:</strong> 「詳細情報」→「実行」' },
       nav: { features: '機能', how: '使い方', faq: 'FAQ', privacy: 'プライバシー', download: '無料ダウンロード' },
       hero: { badge: '⚡ Windows 10/11 · 今すぐ無料', h1: 'すべての会議に集中して、<br><span>AIがノートを取ります。</span>', sub: 'PCで会議を録音するだけで、文字起こし・サマリー・アクションリストが60秒で完成します。', dlBtn: '⬇ 無料で始める', howBtn: '使い方は？', noCreditCard: 'クレジットカード不要 · 2分でインストール' },
-      trust: { local: '話者分離', openSource: 'オープンソース', langs: '50以上の言語' },
+      trust: { local: '話者分離', langs: '50以上の言語' },
       works: { label: 'すべての会議ツールで動作', andMore: '+ さらに多く' },
       features: { label: '機能', title: '必要なものだけ、余計なものなし', sub: '会議に集中してください。メモは私たちが取ります。' },
       feat: { '1': { title: 'あなたのPCで録音', desc: 'PCの音声出力とマイクを録音し、文字起こし・サマリー・アクションリストにまとめます。' }, '2': { title: '自動文字起こし', desc: 'AssemblyAIで99言語対応の高精度音声テキスト変換。' }, '3': { title: 'AIサマリーとアクション', desc: 'GPT-4o-miniが会議を3〜5点にまとめ、アクションリストを作成。' }, '4': { title: 'メモはデバイスに保存', desc: '文字起こしとサマリーはPC上のアプリフォルダに保存され、いつでも削除できます。' }, '5': { title: '話者識別', desc: 'AssemblyAIが「話者A / 話者B」ラベルを付けます。' }, '6': { title: '全文検索', desc: '過去の会議記録を即時検索。' } },
@@ -1639,10 +1636,10 @@
       cta: { title: '次の会議のメモを<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">スマートに取ろう</span>', sub: '話者分離 · 50以上の言語 · クレジットカード不要', feat1: '即時インストール', feat2: 'Windows 10/11', feat3: '自動更新', feat4: 'オープンソース' },
       account: { label: 'アカウント', title: 'ライセンスをお持ちですか？サインイン', sub: '購入時に使ったメールアドレスを入力すると、アプリ用のログインリンクを送信します。', emailPlaceholder: '購入時に使ったメールアドレス', sendLink: 'Magic Linkを送信', sending: '送信中...', checkEmail: '📧 メールを確認してください。リンクは15分間有効です。', notFound: 'このメールアドレスのライセンスが見つかりません。' },
     },    id: {
-      win: { title: '⚠️ Jika Windows menampilkan peringatan:', edge: '<strong>Peringatan unduhan Edge:</strong> "Simpan" → "Tetap simpan"', smart: '<strong>SmartScreen (Windows melindungi PC Anda):</strong> "Info selengkapnya" → "Tetap jalankan"', source: 'Aplikasi ini <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">open source</a> — Anda bisa memeriksa seluruh kodenya.' },
+      win: { title: '⚠️ Jika Windows menampilkan peringatan:', edge: '<strong>Peringatan unduhan Edge:</strong> "Simpan" → "Tetap simpan"', smart: '<strong>SmartScreen (Windows melindungi PC Anda):</strong> "Info selengkapnya" → "Tetap jalankan"' },
       nav: { features: 'Fitur', how: 'Cara Kerja', faq: 'FAQ', privacy: 'Privasi', download: 'Unduh Gratis' },
       hero: { badge: '⚡ Windows 10/11 · Gratis Sekarang', h1: 'Fokus penuh di setiap rapat,<br><span>biarkan AI menangani catatan.</span>', sub: 'Rekam rapat dari komputer Anda — transkrip, ringkasan, dan daftar tindakan siap dalam 60 detik.', dlBtn: '⬇ Mulai Gratis', howBtn: 'Cara Kerja?', noCreditCard: 'Tanpa kartu kredit · Instalasi 2 menit' },
-      trust: { local: 'Pemisahan pembicara', openSource: 'Open Source', langs: '50+ Bahasa' },
+      trust: { local: 'Pemisahan pembicara', langs: '50+ Bahasa' },
       works: { label: 'Bekerja dengan semua alat rapat', andMore: '+ lainnya' },
       features: { label: 'Fitur', title: 'Semua yang dibutuhkan, tidak lebih', sub: 'Fokus pada rapat Anda. Biarkan kami yang mencatat.' },
       feat: { '1': { title: 'Rekam di Komputer Anda', desc: 'Merekam output audio dan mikrofon komputer Anda, lalu mengubahnya menjadi transkrip, ringkasan, dan daftar tindakan.' }, '2': { title: 'Transkripsi Otomatis', desc: 'Speech-to-text akurasi tinggi dengan AssemblyAI, mendukung 99 bahasa.' }, '3': { title: 'Ringkasan AI & Aksi', desc: 'GPT-4o-mini meringkas rapat dalam 3-5 poin dan membuat daftar tindakan.' }, '4': { title: 'Catatan di perangkat Anda', desc: 'Transkrip dan ringkasan disimpan di folder aplikasi di komputer Anda; hapus kapan saja.' }, '5': { title: 'Identifikasi Pembicara', desc: 'AssemblyAI memberi label "Pembicara A / Pembicara B".' }, '6': { title: 'Pencarian Teks Lengkap', desc: 'Cari instan di rekaman rapat sebelumnya.' } },
@@ -1660,10 +1657,10 @@
       cta: { title: 'Catat rapat berikutnya<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">dengan cara cerdas</span>', sub: 'Pemisahan pembicara · 50+ bahasa · Tanpa kartu kredit', feat1: 'Instalasi instan', feat2: 'Windows 10/11', feat3: 'Update otomatis', feat4: 'Open source' },
       account: { label: 'Akun', title: 'Sudah punya lisensi? Masuk', sub: 'Masukkan email yang Anda gunakan saat membeli dan kami akan mengirim tautan masuk untuk aplikasi.', emailPlaceholder: 'email yang digunakan saat membeli', sendLink: 'Kirim Magic Link', sending: 'Mengirim...', checkEmail: '📧 Periksa email Anda. Tautan berlaku selama 15 menit.', notFound: 'Tidak ada lisensi untuk email ini.' },
     },    ko: {
-      win: { title: '⚠️ Windows 경고가 표시되면:', edge: '<strong>Edge 다운로드 경고:</strong> "유지" → "그래도 계속"', smart: '<strong>SmartScreen (Windows의 PC 보호):</strong> "추가 정보" → "실행"', source: '이 앱은 <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">오픈 소스</a>이므로 전체 코드를 확인할 수 있습니다.' },
+      win: { title: '⚠️ Windows 경고가 표시되면:', edge: '<strong>Edge 다운로드 경고:</strong> "유지" → "그래도 계속"', smart: '<strong>SmartScreen (Windows의 PC 보호):</strong> "추가 정보" → "실행"' },
       nav: { features: '기능', how: '사용 방법', faq: 'FAQ', privacy: '개인정보', download: '무료 다운로드' },
       hero: { badge: '⚡ Windows 10/11 · 지금 무료', h1: '모든 회의에 집중하세요,<br><span>AI가 노트를 처리합니다.</span>', sub: '컴퓨터에서 회의를 녹음하면 트랜스크립트·요약·실행 항목이 60초 안에 준비됩니다.', dlBtn: '⬇ 무료로 시작', howBtn: '사용 방법?', noCreditCard: '신용카드 불필요 · 2분 설치' },
-      trust: { local: '화자 구분', openSource: '오픈소스', langs: '50개 이상 언어' },
+      trust: { local: '화자 구분', langs: '50개 이상 언어' },
       works: { label: '모든 회의 도구와 호환', andMore: '+ 더 많이' },
       features: { label: '기능', title: '필요한 모든 것, 그 이상은 없음', sub: '회의에 집중하세요. 메모는 저희가 처리합니다.' },
       feat: { '1': { title: '내 컴퓨터에서 녹음', desc: '컴퓨터의 오디오 출력과 마이크를 녹음해 트랜스크립트, 요약, 실행 항목으로 정리합니다.' }, '2': { title: '자동 트랜스크립션', desc: 'AssemblyAI로 99개 언어 지원 고정밀 음성 텍스트 변환.' }, '3': { title: 'AI 요약 및 액션', desc: 'GPT-4o-mini가 회의를 3~5개 포인트로 요약하고 액션 리스트를 추출.' }, '4': { title: '메모는 내 기기에', desc: '트랜스크립트와 요약은 컴퓨터의 앱 폴더에 저장되며 언제든 삭제할 수 있습니다.' }, '5': { title: '화자 식별', desc: 'AssemblyAI가 "화자 A / 화자 B" 레이블을 붙입니다.' }, '6': { title: '전체 텍스트 검색', desc: '지난 회의 기록을 즉시 검색합니다.' } },
@@ -1681,10 +1678,10 @@
       cta: { title: '다음 회의 메모를<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">스마트하게 기록하세요</span>', sub: '화자 구분 · 50개+ 언어 · 신용카드 불필요', feat1: '즉시 설치', feat2: 'Windows 10/11', feat3: '자동 업데이트', feat4: '오픈소스' },
       account: { label: '계정', title: '이미 라이선스가 있나요? 로그인', sub: '구매할 때 사용한 이메일을 입력하면 앱 로그인 링크를 보내드립니다.', emailPlaceholder: '구매 시 사용한 이메일', sendLink: '매직 링크 보내기', sending: '전송 중...', checkEmail: '📧 이메일을 확인하세요. 링크는 15분 동안 유효합니다.', notFound: '이 이메일에 대한 라이선스를 찾을 수 없습니다.' },
     },    bn: {
-      win: { title: '⚠️ Windows সতর্কতা দেখালে:', edge: '<strong>Edge ডাউনলোড সতর্কতা:</strong> "Keep" (রাখুন) → "Keep anyway" (তবুও রাখুন)', smart: '<strong>SmartScreen (Windows protected your PC):</strong> "More info" (আরও তথ্য) → "Run anyway" (তবুও চালান)', source: 'অ্যাপটি <a href="https://github.com/idrsdg/velnot" target="_blank" rel="noopener" style="color:inherit;">ওপেন সোর্স</a> — আপনি সব কোড দেখতে পারেন।' },
+      win: { title: '⚠️ Windows সতর্কতা দেখালে:', edge: '<strong>Edge ডাউনলোড সতর্কতা:</strong> "Keep" (রাখুন) → "Keep anyway" (তবুও রাখুন)', smart: '<strong>SmartScreen (Windows protected your PC):</strong> "More info" (আরও তথ্য) → "Run anyway" (তবুও চালান)' },
       nav: { features: 'বৈশিষ্ট্য', how: 'কীভাবে কাজ করে', faq: 'FAQ', privacy: 'গোপনীয়তা', download: 'বিনামূল্যে ডাউনলোড' },
       hero: { badge: '⚡ Windows 10/11 · এখন বিনামূল্যে', h1: 'প্রতিটি মিটিংয়ে মনোযোগ দিন,<br><span>AI নোট নেবে।</span>', sub: 'কম্পিউটার থেকে মিটিং রেকর্ড করুন — ট্রান্সক্রিপ্ট, সারাংশ ও কাজের তালিকা ৬০ সেকেন্ডে প্রস্তুত।', dlBtn: '⬇ বিনামূল্যে শুরু করুন', howBtn: 'কীভাবে কাজ করে?', noCreditCard: 'ক্রেডিট কার্ডের প্রয়োজন নেই · ২ মিনিটে ইনস্টল' },
-      trust: { local: 'বক্তা শনাক্তকরণ', openSource: 'ওপেন সোর্স', langs: '৫০+ ভাষা' },
+      trust: { local: 'বক্তা শনাক্তকরণ', langs: '৫০+ ভাষা' },
       works: { label: 'সব মিটিং টুলের সাথে কাজ করে', andMore: '+ আরও' },
       features: { label: 'বৈশিষ্ট্য', title: 'যা দরকার সবই আছে, বাড়তি কিছু নেই', sub: 'আপনার মিটিংয়ে মনোযোগ দিন। নোট নেওয়া আমাদের কাজ।' },
       feat: { '1': { title: 'আপনার কম্পিউটারে রেকর্ডিং', desc: 'কম্পিউটারের অডিও আউটপুট ও মাইক্রোফোন রেকর্ড করে ট্রান্সক্রিপ্ট, সারাংশ ও কাজের তালিকা তৈরি করে।' }, '2': { title: 'স্বয়ংক্রিয় ট্রান্সক্রিপশন', desc: 'AssemblyAI দিয়ে ৯৯টি ভাষায় উচ্চ-নির্ভুলতার স্পিচ-টু-টেক্সট।' }, '3': { title: 'AI সারাংশ ও অ্যাকশন', desc: 'GPT-4o-mini মিটিং ৩-৫ পয়েন্টে সারসংক্ষেপ করে এবং অ্যাকশন লিস্ট তৈরি করে।' }, '4': { title: 'নোট আপনার ডিভাইসে', desc: 'ট্রান্সক্রিপ্ট ও সারাংশ আপনার কম্পিউটারের অ্যাপ ফোল্ডারে সংরক্ষিত হয়; যখন খুশি মুছে ফেলতে পারেন।' }, '5': { title: 'বক্তা সনাক্তকরণ', desc: 'AssemblyAI "বক্তা A / বক্তা B" লেবেল দেয়।' }, '6': { title: 'পূর্ণ টেক্সট অনুসন্ধান', desc: 'পূর্ববর্তী মিটিং রেকর্ডে তাৎক্ষণিক অনুসন্ধান।' } },
