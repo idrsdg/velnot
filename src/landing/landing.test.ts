@@ -46,9 +46,10 @@ describe('landing i18n', () => {
     expect(missing).toEqual([]);
   });
 
-  it('translates the hero headline, caption and every scene string in all 14 languages', () => {
+  it('translates the hero headline, caption and every app-mock string in all 14 languages', () => {
     const sceneKeys = Object.keys(get(T.tr, 'scene') as Dict);
-    expect(sceneKeys.length).toBeGreaterThanOrEqual(14);
+    expect(sceneKeys.sort()).toEqual(['alt', 'l1', 'l2', 'l3', 'rec', 'sample', 'speaker', 't1', 't2', 't3', 'todo']);
+    for (const l of LANGS) expect(Object.keys(get(T[l.code], 'scene') as Dict).sort(), l.code).toEqual(sceneKeys);
     const own = ['hero.h1', 'stage.note', ...sceneKeys.map((k) => `scene.${k}`)];
     for (const l of LANGS) for (const k of own) {
       const v = get(T[l.code], k);
@@ -68,8 +69,8 @@ describe('landing i18n', () => {
   });
 
   it('ships no unused translation keys', () => {
-    // keys read by scripts rather than markup: modal.checkEmail (download dialog), scene.* (3D hero canvas)
-    const used = (k: string) => keys.has(k) || k === 'modal.checkEmail' || k.startsWith('scene.');
+    // keys read by scripts rather than markup: modal.checkEmail (download dialog)
+    const used = (k: string) => keys.has(k) || k === 'modal.checkEmail';
     const leaves = (o: unknown, p = ''): string[] =>
       Object.entries(o as Dict).flatMap(([k, v]) => (v && typeof v === 'object' ? leaves(v, `${p}${k}.`) : [`${p}${k}`]));
     for (const l of LANGS) expect(leaves(T[l.code]).filter((k) => !used(k)), l.code).toEqual([]);
@@ -83,18 +84,22 @@ describe('landing i18n', () => {
     }
   });
 
-  it('labels the scene content as sample content in every language', () => {
+  it('labels the app mock as sample content in every language', () => {
     for (const l of LANGS) {
       expect(get(T[l.code], 'scene.sample'), l.code).toBeTruthy();
       expect(get(T[l.code], 'stage.note'), l.code).toBeTruthy();
     }
+    // both panels of the mock carry the sample tag, and the caption under it says so too
+    expect(html.match(/class="tag" data-i18n="scene\.sample"/g)).toHaveLength(2);
+    expect(html).toContain('class="hero-cap" data-i18n="stage.note"');
+    expect(html).toContain('data-i18n-aria="scene.alt"');
   });
 });
 
 describe('landing stays minimal', () => {
   const count = (re: RegExp) => (html.match(re) || []).length;
   it('keeps the section set small: 4 features, 3 steps, at most 5 FAQ items', () => {
-    expect(count(/data-i18n="feat\.\d\.title"/g) - 1).toBe(4); // the sheet stack reuses feat.3.title
+    expect(count(/data-i18n="feat\.\d\.title"/g)).toBe(4);
     expect(count(/data-i18n="how\.step\d\.title"/g)).toBe(3);
     expect(count(/class="faq-item"/g)).toBeLessThanOrEqual(5);
     expect(count(/data-i18n="privacy\.item\d"/g)).toBeLessThanOrEqual(3);
@@ -127,7 +132,7 @@ describe('landing assets and content rules', () => {
   it('ships the Velnot emblem: favicons, touch icon, manifest, header logo and footer mark on every page', () => {
     const exists = (f: string) => fs.existsSync(path.join(SITE, f));
     for (const f of ['favicon.ico', 'og-image.png', 'site.webmanifest', 'assets/brand/favicon.svg', 'assets/brand/favicon-32.png',
-      'assets/brand/apple-touch-icon.png', 'assets/brand/icon-192.png', 'assets/brand/icon-512.png', 'assets/brand/logo-header.svg', 'assets/brand/mark.svg']) {
+      'assets/brand/apple-touch-icon.png', 'assets/brand/icon-192.png', 'assets/brand/icon-512.png', 'assets/brand/logo-header.svg', 'assets/brand/logo-header-light.svg', 'assets/brand/mark.svg']) {
       expect(exists(f), f).toBe(true);
     }
     for (const p of PAGES) {
@@ -136,7 +141,7 @@ describe('landing assets and content rules', () => {
       expect(s, p).not.toContain('logo-dot');
       for (const needle of ['href="/favicon.ico"', 'href="/assets/brand/favicon.svg"', 'href="/assets/brand/favicon-32.png"',
         'rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"', 'rel="manifest" href="/site.webmanifest"',
-        'class="logo-img" src="/assets/brand/logo-header.svg" alt="Velnot"', 'class="foot-brand"><img src="/assets/brand/mark.svg"']) {
+        'class="logo-img" src="/assets/brand/logo-header-light.svg" alt="Velnot"', 'class="foot-brand"><img src="/assets/brand/mark.svg"']) {
         expect(s, `${p}: ${needle}`).toContain(needle);
       }
     }
@@ -161,10 +166,13 @@ describe('landing assets and content rules', () => {
     expect(fs.existsSync(path.join(SITE, 'assets/fonts/jost-cyrillic-wght-normal.woff2'))).toBe(true);
   });
 
-  it('keeps the hero photo web-sized and credits it (CC BY-SA 4.0)', () => {
-    expect(fs.statSync(path.join(SITE, 'assets/img/reel-recorder.jpg')).size).toBeLessThanOrEqual(256 * 1024);
-    expect(html).toContain('creativecommons.org/licenses/by-sa/4.0/');
-    expect(html).toContain('File:Beocord_1100_open_reel_tape_recorder.jpg');
+  it('has no 3D scene, WebGL bundle or hero photo left', () => {
+    for (const f of ['assets/studio-hero.min.js', 'assets/three-LICENSE.txt', 'assets/img/reel-recorder.jpg', 'assets/spring.js']) {
+      expect(fs.existsSync(path.join(SITE, f)), f).toBe(false);
+    }
+    expect(fs.existsSync(path.resolve(SITE, '../scripts/landing-hero'))).toBe(false);
+    for (const p of PAGES) expect(read(p), p).not.toMatch(/studio-hero|reel-recorder|three\.js|webgl|creativecommons/i);
+    expect(read('assets/landing.js')).not.toMatch(/webgl|getContext/i);
   });
 
   it('keeps the download path, the support address and no GitHub links or prices', () => {
@@ -176,5 +184,44 @@ describe('landing assets and content rules', () => {
       expect(s, p).not.toMatch(/github\.com/i);
       expect(s, p).not.toMatch(/[$€£₺]\s?\d|\d\s?(?:USD|EUR|TL)\b|\/mo\b|per month/i);
     }
+  });
+});
+
+describe('landing hero app mock (light theme)', () => {
+  const css = read('assets/velnot.css');
+  const js = read('assets/landing.js');
+
+  it('renders the product mock in HTML: record dot, timer, waveform, 3 speaker-labelled lines, 3 action items', () => {
+    expect(html).toContain('id="heroApp"');
+    expect(html).toMatch(/class="app-rec"><i class="rec-dot"><\/i><span data-i18n="scene\.rec">/);
+    expect(html).toContain('id="recTime"');
+    expect(html).toContain('id="recWave"');
+    expect(html.match(/class="tx-line"/g)).toHaveLength(3);
+    for (const k of ['l1', 'l2', 'l3', 't1', 't2', 't3']) expect(html).toContain(`data-i18n="scene.${k}"`);
+    expect(html.match(/data-i18n="scene\.speaker"/g)).toHaveLength(3);
+    expect(html.match(/<svg class="cb"/g)).toHaveLength(3);
+    expect(html).not.toMatch(/<canvas|class="hero-stage"|sheets-stage|ON AIR/);
+  });
+
+  it('shows the final state with reduced motion (CSS and JS)', () => {
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*animation: none !important/);
+    expect(css).toMatch(/\.rm \*/);
+    // the hidden-until-animated state only applies once JS marks the window live
+    expect(css).toMatch(/\.app\.is-live \.tx-line \{ opacity: 0/);
+    expect(js).toContain("matchMedia('(prefers-reduced-motion: reduce)')");
+    expect(js).toMatch(/if \(RM\) \{ app\.classList\.add\('is-done'\);[^}]*classList\.add\('in'\)/);
+    expect(js.indexOf("classList.add('is-live')")).toBeGreaterThan(js.indexOf('if (RM)'));
+  });
+
+  it('uses the light palette with coral as the single accent', () => {
+    expect(css).toContain('color-scheme: light');
+    expect(css).toMatch(/--bg: #FFFFFF/);
+    expect(css).toMatch(/--ink: #0B1024/);
+    expect(css).toMatch(/--coral: #FF6B5B/);
+    expect(css).not.toMatch(/--foam|--navy|ON AIR/);
+    for (const p of PAGES) expect(read(p), p).toContain('<meta name="theme-color" content="#ffffff" />');
+    const logo = read('assets/brand/logo-header-light.svg');
+    expect(logo).toContain('#0b1024');
+    expect(logo).toContain('#ff6b5b');
   });
 });

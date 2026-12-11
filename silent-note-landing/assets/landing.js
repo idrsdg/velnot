@@ -1,54 +1,84 @@
-/* Velnot landing — "Gece radyo stüdyosu" runtime.
-   Transcript sheet stack, scroll depth and copy polish. All motion runs on Spring.createSpringSystem
-   (fixed 1/120 s step). The hero scene lives in studio-hero.min.js; without WebGL the photo fallback in the
-   markup stays as it is, so nothing here has to mount a replacement. */
+/* Velnot landing runtime: the hero app mock (a sample meeting being recorded) and copy polish.
+   The mock plays once: transcript lines appear, then the three action items tick in; the timer and the
+   waveform keep running while the window is on screen. With reduced motion (or ?rm=1) the final state is
+   shown as it is: every line, every tick, a still waveform and no timer. */
 (function () {
   'use strict';
-  var Spring = window.Spring;
-  var createSpringSystem = Spring.createSpringSystem, SPRING_SOFT = Spring.SPRING_SOFT;
   var params = new URLSearchParams(location.search);
-  var RM = Spring.prefersReducedMotion() || params.get('rm') === '1';
+  var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var RM = (mq && mq.matches) || params.get('rm') === '1';
   if (RM) document.documentElement.classList.add('rm');
 
-  /* ---------- transcript sheet stack (CSS 3D; layers separate as you scroll in) ---------- */
-  function Sheets() {
-    var stage = document.getElementById('sheetsStage'); if (!stage) return null;
-    var sheets = [].slice.call(stage.querySelectorAll('.sheet'));
-    var sys = createSpringSystem({ onFrame: function () {
-      var k = sys.value(sp), tilt = sys.value(tl);
-      sheets.forEach(function (el, i) {
-        var d = sheets.length - 1 - i;
-        el.style.transform = 'translate3d(' + (d * 26 * k).toFixed(1) + 'px,' + (-d * 34 * k).toFixed(1) + 'px,' + (d * (6 + 84 * k)).toFixed(1) + 'px) rotateZ(' + (d * 1.6 * k).toFixed(2) + 'deg)';
-      });
-      stage.firstElementChild.style.transform = 'rotateX(' + (54 - tilt * 6).toFixed(2) + 'deg) rotateZ(' + (-30 + tilt * 4).toFixed(2) + 'deg)' + (innerWidth < 600 ? ' scale(.56)' : '');
-    } });
-    var sp = sys.add(0, SPRING_SOFT), tl = sys.add(0, SPRING_SOFT);
-    function onScroll() {
-      var r = stage.getBoundingClientRect(), vh = innerHeight;
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      sys.set(sp, RM ? 1 : Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.9))));
-      sys.set(tl, RM ? 0.5 : Math.max(0, Math.min(1, (vh * 0.5 - r.top) / vh + 0.5)));
+  /* ---------- hero app mock ---------- */
+  function Hero() {
+    var app = document.getElementById('heroApp'); if (!app) return;
+    var lines = [].slice.call(app.querySelectorAll('.tx-line'));
+    var todos = [].slice.call(app.querySelectorAll('.todo li'));
+    var timeEl = document.getElementById('recTime');
+    var svg = document.getElementById('recWave');
+    var NS = 'http://www.w3.org/2000/svg', BARS = 60, bars = [], levels = [];
+
+    // Deterministic pseudo-speech envelope: syllable bursts with short pauses between phrases.
+    var seed = 11, t = 0;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function level() {
+      t += 1;
+      var phrase = Math.sin(t / 9) * 0.5 + 0.5, syl = Math.abs(Math.sin(t / 1.7));
+      var v = 0.22 + 0.78 * (0.35 + 0.65 * phrase) * (0.4 + 0.6 * syl) * (0.65 + 0.35 * rnd());
+      return t % 47 < 3 ? 0.2 + 0.06 * rnd() : v; // a short breath now and then
     }
-    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
-    if (RM) { sys.jump(sp, 1); sys.jump(tl, 0.5); } else onScroll();
-    return { sync: onScroll };
+    for (var i = 0; i < BARS; i++) {
+      var r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', (i * 4 + 0.75).toFixed(2)); r.setAttribute('width', '2.5'); r.setAttribute('rx', '1.25');
+      svg.appendChild(r); bars.push(r); levels.push(level());
+    }
+    function drawWave() {
+      for (var i = 0; i < BARS; i++) {
+        var h = Math.max(2.5, levels[i] * 28);
+        bars[i].setAttribute('y', (16 - h / 2).toFixed(2)); bars[i].setAttribute('height', h.toFixed(2));
+        bars[i].setAttribute('class', i > BARS - 9 ? 'now' : '');
+      }
+    }
+    drawWave();
+
+    var sec = 8 * 60 + 14;
+    function drawTime() {
+      var h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, s = sec % 60;
+      timeEl.textContent = [h, m, s].map(function (n) { return (n < 10 ? '0' : '') + n; }).join(':');
+    }
+    drawTime();
+
+    if (RM) { app.classList.add('is-done'); lines.concat(todos).forEach(function (el) { el.classList.add('in'); }); return; }
+
+    // Entrance timeline (ms after the window is first seen).
+    app.classList.add('is-live');
+    var started = false;
+    function start() {
+      if (started) return; started = true;
+      lines.forEach(function (el, i) { setTimeout(function () { el.classList.add('in'); }, 500 + i * 1100); });
+      todos.forEach(function (el, i) { setTimeout(function () { el.classList.add('in'); }, 3900 + i * 650); });
+      setTimeout(function () { app.classList.add('is-done'); }, 5600);
+    }
+
+    // Live parts run only while the window is visible on screen.
+    var visible = true, waveTimer = 0, clockTimer = 0;
+    function run() {
+      var on = visible && document.visibilityState !== 'hidden';
+      if (on && !waveTimer) {
+        waveTimer = setInterval(function () { levels.shift(); levels.push(level()); drawWave(); }, 110);
+        clockTimer = setInterval(function () { sec++; drawTime(); }, 1000);
+      } else if (!on && waveTimer) {
+        clearInterval(waveTimer); clearInterval(clockTimer); waveTimer = clockTimer = 0;
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); run(); }, { rootMargin: '40px' }).observe(app);
+    } else { start(); }
+    document.addEventListener('visibilitychange', run);
+    run();
   }
 
-  /* ---------- depth: [data-depth] panels drift against scroll on one soft spring ---------- */
-  function Depth() {
-    var els = [].slice.call(document.querySelectorAll('[data-depth]')); if (!els.length || RM) return;
-    var sys = createSpringSystem({ onFrame: function () {
-      var y = sys.value(sy), vh = innerHeight;
-      els.forEach(function (el) { var top = el._top - y + el.offsetHeight / 2 - vh / 2; el.style.setProperty('--py', (top * +el.dataset.depth).toFixed(2) + 'px'); });
-    } });
-    var sy = sys.add(scrollY, SPRING_SOFT, 0.05);
-    var measure = function () { els.forEach(function (el) { el.style.setProperty('--py', '0px'); el._top = el.getBoundingClientRect().top + scrollY; }); };
-    measure(); addEventListener('resize', measure); addEventListener('load', measure);
-    addEventListener('scroll', function () { sys.set(sy, scrollY); }, { passive: true });
-    sys.jump(sy, scrollY);
-  }
-
-  /* ---------- copy polish: "AI" in mono inside headlines, no leading emoji on keys/badges ---------- */
+  /* ---------- copy polish: "AI" kept as one token, no leading emoji on buttons/badges ---------- */
   var EMO = /^(?:[←-⇿⌀-➿⬀-⯿️‍]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF])+\s*/;
   function polish() {
     document.querySelectorAll('.noemo').forEach(function (el) {
@@ -56,33 +86,18 @@
       while (n && !n.nodeValue.trim()) n = w.nextNode();
       if (n) { var c = n.nodeValue.replace(/^\s+/, '').replace(EMO, ''); if (c !== n.nodeValue) n.nodeValue = c; }
     });
-    document.querySelectorAll('.js-ai').forEach(function (el) {
-      if (el.querySelector('abbr.ai')) return;
-      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), list = [], n;
-      while ((n = w.nextNode())) if (/\bAI\b/.test(n.nodeValue)) list.push(n);
-      list.forEach(function (t) {
-        var parts = t.nodeValue.split(/\bAI\b/), frag = document.createDocumentFragment();
-        parts.forEach(function (p, i) {
-          if (i) { var a = document.createElement('abbr'); a.className = 'ai'; a.textContent = 'AI'; frag.appendChild(a); }
-          if (p) frag.appendChild(document.createTextNode(p));
-        });
-        t.parentNode.replaceChild(frag, t);
-      });
-    });
     // Translations of cta.title may carry an old inline gradient span: the theme styles the span itself.
     document.querySelectorAll('.cta h2 span[style]').forEach(function (s) { s.removeAttribute('style'); });
   }
   if (typeof window.setLang === 'function') {
     var orig = window.setLang;
-    window.setLang = function () { orig.apply(this, arguments); polish(); dispatchEvent(new CustomEvent('vn:lang')); };
+    window.setLang = function () { orig.apply(this, arguments); polish(); };
   }
 
   /* ---------- wiring ---------- */
-  Depth();
-  var sheets = Sheets();
   document.addEventListener('DOMContentLoaded', function () {
     // QA hook: ?lang=xx switches language (and saves it, like the menu does).
     if (params.get('lang') && typeof window.setLang === 'function') window.setLang(params.get('lang'));
-    polish(); if (sheets) sheets.sync();
+    polish(); Hero();
   });
 })();

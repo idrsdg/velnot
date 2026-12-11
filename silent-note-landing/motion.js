@@ -190,5 +190,5 @@
     });
   }
 
-  // The hero scene lives in /assets/studio-hero.min.js (photo fallback in the markup).
+  // The hero app mock is animated in /assets/landing.js.
 })();

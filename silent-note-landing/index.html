@@ -28,21 +28,20 @@
   <meta name="twitter:title" content="Velnot — AI Meeting Notes for Windows" />
   <meta name="twitter:description" content="Record meetings on your computer and get a transcript, AI summary and action items." />
   <meta name="twitter:image" content="https://velnot.com/og-image.png?v=2" />
-  <meta name="theme-color" content="#070D24" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/img/reel-recorder.jpg" as="image" fetchpriority="high" />
   <link rel="stylesheet" href="/assets/velnot.css" />
 </head>
 <body>
 <!-- Download dialog -->
 <div class="dl-modal-overlay" id="dlOverlay" onclick="closeDlModal(event)">
   <div class="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
-    <div class="dl-modal-top"><span class="engr" lang="en"><i class="led led-rec" aria-hidden="true"></i>Velnot · Windows 10/11</span></div>
+    <div class="dl-modal-top"><span class="dl-tag" lang="en"><i class="rec-dot" aria-hidden="true"></i>Velnot · Windows 10/11</span></div>
     <div class="dl-modal-title" id="dlTitle" data-i18n="modal.title">İndirme linkin geliyor</div>
     <div class="dl-modal-sub" data-i18n-html="modal.sub">E-postana indirme linkini gönderelim.<br>Ücretsiz — hemen teslim.</div>
     <div id="dlFormWrap">
@@ -55,7 +54,7 @@
       <p id="dlSuccessMsg">İndirme linki emailinize gönderildi! Gelen kutunuzu kontrol edin.</p>
     </div>
     <div class="win-box">
-      <span class="engr noemo" data-i18n="win.title">⚠️ Windows uyarı verirse:</span>
+      <span class="win-title noemo" data-i18n="win.title">⚠️ Windows uyarı verirse:</span>
       <div class="win-line"><span data-i18n-html="win.edge"><strong>Edge indirme uyarısı:</strong> "Tut" → "Yine de tut"</span></div>
       <div class="win-line"><span data-i18n-html="win.smart"><strong>SmartScreen (Windows bilgisayarınızı korudu):</strong> "Ek bilgi" → "Yine de çalıştır"</span></div>
     </div>
@@ -63,10 +62,9 @@
 </div>
 
 <div class="page">
-  <div class="gridbg" aria-hidden="true"></div>
   <header class="rail">
     <div class="rail-in wrap">
-      <a class="logo" href="#" aria-label="Velnot"><img class="logo-img" src="/assets/brand/logo-header.svg" alt="Velnot" width="119" height="40" /></a>
+      <a class="logo" href="#" aria-label="Velnot"><img class="logo-img" src="/assets/brand/logo-header-light.svg" alt="Velnot" width="119" height="40" /></a>
       <nav class="rail-links">
         <a href="#features" data-i18n="nav.features">Özellikler</a>
         <a href="#how" data-i18n="nav.how">Nasıl Çalışır</a>
@@ -75,7 +73,7 @@
       </nav>
       <div class="rail-end">
         <div id="langContainer">
-          <button id="langBtn" class="engr" type="button" aria-haspopup="menu">TR</button>
+          <button id="langBtn" type="button" aria-haspopup="menu">TR</button>
           <div id="langMenu" role="menu"></div>
         </div>
         <button class="key key-ink key-sm noemo nav-cta" type="button" onclick="openDlModal()" data-i18n="hero.dlBtn">⬇ Ücretsiz Başla</button>
@@ -85,39 +83,57 @@
 
   <main>
     <section class="hero" id="top">
-      <div class="hero-stage" id="heroStage" role="img" data-i18n-aria="scene.alt" aria-label="Makaralı teyp kaydedicinin fotoğrafı; ses dalgası örnek toplantı metnine dönüşüyor">
-        <div class="hero-fallback" aria-hidden="true">
-          <div class="fb-lines" dir="auto">
-            <p><small>00:02:10 · <span data-i18n="scene.speaker">KONUŞMACI</span> 1 · <span data-i18n="scene.sample">ÖRNEK</span></small><span data-i18n="scene.l1">Taslağı cuma gününe kadar bitirelim.</span></p>
-            <p><small>00:05:11 · <span data-i18n="scene.speaker">KONUŞMACI</span> 2 · <span data-i18n="scene.sample">ÖRNEK</span></small><span data-i18n="scene.l2">Yeni ekranları salı sabahı paylaşırım.</span></p>
-            <p><small>00:08:12 · <span data-i18n="scene.speaker">KONUŞMACI</span> 1 · <span data-i18n="scene.sample">ÖRNEK</span></small><span data-i18n="scene.l3">Müşteri sunumunu da aynı gün yapalım.</span></p>
-          </div>
-          <div class="fb-lamp"><b>ON AIR</b><span data-i18n="scene.rec">KAYITTA</span></div>
-          <figure class="fb-photo"><img src="/assets/img/reel-recorder.jpg" alt="" width="1440" height="1080" decoding="async" fetchpriority="high" /></figure>
-          <div class="fb-card"><small><span data-i18n="scene.sum">ÖZET</span> · <span data-i18n="scene.sample">ÖRNEK</span></small><b data-i18n="scene.todo">Yapılacaklar</b>
-            <ul><li class="done" data-i18n="scene.t1">Taslak — cuma</li><li class="done" data-i18n="scene.t2">Ekran paylaşımı — salı</li><li data-i18n="scene.t3">Müşteri sunumu — salı</li></ul></div>
-        </div>
-        <div class="hero-vig" aria-hidden="true"></div>
-      </div>
       <div class="hero-in wrap">
         <div class="hero-copy">
-          <p class="kicker noemo"><span class="noemo" data-i18n="hero.badge">⚡ Windows 10/11 · Şu an ücretsiz</span></p>
+          <p class="kicker noemo"><i class="rec-dot" aria-hidden="true"></i><span class="noemo" data-i18n="hero.badge">⚡ Windows 10/11 · Şu an ücretsiz</span></p>
           <h1 data-i18n-html="hero.h1">Sen konuş,<br><span>Velnot</span> yazsın.</h1>
           <p class="hero-sub" data-i18n="hero.sub">Toplantını bilgisayarından kaydet; transkript, özet ve aksiyon listesi 60 saniyede hazır.</p>
           <div class="hero-btns">
-            <button class="key key-ink key-arrow noemo" type="button" onclick="openDlModal()" data-i18n="hero.dlBtn">⬇ Ücretsiz Başla</button>
-            <a class="key key-line" href="#how" data-i18n="hero.howBtn">Nasıl çalışır?</a>
+            <button class="key key-ink noemo" type="button" onclick="openDlModal()" data-i18n="hero.dlBtn">⬇ Ücretsiz Başla</button>
+            <a class="key key-line key-arrow" href="#how" data-i18n="hero.howBtn">Nasıl çalışır?</a>
           </div>
-          <p class="hero-note" data-i18n="hero.noCreditCard">API key gerekmez · Kurulum 2 dakika</p>
-          <ul class="spec-pills">
-            <li class="engr"><i class="led led-on" aria-hidden="true"></i><span data-i18n="trust.local">Konuşmacı ayrımı</span></li>
-            <li class="engr"><i class="led led-on" aria-hidden="true"></i><span data-i18n="trust.langs">50+ Dil</span></li>
+          <ul class="hero-facts">
+            <li data-i18n="hero.noCreditCard">API key gerekmez · Kurulum 2 dakika</li>
+            <li data-i18n="trust.local">Konuşmacı ayrımı</li>
+            <li data-i18n="trust.langs">50+ Dil</li>
           </ul>
         </div>
-      </div>
-      <div class="stage-cap wrap">
-        <span class="engr" data-i18n="stage.note">Önizleme · örnek toplantı metni</span>
-        <span class="engr credit"><span data-i18n="scene.photo">Fotoğraf</span>: <a href="https://commons.wikimedia.org/wiki/File:Beocord_1100_open_reel_tape_recorder.jpg" target="_blank" rel="noopener">Khaosaming</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Wikimedia Commons · <span data-i18n="scene.edited">düzenlendi</span></span>
+
+        <figure class="hero-visual">
+          <!-- Product mock built in HTML/CSS: a meeting being recorded. Every line in it is labelled sample content. -->
+          <div class="app" id="heroApp" role="img" data-i18n-aria="scene.alt" aria-label="Örnek Velnot penceresi: kaydedilen bir toplantı, konuşmacı etiketli transkript satırları ve yapılacaklar listesi olan özet">
+            <div class="app-bar" aria-hidden="true">
+              <span class="app-name"><img src="/assets/brand/mark.svg" alt="" width="18" height="18" />Velnot</span>
+              <span class="app-win"><i></i><i></i><i></i></span>
+            </div>
+            <div class="app-tool" aria-hidden="true">
+              <span class="app-rec"><i class="rec-dot"></i><span data-i18n="scene.rec">Kayıtta</span></span>
+              <time class="app-time" id="recTime" dir="ltr">00:08:14</time>
+              <svg class="app-wave" id="recWave" viewBox="0 0 240 32" preserveAspectRatio="none"></svg>
+              <span class="app-stop"><i></i></span>
+            </div>
+            <div class="app-body" aria-hidden="true">
+              <div class="app-tx">
+                <div class="app-h"><b data-i18n="mock.transcript">Transkript</b><span class="tag" data-i18n="scene.sample">ÖRNEK</span></div>
+                <ol class="tx">
+                  <li class="tx-line"><span class="av">1</span><div><small><b><span data-i18n="scene.speaker">Konuşmacı</span> 1</b><time dir="ltr">00:02:10</time></small><p data-i18n="scene.l1">Taslağı cuma gününe kadar bitirelim.</p></div></li>
+                  <li class="tx-line"><span class="av av-2">2</span><div><small><b><span data-i18n="scene.speaker">Konuşmacı</span> 2</b><time dir="ltr">00:05:11</time></small><p data-i18n="scene.l2">Yeni ekranları salı sabahı paylaşırım.</p></div></li>
+                  <li class="tx-line"><span class="av">1</span><div><small><b><span data-i18n="scene.speaker">Konuşmacı</span> 1</b><time dir="ltr">00:08:12</time></small><p data-i18n="scene.l3">Müşteri sunumunu da aynı gün yapalım.</p></div></li>
+                </ol>
+              </div>
+              <div class="app-sum">
+                <div class="app-h"><b data-i18n="mock.summary">Özet</b><span class="tag" data-i18n="scene.sample">ÖRNEK</span></div>
+                <p class="sum-k" data-i18n="scene.todo">Yapılacaklar</p>
+                <ul class="todo">
+                  <li><svg class="cb" viewBox="0 0 18 18"><rect x=".75" y=".75" width="16.5" height="16.5" rx="5"/><path d="M5 9.2l2.6 2.6L13 6.3" pathLength="1"/></svg><span data-i18n="scene.t1">Taslak — cuma</span></li>
+                  <li><svg class="cb" viewBox="0 0 18 18"><rect x=".75" y=".75" width="16.5" height="16.5" rx="5"/><path d="M5 9.2l2.6 2.6L13 6.3" pathLength="1"/></svg><span data-i18n="scene.t2">Ekran paylaşımı — salı</span></li>
+                  <li><svg class="cb" viewBox="0 0 18 18"><rect x=".75" y=".75" width="16.5" height="16.5" rx="5"/><path d="M5 9.2l2.6 2.6L13 6.3" pathLength="1"/></svg><span data-i18n="scene.t3">Müşteri sunumu — salı</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <figcaption class="hero-cap" data-i18n="stage.note">Önizleme · örnek toplantı metni</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -125,52 +141,27 @@
       <div class="sec-head">
         <h2 data-i18n="features.title">Gereken her şey, fazlası değil</h2>
       </div>
-      <div class="modgrid modgrid-4 layered-grid" data-depth="0.03">
+      <div class="modgrid modgrid-4">
         <article class="mod"><header><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="11" r="2.2"/></svg></header>
           <h3 data-i18n="feat.1.title">Bilgisayarında kayıt</h3><p data-i18n="feat.1.desc">Sistem sesini ve mikrofonunu her toplantı uygulamasında kaydeder.</p></article>
         <article class="mod"><header><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c.6-3 2.6-5 5-5s4.4 2 5 5M13 18.5c.4-2.2 1.8-3.6 3.5-3.6s3.1 1.4 3.5 3.6"/></svg></header>
           <h3 data-i18n="feat.2.title">Konuşmacı ayrımlı transkript</h3><p data-i18n="feat.2.desc">Kim ne dedi, 50+ dilde net görünür.</p></article>
         <article class="mod"><header><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5l1.6 1.6L9.5 5M5 12.5l1.6 1.6 2.9-3.1M5 18.5l1.6 1.6 2.9-3.1M13 7h7M13 13h7M13 19h5"/></svg></header>
-          <h3 class="js-ai" data-i18n="feat.3.title">AI özet ve aksiyonlar</h3><p data-i18n="feat.3.desc">Ana kararlar ve kimin ne yapacağı saniyeler içinde hazır.</p></article>
+          <h3 data-i18n="feat.3.title">AI özet ve aksiyonlar</h3><p data-i18n="feat.3.desc">Ana kararlar ve kimin ne yapacağı saniyeler içinde hazır.</p></article>
         <article class="mod"><header><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></header>
           <h3 data-i18n="feat.4.title">Notlarında arama</h3><p data-i18n="feat.4.desc">Geçmiş toplantıları anında bul; notlar bilgisayarında kalır.</p></article>
       </div>
     </section>
 
     <section id="how" class="sec wrap">
-      <div class="how-grid">
-        <div>
-          <div class="sec-head">
-            <h2 data-i18n="how.title">3 adımda hazır</h2>
-          </div>
-          <ol class="chain">
-            <li><span class="jack" aria-hidden="true"></span><h3 data-i18n="how.step1.title">İndir</h3><p data-i18n="how.step1.desc">Velnot'u Windows 10/11'e kur.</p></li>
-            <li><span class="jack" aria-hidden="true"></span><h3 data-i18n="how.step2.title">Kaydet</h3><p data-i18n="how.step2.desc">Zoom, Teams ya da Meet'e gir ve kaydı başlat.</p></li>
-            <li><span class="jack" aria-hidden="true"></span><h3 data-i18n="how.step3.title">Notunu al</h3><p data-i18n="how.step3.desc">Durdur; transkript, özet ve aksiyonlar hazır.</p></li>
-          </ol>
-        </div>
-        <div class="sheets-stage" id="sheetsStage" aria-hidden="true" dir="ltr">
-          <div class="sheets">
-            <div class="sheet"><span class="sheet-tab"></span>
-              <div class="sheet-h"><b class="js-ai" data-i18n="feat.3.title">AI özet ve aksiyonlar</b><span>4</span></div>
-              <ul><li><i></i><span class="ph" style="width:70%"></span><span>A</span></li><li><i></i><span class="ph" style="width:56%"></span><span>B</span></li><li><i></i><span class="ph" style="width:78%"></span><span>A</span></li><li><i></i><span class="ph" style="width:48%"></span><span>C</span></li></ul>
-            </div>
-            <div class="sheet">
-              <div class="sheet-h"><b data-i18n="mock.summary">Özet</b><span>5</span></div>
-              <ol><li><span class="ph" style="width:88%"></span></li><li><span class="ph" style="width:72%"></span></li><li><span class="ph" style="width:80%"></span></li><li><span class="ph" style="width:64%"></span></li><li><span class="ph" style="width:76%"></span></li></ol>
-            </div>
-            <div class="sheet">
-              <div class="sheet-h"><b data-i18n="mock.transcript">Transkript</b><span>00:42:17</span></div>
-              <div class="tl2"><time>00:00:04</time><b>A</b><span class="ph" style="width:92%"></span></div>
-              <div class="tl2"><time>00:00:19</time><b>B</b><span class="ph" style="width:78%"></span></div>
-              <div class="tl2"><time>00:00:52</time><b>B</b><span class="ph" style="width:86%"></span></div>
-              <div class="tl2"><time>00:01:20</time><b>C</b><span class="ph" style="width:64%"></span></div>
-              <div class="tl2"><time>00:02:05</time><b>A</b><span class="ph" style="width:82%"></span></div>
-              <div class="tl2"><time>00:02:31</time><b>C</b><span class="ph" style="width:70%"></span></div>
-            </div>
-          </div>
-        </div>
+      <div class="sec-head">
+        <h2 data-i18n="how.title">3 adımda hazır</h2>
       </div>
+      <ol class="steps">
+        <li><span class="step-n" aria-hidden="true">1</span><h3 data-i18n="how.step1.title">İndir</h3><p data-i18n="how.step1.desc">Velnot'u Windows 10/11'e kur.</p></li>
+        <li><span class="step-n" aria-hidden="true">2</span><h3 data-i18n="how.step2.title">Kaydet</h3><p data-i18n="how.step2.desc">Zoom, Teams ya da Meet'e gir ve kaydı başlat.</p></li>
+        <li><span class="step-n" aria-hidden="true">3</span><h3 data-i18n="how.step3.title">Notunu al</h3><p data-i18n="how.step3.desc">Durdur; transkript, özet ve aksiyonlar hazır.</p></li>
+      </ol>
     </section>
 
     <section id="privacy" class="sec wrap">
@@ -209,7 +200,7 @@
     <section id="download" class="cta wrap">
       <h2 data-i18n-html="cta.title">Bir sonraki toplantın<br><span>notları hazır.</span></h2>
       <p class="cta-sub" data-i18n="cta.sub">Windows 10/11 · 50+ dil · Kredi kartı gerekmez</p>
-      <div class="hero-btns"><button class="key key-ink key-arrow noemo" type="button" onclick="openDlModal()" data-i18n="hero.dlBtn">⬇ Ücretsiz Başla</button></div>
+      <div class="hero-btns"><button class="key key-ink noemo" type="button" onclick="openDlModal()" data-i18n="hero.dlBtn">⬇ Ücretsiz Başla</button></div>
     </section>
   </main>
 
@@ -561,8 +552,8 @@
     },
   };
 
-  // Hero scene ("night radio studio"): caption, headline and every word drawn inside the 3D scene.
-  // The scene's transcript and to-do card are labelled sample content; no microphone is used.
+  // Hero app mock: caption, headline and every word inside the sample app window.
+  // The mock's transcript and to-do list are labelled sample content; no microphone is used.
   var STAGE = {
     tr: { note: 'Önizleme · örnek toplantı metni' },
     en: { note: 'Preview · sample meeting text' },
@@ -596,62 +587,62 @@
     bn: 'আপনি বলুন,<br><span>Velnot</span> লিখবে।'
   };
   var SCENE = {
-    tr: { rec: 'KAYITTA', speaker: 'KONUŞMACI', sample: 'ÖRNEK', sum: 'ÖZET', todo: 'Yapılacaklar',
+    tr: { rec: 'Kayıtta', speaker: 'Konuşmacı', sample: 'ÖRNEK', todo: 'Yapılacaklar',
       l1: 'Taslağı cuma gününe kadar bitirelim.', l2: 'Yeni ekranları salı sabahı paylaşırım.', l3: 'Müşteri sunumunu da aynı gün yapalım.',
       t1: 'Taslak — cuma', t2: 'Ekran paylaşımı — salı', t3: 'Müşteri sunumu — salı',
-      photo: 'Fotoğraf', edited: 'düzenlendi', alt: 'Makaralı teyp kaydedicinin fotoğrafı; ses dalgası örnek bir toplantı metnine dönüşüyor' },
-    en: { rec: 'RECORDING', speaker: 'SPEAKER', sample: 'SAMPLE', sum: 'SUMMARY', todo: 'Action items',
+      alt: 'Örnek Velnot penceresi: kaydedilen bir toplantı, konuşmacı etiketli transkript satırları ve yapılacaklar listesi olan özet' },
+    en: { rec: 'Recording', speaker: 'Speaker', sample: 'SAMPLE', todo: 'Action items',
       l1: 'Let’s finish the draft by Friday.', l2: 'I’ll share the new screens Tuesday morning.', l3: 'Let’s do the client presentation the same day.',
       t1: 'Draft — Friday', t2: 'Share screens — Tuesday', t3: 'Client presentation — Tuesday',
-      photo: 'Photo', edited: 'edited', alt: 'Photo of an open-reel tape recorder; a sound wave turns into sample meeting text' },
-    es: { rec: 'GRABANDO', speaker: 'HABLANTE', sample: 'EJEMPLO', sum: 'RESUMEN', todo: 'Tareas',
+      alt: 'Sample Velnot window: a meeting being recorded, speaker-labelled transcript lines and a summary with action items' },
+    es: { rec: 'Grabando', speaker: 'Hablante', sample: 'EJEMPLO', todo: 'Tareas',
       l1: 'Terminemos el borrador para el viernes.', l2: 'Comparto las pantallas nuevas el martes por la mañana.', l3: 'Hagamos la presentación al cliente ese mismo día.',
       t1: 'Borrador — viernes', t2: 'Compartir pantallas — martes', t3: 'Presentación al cliente — martes',
-      photo: 'Foto', edited: 'editada', alt: 'Foto de una grabadora de cinta de carrete abierto; una onda de sonido se convierte en texto de reunión de ejemplo' },
-    fr: { rec: 'ENREGISTREMENT', speaker: 'INTERVENANT', sample: 'EXEMPLE', sum: 'RÉSUMÉ', todo: 'Actions à faire',
+      alt: 'Ventana de ejemplo de Velnot: una reunión en grabación, líneas de transcripción por hablante y un resumen con tareas' },
+    fr: { rec: 'Enregistrement', speaker: 'Intervenant', sample: 'EXEMPLE', todo: 'Actions à faire',
       l1: 'Finissons le brouillon d’ici vendredi.', l2: 'Je partage les nouveaux écrans mardi matin.', l3: 'Faisons la présentation client le même jour.',
       t1: 'Brouillon — vendredi', t2: 'Partage des écrans — mardi', t3: 'Présentation client — mardi',
-      photo: 'Photo', edited: 'retouchée', alt: 'Photo d’un magnétophone à bandes ; une onde sonore devient un texte de réunion d’exemple' },
-    de: { rec: 'AUFNAHME', speaker: 'SPRECHER', sample: 'BEISPIEL', sum: 'ZUSAMMENFASSUNG', todo: 'Aufgaben',
+      alt: 'Fenêtre Velnot d’exemple : une réunion en cours d’enregistrement, des lignes de transcription par intervenant et un résumé avec des actions' },
+    de: { rec: 'Aufnahme', speaker: 'Sprecher', sample: 'BEISPIEL', todo: 'Aufgaben',
       l1: 'Lass uns den Entwurf bis Freitag fertig machen.', l2: 'Ich teile die neuen Screens am Dienstagmorgen.', l3: 'Die Kundenpräsentation machen wir am selben Tag.',
       t1: 'Entwurf — Freitag', t2: 'Screens teilen — Dienstag', t3: 'Kundenpräsentation — Dienstag',
-      photo: 'Foto', edited: 'bearbeitet', alt: 'Foto eines Tonbandgeräts; eine Schallwelle wird zu Beispieltext einer Besprechung' },
-    pt: { rec: 'GRAVANDO', speaker: 'FALANTE', sample: 'EXEMPLO', sum: 'RESUMO', todo: 'Tarefas',
+      alt: 'Beispielfenster von Velnot: ein Meeting wird aufgenommen, Transkriptzeilen nach Sprechern und eine Zusammenfassung mit Aufgaben' },
+    pt: { rec: 'Gravando', speaker: 'Falante', sample: 'EXEMPLO', todo: 'Tarefas',
       l1: 'Vamos terminar o rascunho até sexta.', l2: 'Compartilho as telas novas na terça de manhã.', l3: 'Vamos fazer a apresentação ao cliente no mesmo dia.',
       t1: 'Rascunho — sexta', t2: 'Compartilhar telas — terça', t3: 'Apresentação ao cliente — terça',
-      photo: 'Foto', edited: 'editada', alt: 'Foto de um gravador de rolo; uma onda sonora vira texto de reunião de exemplo' },
-    zh: { rec: '录音中', speaker: '发言人', sample: '示例', sum: '摘要', todo: '待办事项',
+      alt: 'Janela de exemplo do Velnot: uma reunião sendo gravada, linhas de transcrição por falante e um resumo com tarefas' },
+    zh: { rec: '录音中', speaker: '发言人', sample: '示例', todo: '待办事项',
       l1: '我们周五前把草稿完成。', l2: '我周二上午分享新界面。', l3: '客户演示也安排在同一天。',
       t1: '草稿 — 周五', t2: '分享界面 — 周二', t3: '客户演示 — 周二',
-      photo: '照片', edited: '已编辑', alt: '开盘式磁带录音机的照片；声波变成示例会议文本' },
-    hi: { rec: 'रिकॉर्डिंग', speaker: 'वक्ता', sample: 'नमूना', sum: 'सारांश', todo: 'करने योग्य काम',
+      alt: '示例 Velnot 窗口：正在录制的会议、按发言人标注的转录内容，以及带待办事项的摘要' },
+    hi: { rec: 'रिकॉर्डिंग', speaker: 'वक्ता', sample: 'नमूना', todo: 'करने योग्य काम',
       l1: 'ड्राफ़्ट शुक्रवार तक पूरा कर लेते हैं।', l2: 'नई स्क्रीनें मैं मंगलवार सुबह शेयर करूँगा।', l3: 'क्लाइंट प्रेज़ेंटेशन भी उसी दिन कर लेते हैं।',
       t1: 'ड्राफ़्ट — शुक्रवार', t2: 'स्क्रीन शेयर — मंगलवार', t3: 'क्लाइंट प्रेज़ेंटेशन — मंगलवार',
-      photo: 'फ़ोटो', edited: 'संपादित', alt: 'ओपन-रील टेप रिकॉर्डर की फ़ोटो; ध्वनि तरंग नमूना मीटिंग टेक्स्ट में बदलती है' },
-    ar: { rec: 'جارٍ التسجيل', speaker: 'المتحدث', sample: 'مثال', sum: 'الملخص', todo: 'المهام',
+      alt: 'Velnot की नमूना विंडो: रिकॉर्ड हो रही मीटिंग, वक्ता-वार ट्रांसक्रिप्ट की पंक्तियाँ और करने योग्य कामों वाला सारांश' },
+    ar: { rec: 'جارٍ التسجيل', speaker: 'المتحدث', sample: 'مثال', todo: 'المهام',
       l1: 'لننهِ المسودة قبل يوم الجمعة.', l2: 'سأشارك الشاشات الجديدة صباح الثلاثاء.', l3: 'ولنقدّم العرض للعميل في اليوم نفسه.',
       t1: 'المسودة — الجمعة', t2: 'مشاركة الشاشات — الثلاثاء', t3: 'عرض العميل — الثلاثاء',
-      photo: 'صورة', edited: 'معدّلة', alt: 'صورة جهاز تسجيل بشريط مفتوح البكرات؛ موجة صوتية تتحول إلى نص اجتماع تجريبي' },
-    ru: { rec: 'ИДЁТ ЗАПИСЬ', speaker: 'СПИКЕР', sample: 'ПРИМЕР', sum: 'СВОДКА', todo: 'Задачи',
+      alt: 'نافذة Velnot تجريبية: اجتماع قيد التسجيل، وأسطر نص مفرَّغ حسب المتحدث، وملخص بقائمة مهام' },
+    ru: { rec: 'Идёт запись', speaker: 'Спикер', sample: 'ПРИМЕР', todo: 'Задачи',
       l1: 'Давайте закончим черновик к пятнице.', l2: 'Новые экраны покажу во вторник утром.', l3: 'Презентацию для клиента проведём в тот же день.',
       t1: 'Черновик — пятница', t2: 'Показ экранов — вторник', t3: 'Презентация клиенту — вторник',
-      photo: 'Фото', edited: 'изменено', alt: 'Фото катушечного магнитофона; звуковая волна превращается в пример текста встречи' },
-    ja: { rec: '録音中', speaker: '話者', sample: 'サンプル', sum: '要約', todo: 'やること',
+      alt: 'Пример окна Velnot: идёт запись встречи, строки расшифровки по спикерам и сводка со списком задач' },
+    ja: { rec: '録音中', speaker: '話者', sample: 'サンプル', todo: 'やること',
       l1: '下書きは金曜までに仕上げましょう。', l2: '新しい画面は火曜の朝に共有します。', l3: 'クライアント向けの発表も同じ日にしましょう。',
       t1: '下書き — 金曜', t2: '画面の共有 — 火曜', t3: 'クライアント発表 — 火曜',
-      photo: '写真', edited: '加工あり', alt: 'オープンリール式テープレコーダーの写真。音の波がサンプルの会議テキストに変わります' },
-    id: { rec: 'MEREKAM', speaker: 'PEMBICARA', sample: 'CONTOH', sum: 'RINGKASAN', todo: 'Tugas',
+      alt: 'Velnot のサンプル画面：録音中の会議、話者ごとの文字起こし、やることリスト付きの要約' },
+    id: { rec: 'Merekam', speaker: 'Pembicara', sample: 'CONTOH', todo: 'Tugas',
       l1: 'Ayo selesaikan draf sebelum Jumat.', l2: 'Saya bagikan layar baru Selasa pagi.', l3: 'Presentasi ke klien kita lakukan di hari yang sama.',
       t1: 'Draf — Jumat', t2: 'Bagikan layar — Selasa', t3: 'Presentasi klien — Selasa',
-      photo: 'Foto', edited: 'disunting', alt: 'Foto perekam pita reel terbuka; gelombang suara berubah menjadi contoh teks rapat' },
-    ko: { rec: '녹음 중', speaker: '화자', sample: '예시', sum: '요약', todo: '할 일',
+      alt: 'Contoh jendela Velnot: rapat yang sedang direkam, baris transkrip per pembicara, dan ringkasan berisi daftar tugas' },
+    ko: { rec: '녹음 중', speaker: '화자', sample: '예시', todo: '할 일',
       l1: '초안은 금요일까지 끝냅시다.', l2: '새 화면은 화요일 오전에 공유할게요.', l3: '고객 발표도 같은 날 진행합시다.',
       t1: '초안 — 금요일', t2: '화면 공유 — 화요일', t3: '고객 발표 — 화요일',
-      photo: '사진', edited: '편집됨', alt: '오픈 릴 테이프 녹음기 사진. 소리 파형이 예시 회의 텍스트로 바뀝니다' },
-    bn: { rec: 'রেকর্ডিং চলছে', speaker: 'বক্তা', sample: 'নমুনা', sum: 'সারাংশ', todo: 'করণীয়',
+      alt: 'Velnot 예시 화면: 녹음 중인 회의, 화자별 전사 문장, 할 일 목록이 있는 요약' },
+    bn: { rec: 'রেকর্ডিং চলছে', speaker: 'বক্তা', sample: 'নমুনা', todo: 'করণীয়',
       l1: 'চলুন শুক্রবারের মধ্যে খসড়াটা শেষ করি।', l2: 'নতুন স্ক্রিনগুলো আমি মঙ্গলবার সকালে শেয়ার করব।', l3: 'ক্লায়েন্ট প্রেজেন্টেশনও একই দিনে করি।',
       t1: 'খসড়া — শুক্রবার', t2: 'স্ক্রিন শেয়ার — মঙ্গলবার', t3: 'ক্লায়েন্ট প্রেজেন্টেশন — মঙ্গলবার',
-      photo: 'ছবি', edited: 'সম্পাদিত', alt: 'ওপেন-রিল টেপ রেকর্ডারের ছবি; শব্দতরঙ্গ নমুনা মিটিং টেক্সটে বদলে যায়' }
+      alt: 'Velnot-এর নমুনা উইন্ডো: রেকর্ড হতে থাকা মিটিং, বক্তা অনুযায়ী ট্রান্সক্রিপ্টের লাইন এবং করণীয় তালিকাসহ সারাংশ' }
   };
   Object.keys(T).forEach(function (k) {
     T[k].stage = STAGE[k];
@@ -689,12 +680,6 @@
     });
   }
 
-  // Read-only lookup for scripts that draw text themselves (hero scene canvas).
-  window.vnText = function (key) {
-    var code = document.documentElement.getAttribute('lang') || 'en';
-    return _t(T[code] || T.en, key);
-  };
-
   document.addEventListener('DOMContentLoaded', function() {
     var menu = document.getElementById('langMenu');
     LANGS.forEach(function(l) {
@@ -724,8 +709,6 @@
 </script>
 
 <script src="/motion.js" defer></script>
-<script src="/assets/spring.js" defer></script>
 <script src="/assets/landing.js" defer></script>
-<script type="module" src="/assets/studio-hero.min.js"></script>
 </body>
 </html>
