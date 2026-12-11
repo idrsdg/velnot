@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { useT } from '../LanguageContext';
 import { SessionData, ActionItem, Utterance } from '../types/api';
 import { Pop, useSpring, useSpringSystem } from '../motion/react';
@@ -255,7 +255,7 @@ export default function HistoryView() {
           style={{
             position: 'fixed', zIndex: 1000,
             top: lastContextMenu.current?.y ?? 0, left: lastContextMenu.current?.x ?? 0,
-            background: '#1c1814', border: '1px solid #2a2218',
+            background: 'var(--cap)', border: '1px solid var(--line-strong)',
             borderRadius: '8px', padding: '4px',
             boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
             minWidth: '140px',
@@ -268,11 +268,11 @@ export default function HistoryView() {
           >
             {t.history.open}
           </button>
-          <div style={{ height: '1px', background: '#2a2218', margin: '2px 0' }} />
+          <div style={{ height: '1px', background: 'var(--line-strong)', margin: '2px 0' }} />
           <button
             role="menuitem"
             onClick={() => { if (lastContextMenu.current) handleDelete(lastContextMenu.current.session.id); setContextMenu(null); }}
-            style={{ ...ctxMenuItemStyle, color: '#ef4444' }}
+            style={{ ...ctxMenuItemStyle, color: 'var(--rec)' }}
           >
             {t.history.delete}
           </button>
@@ -280,10 +280,10 @@ export default function HistoryView() {
       {/* List */}
       {/* Width is owned by the list spring (see listSys), never by React props. */}
       <div ref={listRef} style={{
-        borderRight: selectedSession ? '1px solid #222' : 'none',
+        borderRight: selectedSession ? '1px solid var(--line-strong)' : 'none',
         display: 'flex', flexDirection: 'column', flexShrink: 0,
       }}>
-        <div style={{ padding: '28px 24px 16px', borderBottom: '1px solid #2a2218' }}>
+        <div style={{ padding: '28px 24px 16px', borderBottom: '1px solid var(--line-strong)' }}>
           <h1 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '12px' }}>{t.history.title}</h1>
           <input
             value={search}
@@ -291,19 +291,19 @@ export default function HistoryView() {
             placeholder={t.history.search}
             style={{
               width: '100%', padding: '8px 12px', borderRadius: '8px',
-              background: '#1c1814', border: '1px solid #2a2218',
-              color: '#f0f0f0', fontSize: '13px', outline: 'none',
+              background: 'var(--cap)', border: '1px solid var(--line-strong)',
+              color: 'var(--ink)', fontSize: '13px', outline: 'none',
             }}
           />
         </div>
 
         <div style={{ overflowY: 'auto', flex: 1 }}>
           {loading ? (
-            <div style={{ padding: '40px 24px', textAlign: 'center', color: '#444', fontSize: '14px' }}>
+            <div style={{ padding: '40px 24px', textAlign: 'center', color: 'var(--ink-4)', fontSize: '14px' }}>
               {t.history.loading}
             </div>
           ) : sessions.length === 0 ? (
-            <div style={{ padding: '40px 24px', textAlign: 'center', color: '#444', fontSize: '14px' }}>
+            <div style={{ padding: '40px 24px', textAlign: 'center', color: 'var(--ink-4)', fontSize: '14px' }}>
               {search ? t.history.noResults : t.history.empty}
             </div>
           ) : sessions.map(s => {
@@ -322,25 +322,25 @@ export default function HistoryView() {
                 }}
                 style={{
                   display: 'block', width: '100%', textAlign: 'left', font: 'inherit', color: 'inherit',
-                  border: 'none', borderBottom: '1px solid #2a2218',
+                  border: 'none', borderBottom: '1px solid var(--line-strong)',
                   padding: '16px 24px',
                   cursor: 'pointer',
-                  background: selected === s.id ? 'rgba(245,158,11,0.08)' : 'transparent',
-                  borderLeft: selected === s.id ? '3px solid #f59e0b' : '3px solid transparent',
+                  background: selected === s.id ? 'rgba(236,233,227,0.08)' : 'transparent',
+                  borderLeft: selected === s.id ? '3px solid var(--accent)' : '3px solid transparent',
                   transition: 'background-color 0.15s, border-color 0.15s',
                   outlineOffset: '-2px',
                 }}
               >
-                <span style={{ display: 'block', fontSize: '14px', fontWeight: 600, marginBottom: '4px', color: selected === s.id ? '#fde68a' : '#e5e5e5', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <span style={{ display: 'block', fontSize: '14px', fontWeight: 600, marginBottom: '4px', color: selected === s.id ? 'var(--ink)' : 'var(--ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {s.title || t.history.untitled}
                 </span>
-                <span style={{ fontSize: '12px', color: '#52525b', display: 'flex', gap: '8px' }}>
+                <span style={{ fontSize: '12px', color: 'var(--ink-3)', display: 'flex', gap: '8px' }}>
                   <span>{formatDate(s.created_at, lang)}</span>
                   <span>·</span>
                   <span>{formatDuration(s.duration_sec)}</span>
                 </span>
                 {summaryArr[0] && (
-                  <span style={{ display: 'block', fontSize: '12px', color: '#555', marginTop: '6px', lineHeight: '1.5' }}>
+                  <span style={{ display: 'block', fontSize: '12px', color: 'var(--ink-3)', marginTop: '6px', lineHeight: '1.5' }}>
                     {summaryArr[0]}
                   </span>
                 )}
@@ -372,12 +372,12 @@ export default function HistoryView() {
                 onBlur={handleTitleBlur}
                 style={{
                   width: '100%', fontSize: '18px', fontWeight: 700,
-                  background: 'transparent', border: 'none', borderBottom: '1px solid #2a2218',
-                  color: '#f0f0f0', outline: 'none', padding: '4px 0',
+                  background: 'transparent', border: 'none', borderBottom: '1px solid var(--line-strong)',
+                  color: 'var(--ink)', outline: 'none', padding: '4px 0',
                 }}
               />
             </div>
-            <div style={{ fontSize: '12px', color: '#555', marginBottom: '24px' }}>
+            <div style={{ fontSize: '12px', color: 'var(--ink-3)', marginBottom: '24px' }}>
               {formatDate(selectedSession.created_at, lang)} · {formatDuration(selectedSession.duration_sec)}
             </div>
 
@@ -387,7 +387,7 @@ export default function HistoryView() {
                 ref={audioRef}
                 src={audioSrc}
                 controls
-                style={{ width: '100%', height: '32px', accentColor: '#f59e0b' }}
+                style={{ width: '100%', height: '32px', accentColor: 'var(--accent)' }}
                 onError={() => {/* silently hide if no audio */}}
               />
             </Section>
@@ -402,11 +402,11 @@ export default function HistoryView() {
                       <div
                         key={i}
                         onClick={() => { if (audioRef.current) audioRef.current.currentTime = u.start / 1000; }}
-                        style={{ fontSize: '12px', color: '#aaa', padding: '5px 0', cursor: 'pointer', lineHeight: '1.5', borderBottom: '1px solid #2a2218', display: 'flex', gap: '8px' }}
-                        onMouseEnter={e => (e.currentTarget.style.color = '#fde68a')}
-                        onMouseLeave={e => (e.currentTarget.style.color = '#aaa')}
+                        style={{ fontSize: '12px', color: 'var(--ink-2)', padding: '5px 0', cursor: 'pointer', lineHeight: '1.5', borderBottom: '1px solid var(--line-strong)', display: 'flex', gap: '8px' }}
+                        onMouseEnter={e => (e.currentTarget.style.color = 'var(--ink)')}
+                        onMouseLeave={e => (e.currentTarget.style.color = 'var(--ink-2)')}
                       >
-                        <span style={{ color: '#f59e0b', fontWeight: 600, flexShrink: 0 }}>{displayName}:</span>
+                        <span style={{ color: 'var(--accent)', fontWeight: 600, flexShrink: 0 }}>{displayName}:</span>
                         <span>{u.text}</span>
                       </div>
                     );
@@ -421,7 +421,7 @@ export default function HistoryView() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {speakers.map(code => (
                     <div key={code} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <span style={{ fontSize: '12px', color: '#f59e0b', fontWeight: 600, minWidth: '80px' }}>
+                      <span style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: 600, minWidth: '80px' }}>
                         {(t.history.speakerLabel ?? ((c: string) => `Speaker ${c}`))(code)}
                       </span>
                       <input
@@ -431,8 +431,8 @@ export default function HistoryView() {
                         onBlur={handleSpeakerNameBlur}
                         style={{
                           flex: 1, padding: '5px 10px', borderRadius: '6px',
-                          background: '#1c1814', border: '1px solid #2a2218',
-                          color: '#f0f0f0', fontSize: '12px', outline: 'none',
+                          background: 'var(--cap)', border: '1px solid var(--line-strong)',
+                          color: 'var(--ink)', fontSize: '12px', outline: 'none',
                         }}
                       />
                     </div>
@@ -445,8 +445,8 @@ export default function HistoryView() {
               <Section title={t.history.summary}>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '7px' }}>
                   {summaryArr.map((item, i) => (
-                    <li key={i} style={{ fontSize: '13px', color: '#ccc', display: 'flex', gap: '8px', lineHeight: '1.5' }}>
-                      <span style={{ color: '#f59e0b', flexShrink: 0 }}>•</span>
+                    <li key={i} style={{ fontSize: '13px', color: 'var(--ink)', display: 'flex', gap: '8px', lineHeight: '1.5' }}>
+                      <span style={{ color: 'var(--accent)', flexShrink: 0 }}>•</span>
                       {item}
                     </li>
                   ))}
@@ -458,11 +458,11 @@ export default function HistoryView() {
               <Section title={t.history.actions}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {actionsArr.map((a, i) => (
-                    <div key={i} style={{ background: '#0d0b08', borderRadius: '8px', padding: '10px 12px', border: '1px solid #1e1e1e', fontSize: '12px' }}>
-                      <div style={{ color: '#e5e5e5', fontWeight: 500, marginBottom: '3px' }}>{a.task}</div>
-                      <span style={{ color: '#fb923c' }}>{a.owner}</span>
-                      <span style={{ color: '#444' }}> · </span>
-                      <span style={{ color: '#555' }}>{a.deadline}</span>
+                    <div key={i} style={{ background: 'var(--bg)', borderRadius: '8px', padding: '10px 12px', border: '1px solid var(--line-strong)', fontSize: '12px' }}>
+                      <div style={{ color: 'var(--ink)', fontWeight: 500, marginBottom: '3px' }}>{a.task}</div>
+                      <span style={{ color: 'var(--ink-2)' }}>{a.owner}</span>
+                      <span style={{ color: 'var(--ink-4)' }}> · </span>
+                      <span style={{ color: 'var(--ink-3)' }}>{a.deadline}</span>
                     </div>
                   ))}
                 </div>
@@ -478,7 +478,7 @@ export default function HistoryView() {
                 placeholder={t.history.transcriptPlaceholder}
                 style={{
                   width: '100%', minHeight: '200px', fontSize: '13px', lineHeight: '1.75',
-                  color: '#aaa', background: 'transparent', border: 'none',
+                  color: 'var(--ink-2)', background: 'transparent', border: 'none',
                   outline: 'none', resize: 'vertical', fontFamily: 'inherit',
                 }}
               />
@@ -493,9 +493,9 @@ export default function HistoryView() {
                     onClick={() => setExportFormat(fmt)}
                     style={{
                       padding: '5px 12px', borderRadius: '6px', fontSize: '12px', fontWeight: 600,
-                      border: `1px solid ${exportFormat === fmt ? '#f59e0b' : '#2a2218'}`,
-                      background: exportFormat === fmt ? 'rgba(245,158,11,0.15)' : 'transparent',
-                      color: exportFormat === fmt ? '#fde68a' : '#666',
+                      border: `1px solid ${exportFormat === fmt ? 'var(--accent)' : 'var(--line-strong)'}`,
+                      background: exportFormat === fmt ? 'rgba(236,233,227,0.15)' : 'transparent',
+                      color: exportFormat === fmt ? 'var(--ink)' : 'var(--ink-3)',
                       cursor: 'pointer', textTransform: 'uppercase',
                     }}
                   >
@@ -507,7 +507,7 @@ export default function HistoryView() {
                   disabled={exporting}
                   style={{
                     padding: '5px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: 600,
-                    border: 'none', background: '#f59e0b', color: '#fff',
+                    border: 'none', background: 'var(--accent)', color: 'var(--on-accent)',
                     cursor: exporting ? 'not-allowed' : 'pointer', opacity: exporting ? 0.6 : 1,
                   }}
                 >
@@ -515,20 +515,20 @@ export default function HistoryView() {
                 </button>
               </div>
               {exportPath && (
-                <div style={{ fontSize: '11px', color: '#f59e0b', marginTop: '8px', wordBreak: 'break-all' }}>
+                <div style={{ fontSize: '11px', color: 'var(--accent)', marginTop: '8px', wordBreak: 'break-all' }}>
                   ✅ {exportPath}
                 </div>
               )}
             </Section>
 
             {/* Action buttons — bottom */}
-            <div style={{ display: 'flex', gap: '12px', marginTop: '24px', paddingTop: '16px', borderTop: '1px solid #2a2218' }}>
+            <div style={{ display: 'flex', gap: '12px', marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--line-strong)' }}>
               <button
                 onClick={handleSave}
                 disabled={saving}
                 style={{
                   padding: '8px 20px', borderRadius: '8px', border: 'none',
-                  background: saved ? '#059669' : '#f59e0b', color: '#fff',
+                  background: saved ? 'var(--ok)' : 'var(--accent)', color: 'var(--on-accent)',
                   fontSize: '13px', fontWeight: 600, cursor: saving ? 'not-allowed' : 'pointer',
                   opacity: saving ? 0.6 : 1, transition: 'background 0.3s',
                 }}
@@ -540,7 +540,7 @@ export default function HistoryView() {
                 onClick={() => setSelected(null)}
                 style={{
                   padding: '8px 16px', borderRadius: '8px',
-                  background: 'none', border: '1px solid #2a2218', color: '#a1a1aa',
+                  background: 'none', border: '1px solid var(--line-strong)', color: 'var(--ink-2)',
                   cursor: 'pointer', fontSize: '13px',
                 }}
               >
@@ -551,7 +551,7 @@ export default function HistoryView() {
                 onClick={() => handleDelete(selectedSession.id)}
                 style={{
                   padding: '8px 16px', borderRadius: '8px',
-                  background: 'none', border: '1px solid #2a1a1a', color: '#ef4444',
+                  background: 'none', border: '1px solid var(--line-strong)', color: 'var(--rec)',
                   cursor: 'pointer', fontSize: '13px',
                 }}
               >
@@ -569,17 +569,17 @@ export default function HistoryView() {
 const ctxMenuItemStyle: React.CSSProperties = {
   display: 'block', width: '100%', padding: '7px 12px',
   background: 'none', border: 'none', borderRadius: '5px',
-  color: '#e5e5e5', fontSize: '13px', textAlign: 'left',
+  color: 'var(--ink)', fontSize: '13px', textAlign: 'left',
   cursor: 'pointer',
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: '20px' }}>
-      <div style={{ fontSize: '11px', fontWeight: 600, color: '#444', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>
+      <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ink-4)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>
         {title}
       </div>
-      <div style={{ background: '#120f0b', borderRadius: '10px', padding: '16px', border: '1px solid #222' }}>
+      <div style={{ background: 'var(--panel)', borderRadius: '10px', padding: '16px', border: '1px solid var(--line-strong)' }}>
         {children}
       </div>
     </div>

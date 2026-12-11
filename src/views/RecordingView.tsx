@@ -1,10 +1,11 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useT, localizeError } from '../LanguageContext';
 import { DiarizationResult, LicenseStatus, Utterance } from '../types/api';
-import RecordButton from '../motion/RecordButton';
+import Instrument from '../motion/Instrument';
+import Printer from '../motion/Printer';
 import Dialog from '../motion/Dialog';
 import { AutoHeight, Pop, Reveal } from '../motion/react';
-import { levelFromRms, rmsFromTimeDomain } from '../motion/level';
+import { levelFromRms, rmsFromTimeDomain, stripLeadingSymbols } from '../motion/level';
 
 type State = 'idle' | 'recording' | 'transcribing' | 'transcribed' | 'analyzing' | 'done';
 type ProcessMode = 'summary' | 'action_plan' | 'meeting_notes';
@@ -18,7 +19,7 @@ interface Props {
 }
 
 export default function RecordingView({ licenseStatus, onLicenseChange, onSessionSaved, onGetLicense }: Props = {}) {
-  const { t } = useT();
+  const { t, lang } = useT();
   const [state, setState] = useState<State>('idle');
   const [elapsed, setElapsed] = useState(0);
   const [transcript, setTranscript] = useState('');
@@ -635,9 +636,9 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
   const freeLeft = licenseStatus?.type === 'free' ? licenseStatus.remainingToday : undefined;
 
   const MODES: { key: ProcessMode; icon: string }[] = [
-    { key: 'summary',       icon: '📄' },
-    { key: 'action_plan',   icon: '✅' },
-    { key: 'meeting_notes', icon: '📋' },
+    { key: 'summary',       icon: '01' },
+    { key: 'action_plan',   icon: '02' },
+    { key: 'meeting_notes', icon: '03' },
   ];
 
   const resultTitle = activeMode === 'meeting_notes'
@@ -670,12 +671,15 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
         <div>
-          <h1 style={{ fontSize: '20px', fontWeight: 700 }}>{t.record.title}</h1>
-          <p style={{ color: '#555', fontSize: '13px', marginTop: '2px' }}>{t.record.subtitle}</p>
+          <h1 style={{ fontSize: '24px' }}>{t.record.title}</h1>
+          <p style={{ color: 'var(--ink-3)', fontSize: '13px', marginTop: '2px' }}>{t.record.subtitle}</p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
           {freeLeft !== undefined && (
-            <div style={{ fontSize: '12px', color: '#777' }}>
+            <div className="quota" role="status">
+              <span className="quota-pips" aria-hidden="true">
+                {Array.from({ length: licenseStatus?.dailyLimit ?? 2 }, (_, i) => <i key={i} className={i < freeLeft ? 'on' : ''} />)}
+              </span>
               {t.record.freeLeft(freeLeft)}
             </div>
           )}
@@ -684,21 +688,24 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
 
       {atLimit && (
         <Reveal y={6}>
-          <div role="status" style={{ padding: '28px 24px', borderRadius: '14px', textAlign: 'center', background: '#120f0b', border: '1px solid #222' }}>
-            <div style={{ fontSize: '15px', color: '#d4d4d8', lineHeight: 1.6, maxWidth: '420px', margin: '0 auto 16px' }}>{t.record.trialEnded}</div>
-            <button
-              onClick={() => onGetLicense?.()}
-              style={{ padding: '9px 22px', borderRadius: '9px', border: 'none', background: '#f59e0b', color: '#fff', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
-            >
-              {t.record.getLicense}
-            </button>
+          <div role="status" className="mod limit-plate">
+            <div className="limit-top">
+              <span className="engr">{t.record.title}</span>
+              <span className="lcd-chip lcd-chip-lg" aria-hidden="true">
+                <span className="lcd-chip-v">0<em>/{licenseStatus?.dailyLimit ?? 2}</em></span>
+              </span>
+            </div>
+            <h2>{t.record.trialEnded}</h2>
+            <div className="limit-btns">
+              <button className="key key-ink" onClick={() => onGetLicense?.()}>{t.record.getLicense}</button>
+            </div>
           </div>
         </Reveal>
       )}
 
       {error && (
         <Reveal y={-4}>
-          <div role="alert" style={{ padding: '10px 14px', borderRadius: '8px', background: '#1a0a0a', border: '1px solid #3a1a1a', color: '#f87171', fontSize: '13px' }}>
+          <div role="alert" style={{ padding: '10px 14px', borderRadius: '8px', background: 'var(--panel-2)', border: '1px solid var(--line-strong)', color: 'var(--danger)', fontSize: '13px' }}>
             {error}
           </div>
         </Reveal>
@@ -706,59 +713,47 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
 
       {!atLimit && (
         <div style={{
-          background: '#120f0b', borderRadius: '14px', padding: '28px',
-          border: `1px solid ${state === 'recording' ? 'rgba(239,68,68,0.45)' : '#222'}`,
-          transition: 'border-color 0.3s',
+          ...((state === 'idle' || state === 'recording' || isProcessing)
+            ? {}
+            : { background: 'var(--panel)', borderRadius: '14px', padding: '28px', border: '1px solid var(--line-strong)' }),
         }}>
           <AutoHeight>
-          {/* Record button + live level ring (signature) */}
+          {/* The instrument: LCD clock + status, L/R bars, VU needle and wave strip, all fed by the real input level. */}
           {(state === 'idle' || state === 'recording' || isProcessing) && (
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
-              <RecordButton
-                mode={state === 'recording' ? 'recording' : state === 'idle' ? 'idle' : 'busy'}
-                label={state === 'recording' ? t.record.stop : state === 'idle' ? t.record.start : t.record.processing}
-                onClick={state === 'recording' ? stopRecording : state === 'idle' ? handleStartClick : () => {}}
-                readLevel={readLevel}
-              />
-            </div>
+            <Instrument
+              mode={state === 'recording' ? 'recording' : state === 'idle' ? 'idle' : 'busy'}
+              elapsed={elapsed}
+              status={`${t.record.status[state]}${isProcessing && processingElapsed > 0 ? ` (${processingElapsed}s)` : ''}`}
+              lang={lang}
+              readLevel={readLevel}
+              onRecord={handleStartClick}
+              onStop={stopRecording}
+              recLabel={t.record.start}
+              stopLabel={state === 'recording' || state === 'idle' ? t.record.stop : t.record.processing}
+              micOn={state === 'recording'}
+              sysOn={state === 'recording' && hasSysAudio}
+            />
           )}
 
-          {/* Timer */}
-          <div style={{ textAlign: 'center', marginBottom: (state === 'done' || (state === 'transcribed' && error)) ? '22px' : '0' }}>
-            <div style={{ fontSize: '38px', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: state === 'recording' ? '#fde68a' : '#333', letterSpacing: '-1px' }}>
-              {fmt(elapsed)}
+          {(state === 'done' || state === 'transcribed') && (
+            <div style={{ textAlign: 'center', marginBottom: state === 'transcribed' && !error ? 0 : '22px' }}>
+              <div className="lcd-chip lcd-chip-lg"><span className="lcd-chip-v">{fmt(elapsed)}</span></div>
+              <div style={{ fontSize: '12px', color: 'var(--ink-3)', marginTop: '8px' }}>{stripLeadingSymbols(t.record.status[state])}</div>
             </div>
-            <div style={{ fontSize: '12px', color: '#444', marginTop: '6px' }}>
-              {t.record.status[state]}
-              {(state === 'transcribing' || state === 'analyzing') && processingElapsed > 0 && (
-                <span style={{ marginLeft: '6px', color: '#555' }}>({processingElapsed}s)</span>
-              )}
-            </div>
-          </div>
-
-          {/* Input chips sit below the timer, so the record button never moves when recording starts. */}
-          {state === 'recording' && (
-            <Reveal y={-4} style={{ display: 'flex', gap: '8px', marginTop: '14px', justifyContent: 'center' }}>
-              <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '6px', background: 'rgba(245,158,11,0.08)', border: '1px solid #f59e0b', color: '#fde68a' }}>{t.record.mic}</span>
-              {hasSysAudio
-                ? <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '6px', background: 'rgba(5,150,105,0.1)', border: '1px solid rgba(5,150,105,0.3)', color: '#34d399' }}>{t.record.sysAudio}</span>
-                : <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '6px', background: '#1c1814', border: '1px solid #2a2218', color: '#52525b' }}>{t.record.noSysAudio}</span>
-              }
-            </Reveal>
           )}
 
           {/* Live transcript preview during recording */}
           {state === 'recording' && liveTranscript && (
-            <div style={{ margin: '16px 0 0', padding: '12px 14px', borderRadius: '8px', background: '#120a04', border: '1px solid #2a1a0a', fontSize: '12px', color: '#fb923c', lineHeight: '1.6', maxHeight: '80px', overflowY: 'auto' }}>
+            <div style={{ margin: '16px 0 0', padding: '12px 14px', borderRadius: '8px', background: 'var(--panel-2)', border: '1px solid var(--line-strong)', fontSize: '12px', color: 'var(--ink-2)', lineHeight: '1.6', maxHeight: '80px', overflowY: 'auto' }}>
               {liveTranscript}
-              <span style={{ display: 'inline-block', width: '2px', height: '13px', background: '#fb923c', marginLeft: '2px', animation: 'blink 1s step-end infinite', verticalAlign: 'text-bottom' }} />
+              <span style={{ display: 'inline-block', width: '2px', height: '13px', background: 'var(--ink-2)', marginLeft: '2px', animation: 'blink 1s step-end infinite', verticalAlign: 'text-bottom' }} />
             </div>
           )}
 
           {/* Buttons */}
           {(state === 'done' || (state === 'transcribed' && error)) && (
             <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <Btn color="#374151" onClick={() => reset()}>{t.record.newRecord}</Btn>
+              <Btn color="var(--cap)" onClick={() => reset()}>{t.record.newRecord}</Btn>
             </div>
           )}
           </AutoHeight>
@@ -769,6 +764,7 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
       {state === 'transcribed' && !error && (
         <Reveal style={{ display: 'flex', flexDirection: 'column', gap: '14px', flex: 1, minHeight: 0 }}>
           <Card title={t.record.results.transcript}>
+            <Printer>
             <textarea
               ref={previewTranscriptRef}
               readOnly
@@ -776,15 +772,16 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
               onContextMenu={e => openCopyMenu(e, 'preview', transcript)}
               style={{
                 width: '100%', minHeight: '220px', fontSize: '13px', lineHeight: '1.75',
-                color: '#bbb', background: 'transparent', border: 'none', outline: 'none',
+                color: 'var(--ink-2)', background: 'transparent', border: 'none', outline: 'none',
                 resize: 'vertical', fontFamily: 'inherit', whiteSpace: 'pre-wrap',
               }}
             />
-            <div style={{ fontSize: '11px', color: '#555', marginTop: '6px' }}>{copyHint}</div>
+            </Printer>
+            <div style={{ fontSize: '11px', color: 'var(--ink-3)', marginTop: '6px' }}>{copyHint}</div>
           </Card>
 
-          <div style={{ background: '#120f0b', borderRadius: '14px', padding: '20px', border: '1px solid #2a1a0a' }}>
-            <div style={{ fontSize: '12px', color: '#fb923c', fontWeight: 600, marginBottom: '14px', letterSpacing: '0.06em' }}>
+          <div style={{ background: 'var(--panel)', borderRadius: '14px', padding: '20px', border: '1px solid var(--line-strong)' }}>
+            <div className="engr" style={{ marginBottom: '14px' }}>
               {t.record.transcriptReady}
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
@@ -793,23 +790,23 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
                   key={m.key}
                   onClick={() => void processTranscript(m.key)}
                   style={{
-                    padding: '14px 10px', borderRadius: '10px', border: '1px solid #2a2218',
-                    background: '#0d0b08', color: '#e5e5e5', cursor: 'pointer',
+                    padding: '14px 10px', borderRadius: '10px', border: '1px solid var(--line-strong)',
+                    background: 'var(--bg)', color: 'var(--ink)', cursor: 'pointer',
                     display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
                     transition: 'border-color 0.15s, background 0.15s',
                   }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#f59e0b'; (e.currentTarget as HTMLButtonElement).style.background = '#1c1814'; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#2a2218'; (e.currentTarget as HTMLButtonElement).style.background = '#0d0b08'; }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--accent)'; (e.currentTarget as HTMLButtonElement).style.background = 'var(--cap)'; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--line-strong)'; (e.currentTarget as HTMLButtonElement).style.background = 'var(--bg)'; }}
                 >
-                  <span style={{ fontSize: '22px' }}>{m.icon}</span>
+                  <span className="engr dim" aria-hidden="true">{m.icon}</span>
                   <span style={{ fontSize: '13px', fontWeight: 600 }}>{t.record.modes[m.key].label}</span>
-                  <span style={{ fontSize: '11px', color: '#555' }}>{t.record.modes[m.key].desc}</span>
+                  <span style={{ fontSize: '11px', color: 'var(--ink-3)' }}>{t.record.modes[m.key].desc}</span>
                 </button>
               ))}
             </div>
             <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '14px', flexWrap: 'wrap' }}>
               <Btn
-                color="#f59e0b"
+                color="var(--accent)"
                 onClick={() => {
                   void (async () => {
                     const saved = await finalizeSession();
@@ -820,7 +817,7 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
               >
                 {saveBusy ? '...' : saveLabel}
               </Btn>
-              <Btn color="#374151" onClick={() => void handleDiscard()} disabled={saveBusy}>
+              <Btn color="var(--cap)" onClick={() => void handleDiscard()} disabled={saveBusy}>
                 {(t.record as any).discard}
               </Btn>
             </div>
@@ -841,44 +838,44 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
                 onContextMenu={e => openCopyMenu(e, 'editor', editTranscript)}
                 style={{
                   width: '100%', minHeight: '200px', fontSize: '13px', lineHeight: '1.75',
-                  color: '#bbb', background: 'transparent', border: 'none',
+                  color: 'var(--ink-2)', background: 'transparent', border: 'none',
                   outline: 'none', resize: 'vertical', fontFamily: 'inherit',
                 }}
               />
-              {editSaving && <div style={{ fontSize: '11px', color: '#555', marginTop: '4px' }}>{t.settings.saving}</div>}
-              <div style={{ fontSize: '11px', color: '#555', marginTop: '6px' }}>{copyHint}</div>
+              {editSaving && <div style={{ fontSize: '11px', color: 'var(--ink-3)', marginTop: '4px' }}>{t.settings.saving}</div>}
+              <div style={{ fontSize: '11px', color: 'var(--ink-3)', marginTop: '6px' }}>{copyHint}</div>
             </Card>
 
             {/* Audio player */}
             {audioSrc && (
-              <div style={{ background: '#120f0b', borderRadius: '10px', padding: '12px 14px', border: '1px solid #222' }}>
-                <div style={{ fontSize: '11px', color: '#555', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
+              <div style={{ background: 'var(--panel)', borderRadius: '10px', padding: '12px 14px', border: '1px solid var(--line-strong)' }}>
+                <div style={{ fontSize: '11px', color: 'var(--ink-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
                   {t.history.audioRecording}
                 </div>
                 <audio
                   ref={audioRef}
                   src={audioSrc}
                   controls
-                  style={{ width: '100%', height: '32px', accentColor: '#f59e0b' }}
+                  style={{ width: '100%', height: '32px', accentColor: 'var(--accent)' }}
                 />
               </div>
             )}
 
             {/* Utterances for seeking */}
             {utterances.length > 0 && audioRef.current && (
-              <div style={{ background: '#120f0b', borderRadius: '10px', padding: '12px 14px', border: '1px solid #222', maxHeight: '160px', overflowY: 'auto' }}>
-                <div style={{ fontSize: '11px', color: '#555', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
+              <div style={{ background: 'var(--panel)', borderRadius: '10px', padding: '12px 14px', border: '1px solid var(--line-strong)', maxHeight: '160px', overflowY: 'auto' }}>
+                <div style={{ fontSize: '11px', color: 'var(--ink-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
                   {t.history.speakerTimeline}
                 </div>
                 {utterances.map((u, i) => (
                   <div
                     key={i}
                     onClick={() => { if (audioRef.current) audioRef.current.currentTime = u.start / 1000; }}
-                    style={{ fontSize: '12px', color: '#aaa', padding: '4px 0', cursor: 'pointer', lineHeight: '1.5', borderBottom: '1px solid #2a2218' }}
-                    onMouseEnter={e => (e.currentTarget.style.color = '#fde68a')}
-                    onMouseLeave={e => (e.currentTarget.style.color = '#aaa')}
+                    style={{ fontSize: '12px', color: 'var(--ink-2)', padding: '4px 0', cursor: 'pointer', lineHeight: '1.5', borderBottom: '1px solid var(--line-strong)' }}
+                    onMouseEnter={e => (e.currentTarget.style.color = 'var(--ink)')}
+                    onMouseLeave={e => (e.currentTarget.style.color = 'var(--ink-2)')}
                   >
-                    <span style={{ color: '#f59e0b', fontWeight: 600 }}>{u.speaker}:</span> {u.text}
+                    <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{u.speaker}:</span> {u.text}
                   </div>
                 ))}
               </div>
@@ -887,14 +884,14 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {title && (
-              <div style={{ fontSize: '15px', fontWeight: 700, color: '#e5e5e5', padding: '0 2px' }}>{title}</div>
+              <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink)', padding: '0 2px' }}>{title}</div>
             )}
             {summary.length > 0 && (
               <Reveal><Card title={resultTitle}>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '7px' }}>
                   {summary.map((item, i) => (
-                    <li key={i} style={{ fontSize: '13px', color: '#ccc', display: 'flex', gap: '8px', lineHeight: '1.5' }}>
-                      <span style={{ color: '#f59e0b', flexShrink: 0, marginTop: '2px' }}>•</span>
+                    <li key={i} style={{ fontSize: '13px', color: 'var(--ink)', display: 'flex', gap: '8px', lineHeight: '1.5' }}>
+                      <span style={{ color: 'var(--accent)', flexShrink: 0, marginTop: '2px' }}>•</span>
                       {item}
                     </li>
                   ))}
@@ -905,11 +902,11 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
               <Reveal><Card title={t.record.results.actions}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {actions.map((a, i) => (
-                    <div key={i} style={{ background: '#0d0b08', borderRadius: '8px', padding: '10px 12px', border: '1px solid #1e1e1e', fontSize: '12px' }}>
-                      <div style={{ color: '#e5e5e5', marginBottom: '4px', fontWeight: 500 }}>{a.task}</div>
-                      <span style={{ color: '#fb923c' }}>{a.owner}</span>
-                      <span style={{ color: '#444' }}> · </span>
-                      <span style={{ color: '#555' }}>{a.deadline}</span>
+                    <div key={i} style={{ background: 'var(--bg)', borderRadius: '8px', padding: '10px 12px', border: '1px solid var(--line-strong)', fontSize: '12px' }}>
+                      <div style={{ color: 'var(--ink)', marginBottom: '4px', fontWeight: 500 }}>{a.task}</div>
+                      <span style={{ color: 'var(--ink-2)' }}>{a.owner}</span>
+                      <span style={{ color: 'var(--ink-4)' }}> · </span>
+                      <span style={{ color: 'var(--ink-3)' }}>{a.deadline}</span>
                     </div>
                   ))}
                 </div>
@@ -917,7 +914,7 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
             )}
             {state === 'done' && (
               <Card title={exportTitle}>
-                <div style={{ fontSize: '12px', color: '#777', marginBottom: '12px', lineHeight: '1.6' }}>{exportHint}</div>
+                <div style={{ fontSize: '12px', color: 'var(--ink-3)', marginBottom: '12px', lineHeight: '1.6' }}>{exportHint}</div>
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                   {(['txt', 'md', 'pdf', 'docx'] as ExportFormat[]).map(format => (
                     <button
@@ -925,8 +922,8 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
                       onClick={() => void handleExport(format)}
                       disabled={exportingFormat !== null}
                       style={{
-                        padding: '8px 12px', borderRadius: '8px', border: '1px solid #2a2218',
-                        background: '#0d0b08', color: '#ddd', fontSize: '12px', cursor: exportingFormat ? 'not-allowed' : 'pointer',
+                        padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--line-strong)',
+                        background: 'var(--bg)', color: 'var(--ink)', fontSize: '12px', cursor: exportingFormat ? 'not-allowed' : 'pointer',
                         opacity: exportingFormat && exportingFormat !== format ? 0.5 : 1,
                       }}
                     >
@@ -935,7 +932,7 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
                   ))}
                 </div>
                 {exportPath && (
-                  <div style={{ fontSize: '11px', color: '#f59e0b', marginTop: '12px', lineHeight: '1.6', wordBreak: 'break-all' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--accent)', marginTop: '12px', lineHeight: '1.6', wordBreak: 'break-all' }}>
                     {exportReadyLabel} {exportPath}
                   </div>
                 )}
@@ -943,17 +940,17 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
             )}
             {state === 'done' && (
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <Btn color="#f59e0b" onClick={() => void finalizeSession()} disabled={saveBusy || isSessionFinalized}>
+                <Btn color="var(--accent)" onClick={() => void finalizeSession()} disabled={saveBusy || isSessionFinalized}>
                   {isSessionFinalized ? t.record.savedToHistory : saveLabel}
                 </Btn>
-                <Btn color="#374151" onClick={() => void handleDiscard()} disabled={saveBusy}>
+                <Btn color="var(--cap)" onClick={() => void handleDiscard()} disabled={saveBusy}>
                   {(t.record as any).discard}
                 </Btn>
               </div>
             )}
             {state === 'done' && isSessionFinalized && (
               <Reveal y={-4}>
-                <div role="status" style={{ fontSize: '12px', color: '#fde68a', padding: '8px 12px', background: 'rgba(245,158,11,0.08)', borderRadius: '8px', border: '1px solid rgba(245,158,11,0.2)' }}>
+                <div role="status" style={{ fontSize: '12px', color: 'var(--ink)', padding: '8px 12px', background: 'rgba(236,233,227,0.08)', borderRadius: '8px', border: '1px solid rgba(236,233,227,0.2)' }}>
                   {t.record.savedToHistory}
                 </div>
               </Reveal>
@@ -974,8 +971,8 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
             zIndex: 1000,
             top: lastCopyMenu.current?.y ?? 0,
             left: lastCopyMenu.current?.x ?? 0,
-            background: '#1c1814',
-            border: '1px solid #2a2218',
+            background: 'var(--cap)',
+            border: '1px solid var(--line-strong)',
             borderRadius: '8px',
             padding: '4px',
             boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
@@ -994,10 +991,10 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
       {/* Consent Modal */}
       <Dialog open={showConsent} onClose={() => setShowConsent(false)} labelledBy="vn-consent-title">
           <div style={{ padding: '28px 32px' }}>
-            <div id="vn-consent-title" style={{ fontSize: '18px', fontWeight: 700, marginBottom: '14px', color: '#fafafa' }}>
+            <div id="vn-consent-title" style={{ fontSize: '18px', fontWeight: 700, marginBottom: '14px', color: 'var(--ink)' }}>
               ⚠️ {(t as any).consent.title}
             </div>
-            <p style={{ fontSize: '13px', color: '#aaa', lineHeight: '1.75', marginBottom: '20px' }}>
+            <p style={{ fontSize: '13px', color: 'var(--ink-2)', lineHeight: '1.75', marginBottom: '20px' }}>
               {(t as any).consent.body}
             </p>
             <label style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', cursor: 'pointer', marginBottom: '24px' }}>
@@ -1005,16 +1002,16 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
                 type="checkbox"
                 checked={consentChecked}
                 onChange={e => setConsentChecked(e.target.checked)}
-                style={{ marginTop: '2px', accentColor: '#f59e0b', width: '16px', height: '16px', flexShrink: 0 }}
+                style={{ marginTop: '2px', accentColor: 'var(--accent)', width: '16px', height: '16px', flexShrink: 0 }}
               />
-              <span style={{ fontSize: '13px', color: '#e5e5e5', lineHeight: '1.6' }}>
+              <span style={{ fontSize: '13px', color: 'var(--ink)', lineHeight: '1.6' }}>
                 {(t as any).consent.checkbox}
               </span>
             </label>
             <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
               <button
                 onClick={() => setShowConsent(false)}
-                style={{ padding: '8px 18px', borderRadius: '8px', border: '1px solid #333', background: 'transparent', color: '#888', fontSize: '13px', cursor: 'pointer' }}
+                style={{ padding: '8px 18px', borderRadius: '8px', border: '1px solid var(--line-strong)', background: 'transparent', color: 'var(--ink-2)', fontSize: '13px', cursor: 'pointer' }}
               >
                 {(t as any).consent.decline}
               </button>
@@ -1023,7 +1020,7 @@ export default function RecordingView({ licenseStatus, onLicenseChange, onSessio
                 disabled={!consentChecked}
                 style={{
                   padding: '8px 18px', borderRadius: '8px', border: 'none',
-                  background: consentChecked ? '#f59e0b' : '#444', color: '#fff',
+                  background: consentChecked ? 'var(--accent)' : 'var(--ink-4)', color: 'var(--on-accent)',
                   fontSize: '13px', fontWeight: 600,
                   cursor: consentChecked ? 'pointer' : 'not-allowed',
                   opacity: consentChecked ? 1 : 0.5,
@@ -1044,7 +1041,8 @@ function Btn({ children, color, onClick, disabled }: {
   return (
     <button onClick={onClick} disabled={disabled} style={{
       padding: '9px 22px', borderRadius: '9px', border: 'none',
-      background: color, color: '#fff', fontSize: '13px', fontWeight: 600,
+      background: color, color: color === 'var(--accent)' ? 'var(--on-accent)' : 'var(--ink)', fontSize: '13px', fontWeight: 600,
+      boxShadow: '0 0 0 1px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.06) inset',
       cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.5 : 1,
     }}>
       {children}
@@ -1054,8 +1052,8 @@ function Btn({ children, color, onClick, disabled }: {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div style={{ background: '#120f0b', borderRadius: '12px', padding: '18px 20px', border: '1px solid #222' }}>
-      <div style={{ fontSize: '11px', fontWeight: 600, color: '#555', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' }}>
+    <div style={{ background: 'var(--panel)', borderRadius: '12px', padding: '18px 20px', border: '1px solid var(--line-strong)' }}>
+      <div className="engr" style={{ marginBottom: '12px' }}>
         {title}
       </div>
       {children}
@@ -1068,7 +1066,7 @@ const ctxMenuItemStyle: React.CSSProperties = {
   padding: '8px 10px',
   border: 'none',
   background: 'transparent',
-  color: '#e5e5e5',
+  color: 'var(--ink)',
   textAlign: 'left',
   borderRadius: '6px',
   cursor: 'pointer',

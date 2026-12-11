@@ -12,6 +12,11 @@
 import type { SessionData } from '../types/api';
 
 const q = new URLSearchParams(location.search);
+// ?qa=1: a headless screenshot tab is hidden, so requestAnimationFrame never fires; drive frames with a timer.
+if (q.get('qa') && document.visibilityState === 'hidden') {
+  window.requestAnimationFrame = (cb: FrameRequestCallback) => window.setTimeout(() => cb(performance.now()), 90);
+  window.cancelAnimationFrame = (id: number) => window.clearTimeout(id);
+}
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const now = Date.now();
 
@@ -38,8 +43,8 @@ let sessions: SessionData[] = [
   },
   {
     id: 's2', title: 'Customer call — onboarding feedback', started_at: now - 2 * 864e5, ended_at: now - 2 * 864e5 + 2460e3, duration_sec: 2460,
-    transcript: 'They like that no bot joins the call. Setup took two minutes. They want speaker names in exports.',
-    summary: JSON.stringify(['No-bot recording is the main reason they chose Velnot.', 'Asked for speaker names in exports.']),
+    transcript: 'They like that it works with any meeting app. Setup took two minutes. They want speaker names in exports.',
+    summary: JSON.stringify(['Works with any meeting app; setup was quick.', 'Asked for speaker names in exports.']),
     action_items: JSON.stringify([{ task: 'Add speaker names to exports', owner: 'Idris', deadline: 'Dec 20' }]),
     tags: '["action_plan"]', created_at: now - 2 * 864e5,
   },

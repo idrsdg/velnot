@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { useT, localizeError } from '../LanguageContext';
 import { Reveal } from '../motion/react';
 
@@ -41,16 +41,16 @@ export default function LicenseView({ onActivated }: { onActivated: () => void }
           <h1 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '10px' }}>
             {t.license.expired}
           </h1>
-          <p style={{ color: '#666', fontSize: '14px', lineHeight: '1.7', whiteSpace: 'pre-line' }}>
+          <p style={{ color: 'var(--ink-3)', fontSize: '14px', lineHeight: '1.7', whiteSpace: 'pre-line' }}>
             {t.license.desc}
           </p>
         </div>
 
         {/* Activation */}
         <div style={{
-          background: '#120f0b', borderRadius: '14px', padding: '24px', border: '1px solid #222',
+          background: 'var(--panel)', borderRadius: '14px', padding: '24px', border: '1px solid var(--line-strong)',
         }}>
-          <div style={{ fontSize: '13px', fontWeight: 600, color: '#888', marginBottom: '12px' }}>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-2)', marginBottom: '12px' }}>
             {t.license.activate.hint}
           </div>
           <input
@@ -61,8 +61,8 @@ export default function LicenseView({ onActivated }: { onActivated: () => void }
             placeholder={t.license.activate.placeholder}
             style={{
               width: '100%', padding: '10px 14px', borderRadius: '8px',
-              background: '#0d0b08', border: '1px solid #2a2218',
-              color: '#f0f0f0', fontSize: '13px', outline: 'none',
+              background: 'var(--bg)', border: '1px solid var(--line-strong)',
+              color: 'var(--ink)', fontSize: '13px', outline: 'none',
               marginBottom: '10px', boxSizing: 'border-box',
             }}
           />
@@ -70,7 +70,7 @@ export default function LicenseView({ onActivated }: { onActivated: () => void }
             <Reveal y={-4}>
               <div role="alert" style={{
                 padding: '10px 14px', borderRadius: '8px', marginBottom: '10px',
-                background: '#1a0a0a', border: '1px solid #3a1a1a', color: '#f87171', fontSize: '13px',
+                background: 'var(--panel-2)', border: '1px solid var(--line-strong)', color: 'var(--danger)', fontSize: '13px',
               }}>
                 {error}
               </div>
@@ -81,7 +81,7 @@ export default function LicenseView({ onActivated }: { onActivated: () => void }
             disabled={loading || !key.trim()}
             style={{
               width: '100%', padding: '10px', borderRadius: '8px', border: 'none',
-              background: '#374151', color: '#fff', fontSize: '13px', fontWeight: 600,
+              background: 'var(--cap)', color: 'var(--ink)', fontSize: '13px', fontWeight: 600,
               cursor: loading || !key.trim() ? 'not-allowed' : 'pointer',
               opacity: loading || !key.trim() ? 0.5 : 1,
             }}

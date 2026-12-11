@@ -193,7 +193,7 @@ export function buildAppMenu(lang: string): void {
         },
         {
           label: l.reportIssue,
-          click: () => shell.openExternal('https://github.com/idrsdg/velnot/issues'),
+          click: () => shell.openExternal('mailto:support@velnot.com'),
         },
       ],
     },

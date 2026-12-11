@@ -1,12 +1,12 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useT } from '../LanguageContext';
 import Dialog from '../motion/Dialog';
 import { AutoHeight, useSpring, useSpringSystem } from '../motion/react';
 
 const FEATURE_STEPS = [
-  { icon: '🎙', accentColor: '#f59e0b', bgColor: 'rgba(245,158,11,0.12)' },
-  { icon: '✨', accentColor: '#a855f7', bgColor: 'rgba(168,85,247,0.12)' },
-  { icon: '📑', accentColor: '#22c55e', bgColor: 'rgba(34,197,94,0.12)' },
+  { icon: '🎙', accentColor: 'var(--accent)', bgColor: 'rgba(236,233,227,0.12)' },
+  { icon: '✨', accentColor: 'var(--ink-2)', bgColor: 'rgba(236,233,227,0.08)' },
+  { icon: '📑', accentColor: 'var(--ok)', bgColor: 'rgba(169,216,181,0.12)' },
 ];
 
 const TOTAL_STEPS = 5; // welcome + 3 features + finish
@@ -91,12 +91,12 @@ export default function OnboardingModal({ onDone }: { onDone: () => void }) {
             style={{
               position: 'absolute', top: '16px', right: '18px',
               background: 'transparent', border: 'none',
-              color: '#52525b', fontSize: '12px', cursor: 'pointer',
+              color: 'var(--ink-3)', fontSize: '12px', cursor: 'pointer',
               padding: '5px 10px', borderRadius: '6px',
               transition: 'color 0.15s',
             }}
-            onMouseEnter={e => (e.currentTarget.style.color = '#a1a1aa')}
-            onMouseLeave={e => (e.currentTarget.style.color = '#52525b')}
+            onMouseEnter={e => (e.currentTarget.style.color = 'var(--ink-2)')}
+            onMouseLeave={e => (e.currentTarget.style.color = 'var(--ink-3)')}
           >
             {ob.skip}
           </button>
@@ -107,10 +107,10 @@ export default function OnboardingModal({ onDone }: { onDone: () => void }) {
         {isWelcome && (
           <div style={{
             width: '68px', height: '68px', borderRadius: '18px',
-            background: 'linear-gradient(135deg, #f59e0b, #fb923c)',
+            background: 'var(--accent)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: '30px', marginBottom: '24px',
-            boxShadow: '0 8px 24px rgba(245,158,11,0.35)',
+            boxShadow: '0 8px 24px rgba(236,233,227,0.35)',
           }}>
             🎙
           </div>
@@ -139,7 +139,7 @@ export default function OnboardingModal({ onDone }: { onDone: () => void }) {
           margin: '0 0 12px',
           fontSize: isWelcome || isFinish ? '22px' : '20px',
           fontWeight: 700,
-          color: '#fafafa',
+          color: 'var(--ink)',
           textAlign: 'center',
           lineHeight: 1.3,
         }}>
@@ -150,7 +150,7 @@ export default function OnboardingModal({ onDone }: { onDone: () => void }) {
         <p style={{
           margin: '0 0 32px',
           fontSize: '14px',
-          color: '#71717a',
+          color: 'var(--ink-3)',
           lineHeight: '1.65',
           textAlign: 'center',
           maxWidth: '340px',
@@ -164,7 +164,7 @@ export default function OnboardingModal({ onDone }: { onDone: () => void }) {
           {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
             <div key={i} style={{ height: '6px', width: '6px', borderRadius: '3px', background: 'rgba(255,255,255,0.12)' }} />
           ))}
-          <div ref={pill} style={{ position: 'absolute', left: '-6px', top: 0, width: '18px', height: '6px', borderRadius: '3px', background: '#f59e0b' }} />
+          <div ref={pill} style={{ position: 'absolute', left: '-6px', top: 0, width: '18px', height: '6px', borderRadius: '3px', background: 'var(--accent)' }} />
         </div>
 
         {/* CTA Button */}
@@ -174,12 +174,12 @@ export default function OnboardingModal({ onDone }: { onDone: () => void }) {
             padding: '13px 48px',
             borderRadius: '12px',
             border: 'none',
-            background: 'linear-gradient(135deg, #f59e0b, #fb923c)',
-            color: '#fff',
+            background: 'var(--accent)',
+            color: 'var(--on-accent)',
             fontSize: '15px',
             fontWeight: 600,
             cursor: 'pointer',
-            boxShadow: '0 6px 20px rgba(245,158,11,0.35)',
+            boxShadow: '0 6px 20px rgba(236,233,227,0.35)',
             transition: 'opacity 0.15s',
           }}
           onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.opacity = '0.9'; }}

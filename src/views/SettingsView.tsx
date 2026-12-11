@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useT } from '../LanguageContext';
 import Toggle from '../motion/Toggle';
 import { Pop, Reveal, useSpring, useSpringSystem } from '../motion/react';
@@ -48,7 +48,7 @@ export default function SettingsView({ onSaved, licenseStatus, onGetLicense }: {
     <div style={{ padding: '28px 32px', maxWidth: '560px' }}>
       <div style={{ marginBottom: '28px' }}>
         <h1 style={{ fontSize: '20px', fontWeight: 700 }}>{t.settings.title}</h1>
-        <p style={{ color: '#555', fontSize: '13px', marginTop: '2px' }}>{t.settings.subtitle}</p>
+        <p style={{ color: 'var(--ink-3)', fontSize: '13px', marginTop: '2px' }}>{t.settings.subtitle}</p>
       </div>
 
       {/* Account / Magic Link */}
@@ -88,7 +88,7 @@ export default function SettingsView({ onSaved, licenseStatus, onGetLicense }: {
       {/* Error */}
       {status === 'error' && (
         <Reveal y={-4}>
-          <div role="alert" style={{ padding: '10px 14px', borderRadius: '8px', background: '#1a0a0a', border: '1px solid #3a1a1a', color: '#f87171', fontSize: '13px', marginBottom: '12px' }}>
+          <div role="alert" style={{ padding: '10px 14px', borderRadius: '8px', background: 'var(--panel-2)', border: '1px solid var(--line-strong)', color: 'var(--danger)', fontSize: '13px', marginBottom: '12px' }}>
             {errorMsg}
           </div>
         </Reveal>
@@ -100,7 +100,7 @@ export default function SettingsView({ onSaved, licenseStatus, onGetLicense }: {
         disabled={status === 'saving'}
         style={{
           marginTop: '8px', padding: '10px 24px', borderRadius: '9px', border: 'none',
-          background: status === 'saved' ? '#059669' : '#f59e0b', color: '#fff',
+          background: status === 'saved' ? 'var(--ok)' : 'var(--accent)', color: 'var(--on-accent)',
           fontSize: '14px', fontWeight: 600,
           cursor: status === 'saving' ? 'not-allowed' : 'pointer',
           opacity: status === 'saving' ? 0.6 : 1,
@@ -113,24 +113,24 @@ export default function SettingsView({ onSaved, licenseStatus, onGetLicense }: {
       {/* Privacy & Legal */}
       <div style={{
         marginTop: '32px', padding: '16px', borderRadius: '10px',
-        background: '#120f0b', border: '1px solid #2a2218',
-        fontSize: '12px', color: '#71717a', lineHeight: '1.6',
+        background: 'var(--panel)', border: '1px solid var(--line-strong)',
+        fontSize: '12px', color: 'var(--ink-3)', lineHeight: '1.6',
       }}>
-        <div style={{ fontWeight: 600, marginBottom: '6px', color: '#fde68a' }}>{t.settings.privacy.title}</div>
+        <div style={{ fontWeight: 600, marginBottom: '6px', color: 'var(--ink)' }}>{t.settings.privacy.title}</div>
         <div style={{ marginBottom: '8px' }}>{t.settings.privacy.text}</div>
-        <div style={{ color: '#71717a', marginBottom: '10px' }}>
+        <div style={{ color: 'var(--ink-3)', marginBottom: '10px' }}>
           {t.settings.privacy.processors}
         </div>
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <button
             onClick={() => window.api.openExternal('https://velnot.com/privacy')}
-            style={{ padding: '4px 10px', borderRadius: '6px', border: '1px solid #2a2218', background: 'transparent', color: '#fde68a', fontSize: '11px', cursor: 'pointer' }}
+            style={{ padding: '4px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', background: 'transparent', color: 'var(--ink)', fontSize: '11px', cursor: 'pointer' }}
           >
             {t.settings.privacy.policyLink}
           </button>
           <button
             onClick={() => window.api.openExternal('https://velnot.com/terms')}
-            style={{ padding: '4px 10px', borderRadius: '6px', border: '1px solid #2a2218', background: 'transparent', color: '#fde68a', fontSize: '11px', cursor: 'pointer' }}
+            style={{ padding: '4px 10px', borderRadius: '6px', border: '1px solid var(--line-strong)', background: 'transparent', color: 'var(--ink)', fontSize: '11px', cursor: 'pointer' }}
           >
             {t.settings.privacy.termsLink}
           </button>
@@ -148,17 +148,17 @@ function UsageCard({ usage, t, onGetLicense, licenseStatus }: { usage: UsageInfo
   const isWarning = !isUnlimited && pct >= 80;
   const isDanger  = !isUnlimited && pct >= 100;
 
-  const barColor = isDanger ? '#ef4444' : isWarning ? '#f59e0b' : '#f59e0b';
+  const barColor = isDanger ? 'var(--rec)' : isWarning ? 'var(--accent)' : 'var(--accent)';
   const tier: string = licenseStatus?.type ?? '';
   const showUpgrade = tier === 'starter' || tier === 'monthly';
 
   return (
-    <div style={{ marginBottom: '20px', padding: '18px 20px', background: '#120f0b', borderRadius: '12px', border: '1px solid #222' }}>
+    <div style={{ marginBottom: '20px', padding: '18px 20px', background: 'var(--panel)', borderRadius: '12px', border: '1px solid var(--line-strong)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-        <div style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5' }}>{t.settings.usage?.title ?? 'Kullanım'}</div>
+        <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)' }}>{t.settings.usage?.title ?? 'Kullanım'}</div>
         {isUnlimited
-          ? <span style={{ fontSize: '12px', color: '#22c55e', fontWeight: 600 }}>{t.settings.usage?.unlimited ?? '∞ Unlimited'}</span>
-          : <span style={{ fontSize: '12px', color: isDanger ? '#f87171' : '#888' }}>
+          ? <span style={{ fontSize: '12px', color: 'var(--ok)', fontWeight: 600 }}>{t.settings.usage?.unlimited ?? '∞ Unlimited'}</span>
+          : <span style={{ fontSize: '12px', color: isDanger ? 'var(--danger)' : 'var(--ink-2)' }}>
               {usage.remaining} / {usage.limit} {t.settings.usage?.recordsLeft ?? 'remaining'}
             </span>
         }
@@ -167,7 +167,7 @@ function UsageCard({ usage, t, onGetLicense, licenseStatus }: { usage: UsageInfo
       {!isUnlimited && (
         <>
           <UsageBar pct={pct} color={barColor} />
-          <div style={{ fontSize: '12px', color: '#555', marginBottom: showUpgrade ? '12px' : '0' }}>
+          <div style={{ fontSize: '12px', color: 'var(--ink-3)', marginBottom: showUpgrade ? '12px' : '0' }}>
             {usage.used} {t.settings.usage?.recordsUsed ?? 'sessions used'}
           </div>
         </>
@@ -178,7 +178,7 @@ function UsageCard({ usage, t, onGetLicense, licenseStatus }: { usage: UsageInfo
           onClick={() => window.api.openExternal(BILLING_URL)}
           style={{
             padding: '7px 16px', borderRadius: '8px', border: 'none',
-            background: '#f59e0b', color: '#fff', fontSize: '12px', fontWeight: 600,
+            background: 'var(--accent)', color: 'var(--on-accent)', fontSize: '12px', fontWeight: 600,
             cursor: 'pointer',
           }}
         >
@@ -196,30 +196,30 @@ function PlanCard({ status, t, onGetLicense }: { status: LicenseStatus; t: any; 
 
   const planLabel = isTrial || isExpired ? t.settings.plan.trial : t.settings.plan.active;
 
-  const badgeColor = isTrial || isExpired ? '#f59e0b' : '#22c55e';
-  const bgColor = isTrial || isExpired ? 'rgba(245,158,11,0.08)' : 'rgba(34,197,94,0.08)';
-  const borderColor = isTrial || isExpired ? '#2a2218' : '#1a3a1a';
+  const badgeColor = isTrial || isExpired ? 'var(--accent)' : 'var(--ok)';
+  const bgColor = isTrial || isExpired ? 'rgba(236,233,227,0.08)' : 'rgba(169,216,181,0.08)';
+  const borderColor = isTrial || isExpired ? 'var(--line-strong)' : 'var(--line-strong)';
 
   return (
     <div style={{ marginBottom: '20px', padding: '18px 20px', background: bgColor, borderRadius: '12px', border: `1px solid ${borderColor}` }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-        <div style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5' }}>{t.settings.plan.title}</div>
-        <span style={{ padding: '3px 10px', borderRadius: '20px', background: badgeColor, color: '#fff', fontSize: '11px', fontWeight: 700 }}>
+        <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)' }}>{t.settings.plan.title}</div>
+        <span style={{ padding: '3px 10px', borderRadius: '20px', background: badgeColor, color: 'var(--on-accent)', fontSize: '11px', fontWeight: 700 }}>
           {planLabel}
         </span>
       </div>
 
       {(isTrial || isExpired) && (
-        <div style={{ fontSize: '12px', color: '#aaa', marginBottom: '12px', lineHeight: '1.6' }}>
+        <div style={{ fontSize: '12px', color: 'var(--ink-2)', marginBottom: '12px', lineHeight: '1.6' }}>
           {status.usedToday !== undefined && status.dailyLimit !== undefined && (
             <div>{t.settings.plan.sessionsUsed(status.usedToday, status.dailyLimit)}</div>
           )}
-          <div style={{ color: '#777' }}>{t.settings.plan.renews}</div>
+          <div style={{ color: 'var(--ink-3)' }}>{t.settings.plan.renews}</div>
         </div>
       )}
 
       {isActive && (
-        <div style={{ fontSize: '12px', color: '#86efac', marginBottom: '12px' }}>
+        <div style={{ fontSize: '12px', color: 'var(--ok)', marginBottom: '12px' }}>
           ✓ {t.settings.plan.active}
         </div>
       )}
@@ -229,7 +229,7 @@ function PlanCard({ status, t, onGetLicense }: { status: LicenseStatus; t: any; 
           onClick={onGetLicense}
           style={{
             padding: '7px 16px', borderRadius: '8px', border: 'none',
-            background: '#f59e0b', color: '#fff', fontSize: '12px', fontWeight: 600,
+            background: 'var(--accent)', color: 'var(--on-accent)', fontSize: '12px', fontWeight: 600,
             cursor: 'pointer',
           }}
         >
@@ -242,8 +242,8 @@ function PlanCard({ status, t, onGetLicense }: { status: LicenseStatus; t: any; 
           <button
             onClick={() => window.api.openExternal(BILLING_URL)}
             style={{
-              padding: '7px 16px', borderRadius: '8px', border: '1px solid #1a3a1a',
-              background: 'transparent', color: '#86efac', fontSize: '12px', fontWeight: 600,
+              padding: '7px 16px', borderRadius: '8px', border: '1px solid var(--line-strong)',
+              background: 'transparent', color: 'var(--ok)', fontSize: '12px', fontWeight: 600,
               cursor: 'pointer',
             }}
           >
@@ -252,8 +252,8 @@ function PlanCard({ status, t, onGetLicense }: { status: LicenseStatus; t: any; 
           <button
             onClick={onGetLicense}
             style={{
-              padding: '7px 16px', borderRadius: '8px', border: '1px solid #2a2218',
-              background: '#1c1814', color: '#a1a1aa', fontSize: '12px', fontWeight: 600,
+              padding: '7px 16px', borderRadius: '8px', border: '1px solid var(--line-strong)',
+              background: 'var(--cap)', color: 'var(--ink-2)', fontSize: '12px', fontWeight: 600,
               cursor: 'pointer',
             }}
           >
@@ -333,35 +333,35 @@ function AccountSection({ t }: { t: any }) {
     : null;
 
   return (
-    <div style={{ marginBottom: '20px', padding: '18px 20px', background: '#120f0b', borderRadius: '12px', border: '1px solid #222' }}>
-      <div style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5', marginBottom: '12px' }}>{at.title}</div>
+    <div style={{ marginBottom: '20px', padding: '18px 20px', background: 'var(--panel)', borderRadius: '12px', border: '1px solid var(--line-strong)' }}>
+      <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)', marginBottom: '12px' }}>{at.title}</div>
 
       {state === 'loggedIn' ? (
         <>
-          <div style={{ fontSize: '13px', color: '#888', marginBottom: '4px' }}>{at.loggedInAs}</div>
-          <div style={{ fontSize: '14px', color: '#f59e0b', fontWeight: 600, marginBottom: '8px' }}>{accountEmail}</div>
+          <div style={{ fontSize: '13px', color: 'var(--ink-2)', marginBottom: '4px' }}>{at.loggedInAs}</div>
+          <div style={{ fontSize: '14px', color: 'var(--accent)', fontWeight: 600, marginBottom: '8px' }}>{accountEmail}</div>
           {accountPlan && (
-            <div style={{ fontSize: '12px', color: '#22c55e', marginBottom: '4px' }}>
+            <div style={{ fontSize: '12px', color: 'var(--ok)', marginBottom: '4px' }}>
               {accountPlan}{expiresLabel ? ` · ${expiresLabel}` : ''}
             </div>
           )}
           <div style={{ display: 'flex', gap: '8px', marginTop: '12px', flexWrap: 'wrap' }}>
             <button
               onClick={() => window.api.openExternal('https://velnot.lemonsqueezy.com/billing')}
-              style={{ padding: '6px 14px', borderRadius: '8px', border: '1px solid #2a2218', background: 'transparent', color: '#f59e0b', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+              style={{ padding: '6px 14px', borderRadius: '8px', border: '1px solid var(--line-strong)', background: 'transparent', color: 'var(--accent)', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
             >
               {at.manage}
             </button>
             <button
               onClick={logout}
-              style={{ padding: '6px 14px', borderRadius: '8px', border: '1px solid #2a2218', background: 'transparent', color: '#888', fontSize: '12px', cursor: 'pointer' }}
+              style={{ padding: '6px 14px', borderRadius: '8px', border: '1px solid var(--line-strong)', background: 'transparent', color: 'var(--ink-2)', fontSize: '12px', cursor: 'pointer' }}
             >
               {at.logout}
             </button>
           </div>
         </>
       ) : state === 'sent' ? (
-        <Reveal y={-4}><div role="status" style={{ fontSize: '13px', color: '#fde68a', lineHeight: '1.6' }}>{at.checkEmail}</div></Reveal>
+        <Reveal y={-4}><div role="status" style={{ fontSize: '13px', color: 'var(--ink)', lineHeight: '1.6' }}>{at.checkEmail}</div></Reveal>
       ) : (
         <>
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -373,8 +373,8 @@ function AccountSection({ t }: { t: any }) {
               placeholder={at.emailPlaceholder}
               style={{
                 flex: 1, padding: '8px 12px', borderRadius: '8px',
-                background: '#0d0b08', border: '1px solid #2a2218',
-                color: '#f0f0f0', fontSize: '13px', outline: 'none',
+                background: 'var(--bg)', border: '1px solid var(--line-strong)',
+                color: 'var(--ink)', fontSize: '13px', outline: 'none',
               }}
             />
             <button
@@ -382,7 +382,7 @@ function AccountSection({ t }: { t: any }) {
               disabled={state === 'sending'}
               style={{
                 padding: '8px 14px', borderRadius: '8px', border: 'none',
-                background: '#f59e0b', color: '#fff', fontSize: '12px', fontWeight: 600,
+                background: 'var(--accent)', color: 'var(--on-accent)', fontSize: '12px', fontWeight: 600,
                 cursor: state === 'sending' ? 'not-allowed' : 'pointer',
                 opacity: state === 'sending' ? 0.6 : 1, whiteSpace: 'nowrap',
               }}
@@ -391,7 +391,7 @@ function AccountSection({ t }: { t: any }) {
             </button>
           </div>
           {errorMsg && (
-            <div style={{ fontSize: '12px', color: '#f87171', marginTop: '6px' }}>{errorMsg}</div>
+            <div style={{ fontSize: '12px', color: 'var(--danger)', marginTop: '6px' }}>{errorMsg}</div>
           )}
         </>
       )}
@@ -442,8 +442,8 @@ function LangDropdown({ value, onChange }: { value: string; onChange: (v: string
         style={{
           display: 'flex', alignItems: 'center', gap: '8px',
           padding: '8px 12px', borderRadius: '8px',
-          background: '#0d0b08', border: `1px solid ${open ? '#f59e0b' : '#2a2218'}`,
-          color: '#f0f0f0', fontSize: '13px', cursor: 'pointer',
+          background: 'var(--bg)', border: `1px solid ${open ? 'var(--accent)' : 'var(--line-strong)'}`,
+          color: 'var(--ink)', fontSize: '13px', cursor: 'pointer',
           minWidth: '160px', justifyContent: 'space-between',
           transition: 'border-color 0.15s',
         }}
@@ -452,12 +452,12 @@ function LangDropdown({ value, onChange }: { value: string; onChange: (v: string
           <span style={{ fontSize: '16px' }}>{selected.flag}</span>
           <span>{selected.label}</span>
         </span>
-        <span style={{ color: '#555', fontSize: '10px', marginLeft: '4px' }}>▼</span>
+        <span style={{ color: 'var(--ink-3)', fontSize: '10px', marginLeft: '4px' }}>▼</span>
       </button>
 
       <Pop open={open} origin="0% 0%" from={{ scale: 0.96, y: -6 }} className="vn-pop" role="listbox" style={{
           position: 'absolute', top: 'calc(100% + 4px)', left: 0,
-          background: '#120f0b', border: '1px solid #2a2218', borderRadius: '10px',
+          background: 'var(--panel)', border: '1px solid var(--line-strong)', borderRadius: '10px',
           padding: '4px', minWidth: '160px', zIndex: 200,
           boxShadow: '0 8px 24px rgba(0,0,0,0.7)',
           maxHeight: '320px', overflowY: 'auto',
@@ -471,14 +471,14 @@ function LangDropdown({ value, onChange }: { value: string; onChange: (v: string
               style={{
                 display: 'flex', alignItems: 'center', gap: '8px',
                 width: '100%', padding: '7px 10px', borderRadius: '7px', border: 'none',
-                background: opt.value === value ? 'rgba(245,158,11,0.15)' : 'transparent',
-                color: opt.value === value ? '#fde68a' : '#a1a1aa',
+                background: opt.value === value ? 'rgba(236,233,227,0.15)' : 'transparent',
+                color: opt.value === value ? 'var(--ink)' : 'var(--ink-2)',
                 fontSize: '13px', cursor: 'pointer', textAlign: 'left',
               }}
             >
               <span style={{ fontSize: '15px' }}>{opt.flag}</span>
               <span>{opt.label}</span>
-              {opt.value === value && <span style={{ marginLeft: 'auto', color: '#f59e0b', fontSize: '11px' }}>✓</span>}
+              {opt.value === value && <span style={{ marginLeft: 'auto', color: 'var(--accent)', fontSize: '11px' }}>✓</span>}
             </button>
           ))}
       </Pop>
@@ -495,7 +495,7 @@ function UsageBar({ pct, color }: { pct: number; color: string }) {
   const w = useSpring(sys, 0, undefined, 0.05);
   useEffect(() => { sys.set(w, pct); }, [pct]);
   return (
-    <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} style={{ height: '6px', borderRadius: '3px', background: '#1e1e1e', overflow: 'hidden', marginBottom: '12px' }}>
+    <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} style={{ height: '6px', borderRadius: '3px', background: 'var(--line-strong)', overflow: 'hidden', marginBottom: '12px' }}>
       <div ref={fill} style={{ height: '100%', width: '100%', background: color, borderRadius: '3px', transformOrigin: '0 50%', transform: 'scaleX(0)', transition: 'background-color 0.3s' }} />
     </div>
   );
@@ -542,9 +542,9 @@ function BackupSection({ t }: { t: any }) {
   };
 
   return (
-    <div style={{ marginBottom: '20px', padding: '18px 20px', background: '#120f0b', borderRadius: '12px', border: '1px solid #222' }}>
-      <div style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5', marginBottom: '4px' }}>{t.settings.backup?.title ?? 'Backup & Restore'}</div>
-      <div style={{ fontSize: '12px', color: '#555', marginBottom: '14px' }}>
+    <div style={{ marginBottom: '20px', padding: '18px 20px', background: 'var(--panel)', borderRadius: '12px', border: '1px solid var(--line-strong)' }}>
+      <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>{t.settings.backup?.title ?? 'Backup & Restore'}</div>
+      <div style={{ fontSize: '12px', color: 'var(--ink-3)', marginBottom: '14px' }}>
         {t.settings.backup?.desc ?? 'Export all sessions to a single file or restore from a previous backup.'}
       </div>
       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -553,8 +553,8 @@ function BackupSection({ t }: { t: any }) {
           disabled={exportStatus === 'busy'}
           style={{
             padding: '8px 16px', borderRadius: '8px', border: 'none',
-            background: exportStatus === 'done' ? '#059669' : '#f59e0b',
-            color: '#fff', fontSize: '12px', fontWeight: 600,
+            background: exportStatus === 'done' ? 'var(--ok)' : 'var(--accent)',
+            color: 'var(--on-accent)', fontSize: '12px', fontWeight: 600,
             cursor: exportStatus === 'busy' ? 'not-allowed' : 'pointer',
             opacity: exportStatus === 'busy' ? 0.6 : 1,
           }}
@@ -565,8 +565,8 @@ function BackupSection({ t }: { t: any }) {
           onClick={doImport}
           disabled={importStatus === 'busy'}
           style={{
-            padding: '8px 16px', borderRadius: '8px', border: '1px solid #2a2218',
-            background: 'transparent', color: importStatus === 'done' ? '#22c55e' : '#f59e0b',
+            padding: '8px 16px', borderRadius: '8px', border: '1px solid var(--line-strong)',
+            background: 'transparent', color: importStatus === 'done' ? 'var(--ok)' : 'var(--accent)',
             fontSize: '12px', fontWeight: 600,
             cursor: importStatus === 'busy' ? 'not-allowed' : 'pointer',
             opacity: importStatus === 'busy' ? 0.6 : 1,
@@ -576,12 +576,12 @@ function BackupSection({ t }: { t: any }) {
         </button>
       </div>
       {exportMsg && (
-        <div style={{ fontSize: '11px', marginTop: '8px', color: exportStatus === 'error' ? '#f87171' : '#f59e0b', wordBreak: 'break-all' }}>
+        <div style={{ fontSize: '11px', marginTop: '8px', color: exportStatus === 'error' ? 'var(--danger)' : 'var(--accent)', wordBreak: 'break-all' }}>
           {exportStatus === 'error' ? `❌ ${exportMsg}` : `✅ ${exportMsg}`}
         </div>
       )}
       {importMsg && (
-        <div style={{ fontSize: '11px', marginTop: '8px', color: importStatus === 'error' ? '#f87171' : '#f59e0b' }}>
+        <div style={{ fontSize: '11px', marginTop: '8px', color: importStatus === 'error' ? 'var(--danger)' : 'var(--accent)' }}>
           {importStatus === 'error' ? `❌ ${importMsg}` : `ℹ ${importMsg}`}
         </div>
       )}
@@ -591,10 +591,10 @@ function BackupSection({ t }: { t: any }) {
 
 function SettingCard({ title, desc, children }: { title: string; desc: string; children: React.ReactNode }) {
   return (
-    <div style={{ marginBottom: '20px', padding: '18px 20px', background: '#120f0b', borderRadius: '12px', border: '1px solid #222' }}>
+    <div style={{ marginBottom: '20px', padding: '18px 20px', background: 'var(--panel)', borderRadius: '12px', border: '1px solid var(--line-strong)' }}>
       <div style={{ marginBottom: '10px' }}>
-        <div style={{ fontSize: '14px', fontWeight: 600, color: '#e5e5e5', marginBottom: '2px' }}>{title}</div>
-        <div style={{ fontSize: '12px', color: '#555' }}>{desc}</div>
+        <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)', marginBottom: '2px' }}>{title}</div>
+        <div style={{ fontSize: '12px', color: 'var(--ink-3)' }}>{desc}</div>
       </div>
       {children}
     </div>

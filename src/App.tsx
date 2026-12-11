@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import RecordingView from './views/RecordingView';
 import HistoryView from './views/HistoryView';
 import SettingsView from './views/SettingsView';
@@ -72,7 +72,7 @@ function AppInner() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: '#0d0b08', color: '#fafafa' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: 'var(--bg)', color: 'var(--ink)' }}>
       {showTour && <OnboardingModal onDone={handleTourDone} />}
 
       {/* Custom Title Bar */}
@@ -81,31 +81,26 @@ function AppInner() {
         WebkitAppRegion: 'drag',
       } as React.CSSProperties & { WebkitAppRegion: string }}>
         {/* macOS: keep the window buttons (traffic lights) clear of the logo */}
-        {isMac && <div style={{ width: '72px', flexShrink: 0, background: '#120f0b' }} />}
+        {isMac && <div style={{ width: '72px', flexShrink: 0, background: 'var(--panel)' }} />}
         {/* Logo section — aligns with sidebar width */}
         <div style={{
-          width: '60px', background: '#120f0b', borderRight: '1px solid #2a2218',
+          width: '60px', background: 'var(--panel)', borderRight: '1px solid var(--line)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
         }}>
-          <div style={{
-            width: '26px', height: '26px', borderRadius: '7px',
-            background: 'linear-gradient(135deg, #f59e0b, #fb923c)',
+          <div aria-hidden="true" style={{
+            width: '26px', height: '26px', borderRadius: '6px', background: 'var(--cap)',
+            boxShadow: '0 0 0 1px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-              <rect x="8" y="1" width="8" height="13" rx="4" fill="white"/>
-              <path d="M5 12C5 15.866 8.134 19 12 19C15.866 19 19 15.866 19 12" stroke="white" strokeWidth="2" strokeLinecap="round" fill="none"/>
-              <line x1="12" y1="19" x2="12" y2="23" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-              <line x1="8" y1="23" x2="16" y2="23" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-            </svg>
+            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--rec)' }} />
           </div>
         </div>
         {/* App name + draggable area */}
         <div style={{
-          flex: 1, background: '#0d0b08',
+          flex: 1, background: 'var(--bg)',
           display: 'flex', alignItems: 'center', paddingLeft: '12px',
         }}>
-          <span style={{ fontSize: '12px', fontWeight: 700, color: '#52525b', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+          <span className="engr" style={{ color: 'var(--ink-3)' }}>
             Velnot
           </span>
         </div>
@@ -115,12 +110,12 @@ function AppInner() {
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
       {/* Sidebar */}
       <aside ref={asideRef} style={{
-        width: '60px', background: '#120f0b', borderRight: '1px solid #2a2218',
+        width: '60px', background: 'var(--panel)', borderRight: '1px solid var(--line)',
         display: 'flex', flexDirection: 'column', alignItems: 'center',
         padding: '16px 0', gap: '6px', flexShrink: 0, position: 'relative',
       }}>
-        <NavBtn btnRef={navRefs.recording} icon="🎙️" label={t.nav.record} active={activeView === 'recording'} onClick={() => setActiveView('recording')} />
-        <NavBtn btnRef={navRefs.history} icon="📑" label={t.nav.history} active={activeView === 'history'} onClick={() => setActiveView('history')} />
+        <NavBtn btnRef={navRefs.recording} icon={ICONS.record} label={t.nav.record} active={activeView === 'recording'} onClick={() => setActiveView('recording')} />
+        <NavBtn btnRef={navRefs.history} icon={ICONS.history} label={t.nav.history} active={activeView === 'history'} onClick={() => setActiveView('history')} />
 
         <div style={{ flex: 1 }} />
 
@@ -131,9 +126,9 @@ function AppInner() {
             title={t.nav.language}
             style={{
               width: '44px', height: '44px', borderRadius: '10px', border: 'none',
-              background: showLangMenu ? '#f59e0b' : 'transparent',
-              color: showLangMenu ? '#fff' : '#71717a',
-              fontSize: '18px', cursor: 'pointer',
+              background: showLangMenu ? 'var(--cap)' : 'transparent',
+              color: showLangMenu ? 'var(--ink)' : 'var(--ink-3)',
+              font: '500 11px/1 var(--mono)', letterSpacing: '0.08em', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               transition: 'background-color 0.15s, color 0.15s',
               position: 'relative', zIndex: 1,
@@ -141,7 +136,7 @@ function AppInner() {
             aria-expanded={showLangMenu}
             aria-haspopup="menu"
           >
-            🌐
+            {lang.toUpperCase()}
           </button>
 
           <Pop
@@ -153,7 +148,7 @@ function AppInner() {
             onClick={e => e.stopPropagation()}
             style={{
                 position: 'absolute', bottom: '0', left: '52px',
-                background: '#120f0b', border: '1px solid #2a2218', borderRadius: '10px',
+                background: 'var(--panel)', border: '1px solid var(--line-strong)', borderRadius: '10px',
                 padding: '6px', minWidth: '148px', zIndex: 100,
                 boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
               }}
@@ -167,8 +162,8 @@ function AppInner() {
                   style={{
                     display: 'flex', alignItems: 'center', gap: '8px',
                     width: '100%', padding: '7px 10px', borderRadius: '7px', border: 'none',
-                    background: lang === l.code ? 'rgba(245,158,11,0.2)' : 'transparent',
-                    color: lang === l.code ? '#fde68a' : '#a1a1aa',
+                    background: lang === l.code ? 'var(--cap)' : 'transparent',
+                    color: lang === l.code ? 'var(--ink)' : 'var(--ink-2)',
                     fontSize: '13px', cursor: 'pointer', textAlign: 'left',
                   }}
                 >
@@ -179,7 +174,7 @@ function AppInner() {
           </Pop>
         </div>
 
-        <NavBtn btnRef={navRefs.settings} icon="⚙️" label={t.nav.settings} active={activeView === 'settings'} onClick={() => setActiveView('settings')} />
+        <NavBtn btnRef={navRefs.settings} icon={ICONS.settings} label={t.nav.settings} active={activeView === 'settings'} onClick={() => setActiveView('settings')} />
         {/* Last child on purpose: its layout effect measures the buttons, whose refs attach in tree order. */}
         <NavIndicator container={asideRef} target={activeView === 'license' ? null : navRefs[activeView]} />
       </aside>
@@ -210,8 +205,18 @@ export default function App() {
   );
 }
 
+const svg = (d: React.ReactNode) => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
+);
+/** Line icons for the sidebar (engraved-panel style; no emoji). */
+const ICONS = {
+  record: svg(<><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none" /></>),
+  history: svg(<><rect x="4.5" y="3.5" width="15" height="17" rx="1.5" /><path d="M8 8h8M8 12h8M8 16h5" /></>),
+  settings: svg(<><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>),
+};
+
 function NavBtn({ icon, label, active, onClick, btnRef }: {
-  icon: string; label: string; active: boolean; onClick: () => void;
+  icon: React.ReactNode; label: string; active: boolean; onClick: () => void;
   btnRef?: React.MutableRefObject<HTMLButtonElement | null>;
 }) {
   return (
@@ -225,7 +230,7 @@ function NavBtn({ icon, label, active, onClick, btnRef }: {
         width: '44px', height: '44px', borderRadius: '10px', border: 'none',
         // The active background is the travelling NavIndicator behind the buttons.
         background: 'transparent',
-        color: active ? '#fff' : '#71717a',
+        color: active ? 'var(--ink)' : 'var(--ink-3)',
         fontSize: '20px', cursor: 'pointer',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         transition: 'color 0.15s',
@@ -278,8 +283,8 @@ function NavIndicator({ container, target }: {
       aria-hidden="true"
       style={{
         position: 'absolute', left: '8px', top: 0, width: '44px', height: '44px', borderRadius: '10px',
-        background: 'linear-gradient(135deg, #f59e0b, #fb923c)',
-        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), 0 6px 16px -8px rgba(245,158,11,0.7)',
+        background: 'var(--cap)',
+        boxShadow: '0 0 0 1px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06), inset 0 -2px 0 rgba(0,0,0,.25)',
         opacity: 0, pointerEvents: 'none', zIndex: 0,
       }}
     />
