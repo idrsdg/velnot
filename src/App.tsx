@@ -87,13 +87,12 @@ function AppInner() {
           width: '60px', background: 'var(--panel)', borderRight: '1px solid var(--line)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
         }}>
-          <div aria-hidden="true" style={{
-            width: '26px', height: '26px', borderRadius: '6px', background: 'var(--cap)',
-            boxShadow: '0 0 0 1px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--rec)' }} />
-          </div>
+          {/* Velnot emblem (small-size geometry, same as the favicon) */}
+          <svg aria-hidden="true" width="26" height="20" viewBox="0 56 512 400" style={{ display: 'block' }}>
+            <rect x="16" y="72" width="480" height="368" rx="92" fill="#ff6b5b" />
+            <path d="M84 256C112 256 118 168 146 168S182 344 210 344S238 256 262 256H426" fill="none" stroke="#f4ecdf" strokeWidth="44" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M300 168H426M300 344H384" stroke="#f4ecdf" strokeWidth="44" strokeLinecap="round" />
+          </svg>
         </div>
         {/* App name + draggable area */}
         <div style={{

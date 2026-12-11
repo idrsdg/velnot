@@ -25,16 +25,20 @@ let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let warmupTimer: ReturnType<typeof setInterval> | null = null;
 
-function getIconPath(): string {
+function getAssetPath(file: string): string {
   if (app.isPackaged) {
-    return path.join(process.resourcesPath, 'icon.ico');
+    return path.join(process.resourcesPath, file);
   }
   // Geliştirme: __dirname = .vite/build/, iki üst dizin = proje kökü
-  return path.join(__dirname, '../../assets/icon.ico');
+  return path.join(__dirname, '../../assets', file);
 }
 
+const getIconPath = (): string => getAssetPath('icon.ico');
+// Tray: lacivert karo olmadan yalnız mercan amblem (16 px'e özel çizim) — açık ve koyu görev çubuğunda okunur
+const getTrayIconPath = (): string => getAssetPath(process.platform === 'win32' ? 'tray.ico' : 'tray.png');
+
 const createTray = () => {
-  const icon = nativeImage.createFromPath(getIconPath());
+  const icon = nativeImage.createFromPath(getTrayIconPath());
   tray = new Tray(icon);
   tray.setToolTip('Velnot');
 

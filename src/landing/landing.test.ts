@@ -124,6 +124,37 @@ describe('landing assets and content rules', () => {
     expect(missing).toEqual([]);
   });
 
+  it('ships the Velnot emblem: favicons, touch icon, manifest, header logo and footer mark on every page', () => {
+    const exists = (f: string) => fs.existsSync(path.join(SITE, f));
+    for (const f of ['favicon.ico', 'og-image.png', 'site.webmanifest', 'assets/brand/favicon.svg', 'assets/brand/favicon-32.png',
+      'assets/brand/apple-touch-icon.png', 'assets/brand/icon-192.png', 'assets/brand/icon-512.png', 'assets/brand/logo-header.svg', 'assets/brand/mark.svg']) {
+      expect(exists(f), f).toBe(true);
+    }
+    for (const p of PAGES) {
+      const s = read(p);
+      expect(s, p).not.toMatch(/rel="icon"[^>]*href="data:/); // the old inline coral-dot favicons are gone
+      expect(s, p).not.toContain('logo-dot');
+      for (const needle of ['href="/favicon.ico"', 'href="/assets/brand/favicon.svg"', 'href="/assets/brand/favicon-32.png"',
+        'rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"', 'rel="manifest" href="/site.webmanifest"',
+        'class="logo-img" src="/assets/brand/logo-header.svg" alt="Velnot"', 'class="foot-brand"><img src="/assets/brand/mark.svg"']) {
+        expect(s, `${p}: ${needle}`).toContain(needle);
+      }
+    }
+    const manifest = JSON.parse(read('site.webmanifest')) as { name: string; icons: { src: string; sizes: string }[] };
+    expect(manifest.name).toBe('Velnot');
+    expect(manifest.icons.map((i) => i.sizes)).toEqual(expect.arrayContaining(['192x192', '512x512']));
+    for (const i of manifest.icons) expect(exists(i.src), i.src).toBe(true);
+  });
+
+  it('points og:image and twitter:image at the 1200x630 emblem card', () => {
+    const png = fs.readFileSync(path.join(SITE, 'og-image.png'));
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    for (const p of ['index.html', 'otter-ai-alternative.html']) {
+      expect(read(p), p).toContain('<meta property="og:image" content="https://velnot.com/og-image.png?v=2" />');
+      expect(read(p), p).toContain('<meta name="twitter:image" content="https://velnot.com/og-image.png?v=2" />');
+    }
+  });
+
   it('self-hosts fonts (no font CDN) and ships their licences', () => {
     for (const p of [...PAGES, 'assets/velnot.css']) expect(read(p)).not.toMatch(/fonts\.(googleapis|gstatic)\.com|use\.typekit|fonts\.bunny/);
     expect(fs.existsSync(path.join(SITE, 'assets/fonts/OFL-Jost.txt'))).toBe(true);

@@ -1,65 +1,33 @@
 'use strict';
-const { createCanvas } = require('canvas');
+// Builds the desktop app icons from the Velnot emblem sources in assets/icon-src/.
+//   assets/icon.ico  — window/exe/Squirrel setup icon: navy tile (48–256 px), plain coral mark (20–40 px), pixel-tuned 16 px
+//   assets/icon.png  — 512 px tile (Linux packages)
+//   assets/tray.ico  — system tray: coral mark only (no navy tile) so it reads on light and dark Windows taskbars
+//   assets/tray.png  — 32 px tray fallback for non-Windows
+const { createCanvas, loadImage } = require('canvas');
 const { imagesToIco } = require('png-to-ico');
 const fs = require('fs');
 const path = require('path');
 
-const OUT = path.join(__dirname, '..', 'assets');
-fs.mkdirSync(OUT, { recursive: true });
+const ASSETS = path.join(__dirname, '..', 'assets');
+const SRC = path.join(ASSETS, 'icon-src');
 
-function drawIcon(size) {
+async function render(file, size) {
+  const img = await loadImage(fs.readFileSync(path.join(SRC, file)));
   const canvas = createCanvas(size, size);
-  const ctx = canvas.getContext('2d');
-  const radius = size * 0.22;
-
-  const grad = ctx.createLinearGradient(0, 0, size, size);
-  grad.addColorStop(0, '#f97316');
-  grad.addColorStop(1, '#ec4899');
-
-  ctx.beginPath();
-  ctx.moveTo(radius, 0);
-  ctx.lineTo(size - radius, 0);
-  ctx.quadraticCurveTo(size, 0, size, radius);
-  ctx.lineTo(size, size - radius);
-  ctx.quadraticCurveTo(size, size, size - radius, size);
-  ctx.lineTo(radius, size);
-  ctx.quadraticCurveTo(0, size, 0, size - radius);
-  ctx.lineTo(0, radius);
-  ctx.quadraticCurveTo(0, 0, radius, 0);
-  ctx.closePath();
-  ctx.fillStyle = grad;
-  ctx.fill();
-
-  ctx.font = `${size * 0.52}px "Segoe UI Emoji", "Apple Color Emoji", serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('🎙', size / 2, size * 0.54);
-
+  canvas.getContext('2d').drawImage(img, 0, 0, size, size);
   return canvas;
 }
+const bitmap = (c) => ({ width: c.width, height: c.height, data: Buffer.from(c.getContext('2d').getImageData(0, 0, c.width, c.height).data) });
 
-function makeIconPng(size) {
-  return drawIcon(size).toBuffer('image/png');
-}
-
-function makeIconBitmap(size) {
-  const canvas = drawIcon(size);
-  const ctx = canvas.getContext('2d');
-  const imageData = ctx.getImageData(0, 0, size, size);
-  return { width: size, height: size, data: Buffer.from(imageData.data) };
-}
-
-// Save icon.png (256×256)
-const png256 = makeIconPng(256);
-fs.writeFileSync(path.join(OUT, 'icon.png'), png256);
-console.log('✅ assets/icon.png oluşturuldu');
-
-// Save icon.ico (256, 48, 32, 16)
-const sizes = [256, 48, 32, 16];
-const buffers = sizes.map(makeIconBitmap);
+const APP = [[256, 'app-tile.svg'], [128, 'app-tile.svg'], [64, 'app-tile.svg'], [48, 'app-tile.svg'], [40, 'app-small.svg'], [32, 'app-small.svg'], [24, 'app-small.svg'], [20, 'app-small.svg'], [16, 'tray-16.svg']];
+const TRAY = [[40, 'app-small.svg'], [32, 'app-small.svg'], [24, 'app-small.svg'], [20, 'app-small.svg'], [16, 'tray-16.svg']];
 
 (async () => {
-  const icoBuf = await imagesToIco(buffers);
-  fs.writeFileSync(path.join(OUT, 'icon.ico'), icoBuf);
-  console.log('✅ assets/icon.ico oluşturuldu (' + sizes.join('px, ') + 'px)');
+  const ico = async (list) => imagesToIco(await Promise.all(list.map(async ([s, f]) => bitmap(await render(f, s)))));
+  fs.writeFileSync(path.join(ASSETS, 'icon.ico'), await ico(APP));
+  fs.writeFileSync(path.join(ASSETS, 'tray.ico'), await ico(TRAY));
+  fs.writeFileSync(path.join(ASSETS, 'icon.png'), (await render('app-tile.svg', 512)).toBuffer('image/png'));
+  fs.writeFileSync(path.join(ASSETS, 'tray.png'), (await render('app-small.svg', 32)).toBuffer('image/png'));
+  console.log('assets/icon.ico, icon.png, tray.ico, tray.png written');
 })();
