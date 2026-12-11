@@ -190,5 +190,5 @@
     });
   }
 
-  // The hero device (3D / 2D instrument) lives in /assets/landing.js and /assets/hero3d.min.js.
+  // The hero scene lives in /assets/studio-hero.min.js (photo fallback in the markup).
 })();

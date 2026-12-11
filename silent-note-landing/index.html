@@ -28,9 +28,10 @@
   <meta name="twitter:title" content="Velnot — AI Meeting Notes for Windows" />
   <meta name="twitter:description" content="Record meetings on your computer and get a transcript, AI summary and action items." />
   <meta name="twitter:image" content="https://velnot.com/og-image.png" />
-  <meta name="theme-color" content="#0D0E0F" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2317181B'/><circle cx='16' cy='16' r='7' fill='%23FF5A1F'/></svg>" />
-  <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="theme-color" content="#070D24" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23070D24'/><circle cx='16' cy='16' r='7' fill='%23FF6B5B'/></svg>" />
+  <link rel="preload" href="/assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/img/reel-recorder.jpg" as="image" fetchpriority="high" />
   <link rel="stylesheet" href="/assets/velnot.css" />
 </head>
 <body>
@@ -61,7 +62,7 @@
   <div class="gridbg" aria-hidden="true"></div>
   <header class="rail">
     <div class="rail-in wrap">
-      <a class="logo" href="#" aria-label="Velnot"><i class="logo-dot" aria-hidden="true"></i>VELNOT</a>
+      <a class="logo" href="#" aria-label="Velnot"><i class="logo-dot" aria-hidden="true"></i>Velnot</a>
       <nav class="rail-links">
         <a href="#features" data-i18n="nav.features">Özellikler</a>
         <a href="#how" data-i18n="nav.how">Nasıl Çalışır</a>
@@ -73,34 +74,46 @@
           <button id="langBtn" class="engr" type="button" aria-haspopup="menu">TR</button>
           <div id="langMenu" role="menu"></div>
         </div>
-        <button class="toggle js-theme" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Theme"><span class="toggle-track"><span class="toggle-lever"></span></span><span class="engr toggle-lbl" aria-hidden="true"><b class="t-l">LIGHT</b><b class="t-d">DARK</b></span></button>
         <button class="key key-ink key-sm noemo nav-cta" type="button" onclick="openDlModal()" data-i18n="hero.dlBtn">⬇ Ücretsiz Başla</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="engr hero-badge noemo"><i class="led led-on" aria-hidden="true"></i><span class="noemo" data-i18n="hero.badge">⚡ Windows 10/11 · Şu an ücretsiz</span></p>
-        <h1 class="js-ai" data-i18n-html="hero.h1">Toplantında tam odaklan,<br /><span>notları AI'a bırak.</span></h1>
-        <p class="hero-sub" data-i18n="hero.sub">Toplantını bilgisayarından kaydet; transkript, özet ve aksiyon listesi 60 saniyede hazır.</p>
-        <div class="hero-btns">
-          <button class="key key-ink key-arrow noemo" type="button" onclick="openDlModal()" data-i18n="hero.dlBtn">⬇ Ücretsiz Başla</button>
-          <a class="key key-line" href="#how" data-i18n="hero.howBtn">Nasıl çalışır?</a>
+    <section class="hero" id="top">
+      <div class="hero-stage" id="heroStage" role="img" data-i18n-aria="scene.alt" aria-label="Makaralı teyp kaydedicinin fotoğrafı; ses dalgası örnek toplantı metnine dönüşüyor">
+        <div class="hero-fallback" aria-hidden="true">
+          <div class="fb-lines" dir="auto">
+            <p><small>00:02:10 · <span data-i18n="scene.speaker">KONUŞMACI</span> 1 · <span data-i18n="scene.sample">ÖRNEK</span></small><span data-i18n="scene.l1">Taslağı cuma gününe kadar bitirelim.</span></p>
+            <p><small>00:05:11 · <span data-i18n="scene.speaker">KONUŞMACI</span> 2 · <span data-i18n="scene.sample">ÖRNEK</span></small><span data-i18n="scene.l2">Yeni ekranları salı sabahı paylaşırım.</span></p>
+            <p><small>00:08:12 · <span data-i18n="scene.speaker">KONUŞMACI</span> 1 · <span data-i18n="scene.sample">ÖRNEK</span></small><span data-i18n="scene.l3">Müşteri sunumunu da aynı gün yapalım.</span></p>
+          </div>
+          <div class="fb-lamp"><b>ON AIR</b><span data-i18n="scene.rec">KAYITTA</span></div>
+          <figure class="fb-photo"><img src="/assets/img/reel-recorder.jpg" alt="" width="1440" height="1080" decoding="async" fetchpriority="high" /></figure>
+          <div class="fb-card"><small><span data-i18n="scene.sum">ÖZET</span> · <span data-i18n="scene.sample">ÖRNEK</span></small><b data-i18n="scene.todo">Yapılacaklar</b>
+            <ul><li class="done" data-i18n="scene.t1">Taslak — cuma</li><li class="done" data-i18n="scene.t2">Ekran paylaşımı — salı</li><li data-i18n="scene.t3">Müşteri sunumu — salı</li></ul></div>
         </div>
-        <p class="hero-note" data-i18n="hero.noCreditCard">API key gerekmez · Kurulum 2 dakika</p>
-        <ul class="spec-pills">
-          <li class="engr"><i class="led led-on" aria-hidden="true"></i><span data-i18n="trust.local">Konuşmacı ayrımı</span></li>
-          <li class="engr"><i class="led led-on" aria-hidden="true"></i><span data-i18n="trust.langs">50+ Dil</span></li>
-        </ul>
+        <div class="hero-vig" aria-hidden="true"></div>
       </div>
-      <div class="hero-stage" id="heroStage">
-        <div class="deck-host" id="heroDeck" data-t0="1457"></div>
-        <div class="stage-cap">
-          <span class="engr stage-hint"><i class="led led-rec" aria-hidden="true"></i><span data-i18n="stage.hint">Kayıt tuşuna bas</span></span>
-          <span class="engr" data-i18n="stage.note">Önizleme · örnek ses sinyali, mikrofon kullanılmaz</span>
+      <div class="hero-in wrap">
+        <div class="hero-copy">
+          <p class="kicker noemo"><span class="noemo" data-i18n="hero.badge">⚡ Windows 10/11 · Şu an ücretsiz</span></p>
+          <h1 data-i18n-html="hero.h1">Sen konuş,<br><span>Velnot</span> yazsın.</h1>
+          <p class="hero-sub" data-i18n="hero.sub">Toplantını bilgisayarından kaydet; transkript, özet ve aksiyon listesi 60 saniyede hazır.</p>
+          <div class="hero-btns">
+            <button class="key key-ink key-arrow noemo" type="button" onclick="openDlModal()" data-i18n="hero.dlBtn">⬇ Ücretsiz Başla</button>
+            <a class="key key-line" href="#how" data-i18n="hero.howBtn">Nasıl çalışır?</a>
+          </div>
+          <p class="hero-note" data-i18n="hero.noCreditCard">API key gerekmez · Kurulum 2 dakika</p>
+          <ul class="spec-pills">
+            <li class="engr"><i class="led led-on" aria-hidden="true"></i><span data-i18n="trust.local">Konuşmacı ayrımı</span></li>
+            <li class="engr"><i class="led led-on" aria-hidden="true"></i><span data-i18n="trust.langs">50+ Dil</span></li>
+          </ul>
         </div>
+      </div>
+      <div class="stage-cap wrap">
+        <span class="engr" data-i18n="stage.note">Önizleme · örnek toplantı metni</span>
+        <span class="engr credit"><span data-i18n="scene.photo">Fotoğraf</span>: <a href="https://commons.wikimedia.org/wiki/File:Beocord_1100_open_reel_tape_recorder.jpg" target="_blank" rel="noopener">Khaosaming</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Wikimedia Commons · <span data-i18n="scene.edited">düzenlendi</span></span>
       </div>
     </section>
 
@@ -438,23 +451,6 @@
     s.style.display = 'block';
     setTimeout(() => document.getElementById('dlOverlay').classList.remove('open'), 3500);
   }
-
-  // ── Theme ──
-  (function () {
-    const saved = localStorage.getItem('sna-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = saved || (prefersDark ? 'dark' : 'light');
-    if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
-  })();
-
-  function toggleTheme() {
-    const html = document.documentElement;
-    const isLight = html.getAttribute('data-theme') === 'light';
-    const next = isLight ? 'dark' : 'light';
-    html.setAttribute('data-theme', next);
-    localStorage.setItem('sna-theme', next);
-  }
-
 
   // ── FAQ ──
   function toggleFaq(btn) {
@@ -875,24 +871,104 @@
       account: { label: 'অ্যাকাউন্ট', title: 'ইতিমধ্যে লাইসেন্স আছে? সাইন ইন করুন', sub: 'কেনার সময় যে ইমেইল ব্যবহার করেছিলেন সেটি দিন, আমরা অ্যাপের লগইন লিংক পাঠাব।', emailPlaceholder: 'কেনার সময় ব্যবহৃত ইমেইল', sendLink: 'ম্যাজিক লিংক পাঠান', sending: 'পাঠানো হচ্ছে...', checkEmail: '📧 আপনার ইমেইল দেখুন। লিংক ১৫ মিনিট বৈধ।', notFound: 'এই ইমেইলের জন্য কোনো লাইসেন্স পাওয়া যায়নি।' },
     },  };
 
-  // Hero device caption (the 3D/2D preview is driven by a sample signal; no microphone is used).
+  // Hero scene ("night radio studio"): caption, headline and every word drawn inside the 3D scene.
+  // The scene's transcript and to-do card are labelled sample content; no microphone is used.
   var STAGE = {
-    tr: { hint: 'Kayıt tuşuna bas', note: 'Önizleme · örnek ses sinyali, mikrofon kullanılmaz' },
-    en: { hint: 'Press the record key', note: 'Preview · sample audio signal, no microphone used' },
-    es: { hint: 'Pulsa la tecla de grabar', note: 'Vista previa · señal de audio de ejemplo, sin micrófono' },
-    fr: { hint: 'Appuyez sur la touche d’enregistrement', note: 'Aperçu · signal audio d’exemple, aucun micro utilisé' },
-    de: { hint: 'Drück die Aufnahmetaste', note: 'Vorschau · Beispiel-Audiosignal, kein Mikrofon' },
-    pt: { hint: 'Pressione a tecla de gravar', note: 'Prévia · sinal de áudio de exemplo, sem microfone' },
-    zh: { hint: '按下录音键', note: '预览 · 示例音频信号，不使用麦克风' },
-    hi: { hint: 'रिकॉर्ड बटन दबाएँ', note: 'प्रीव्यू · नमूना ऑडियो सिग्नल, माइक्रोफ़ोन का उपयोग नहीं' },
-    ar: { hint: 'اضغط زر التسجيل', note: 'معاينة · إشارة صوتية تجريبية، دون استخدام الميكروفون' },
-    ru: { hint: 'Нажмите кнопку записи', note: 'Превью · пример аудиосигнала, микрофон не используется' },
-    ja: { hint: '録音キーを押してください', note: 'プレビュー · サンプル音声信号、マイクは使用しません' },
-    id: { hint: 'Tekan tombol rekam', note: 'Pratinjau · sinyal audio contoh, tanpa mikrofon' },
-    ko: { hint: '녹음 키를 누르세요', note: '미리보기 · 샘플 오디오 신호, 마이크 사용 안 함' },
-    bn: { hint: 'রেকর্ড বোতাম চাপুন', note: 'প্রিভিউ · নমুনা অডিও সংকেত, মাইক্রোফোন ব্যবহার হয় না' }
+    tr: { note: 'Önizleme · örnek toplantı metni' },
+    en: { note: 'Preview · sample meeting text' },
+    es: { note: 'Vista previa · texto de reunión de ejemplo' },
+    fr: { note: 'Aperçu · texte de réunion d’exemple' },
+    de: { note: 'Vorschau · Beispieltext einer Besprechung' },
+    pt: { note: 'Prévia · texto de reunião de exemplo' },
+    zh: { note: '预览 · 示例会议文本' },
+    hi: { note: 'प्रीव्यू · नमूना मीटिंग टेक्स्ट' },
+    ar: { note: 'معاينة · نص اجتماع تجريبي' },
+    ru: { note: 'Превью · пример текста встречи' },
+    ja: { note: 'プレビュー · サンプルの会議テキスト' },
+    id: { note: 'Pratinjau · contoh teks rapat' },
+    ko: { note: '미리보기 · 예시 회의 텍스트' },
+    bn: { note: 'প্রিভিউ · নমুনা মিটিং টেক্সট' }
   };
-  Object.keys(STAGE).forEach(function (k) { if (T[k]) T[k].stage = STAGE[k]; });
+  var HERO_H1 = {
+    tr: 'Sen konuş,<br><span>Velnot</span> yazsın.',
+    en: 'You talk.<br><span>Velnot</span> writes.',
+    es: 'Tú hablas,<br><span>Velnot</span> escribe.',
+    fr: 'Vous parlez,<br><span>Velnot</span> écrit.',
+    de: 'Du sprichst,<br><span>Velnot</span> schreibt.',
+    pt: 'Você fala,<br><span>Velnot</span> escreve.',
+    zh: '你来说，<br><span>Velnot</span> 来写。',
+    hi: 'आप बोलिए,<br><span>Velnot</span> लिखेगा।',
+    ar: 'تحدّث أنت،<br>و<span>Velnot</span> يكتب.',
+    ru: 'Вы говорите —<br><span>Velnot</span> пишет.',
+    ja: 'あなたは話すだけ。<br><span>Velnot</span> が書きます。',
+    id: 'Anda bicara,<br><span>Velnot</span> mencatat.',
+    ko: '말씀만 하세요.<br><span>Velnot</span>이 적습니다.',
+    bn: 'আপনি বলুন,<br><span>Velnot</span> লিখবে।'
+  };
+  var SCENE = {
+    tr: { rec: 'KAYITTA', speaker: 'KONUŞMACI', sample: 'ÖRNEK', sum: 'ÖZET', todo: 'Yapılacaklar',
+      l1: 'Taslağı cuma gününe kadar bitirelim.', l2: 'Yeni ekranları salı sabahı paylaşırım.', l3: 'Müşteri sunumunu da aynı gün yapalım.',
+      t1: 'Taslak — cuma', t2: 'Ekran paylaşımı — salı', t3: 'Müşteri sunumu — salı',
+      photo: 'Fotoğraf', edited: 'düzenlendi', alt: 'Makaralı teyp kaydedicinin fotoğrafı; ses dalgası örnek bir toplantı metnine dönüşüyor' },
+    en: { rec: 'RECORDING', speaker: 'SPEAKER', sample: 'SAMPLE', sum: 'SUMMARY', todo: 'Action items',
+      l1: 'Let’s finish the draft by Friday.', l2: 'I’ll share the new screens Tuesday morning.', l3: 'Let’s do the client presentation the same day.',
+      t1: 'Draft — Friday', t2: 'Share screens — Tuesday', t3: 'Client presentation — Tuesday',
+      photo: 'Photo', edited: 'edited', alt: 'Photo of an open-reel tape recorder; a sound wave turns into sample meeting text' },
+    es: { rec: 'GRABANDO', speaker: 'HABLANTE', sample: 'EJEMPLO', sum: 'RESUMEN', todo: 'Tareas',
+      l1: 'Terminemos el borrador para el viernes.', l2: 'Comparto las pantallas nuevas el martes por la mañana.', l3: 'Hagamos la presentación al cliente ese mismo día.',
+      t1: 'Borrador — viernes', t2: 'Compartir pantallas — martes', t3: 'Presentación al cliente — martes',
+      photo: 'Foto', edited: 'editada', alt: 'Foto de una grabadora de cinta de carrete abierto; una onda de sonido se convierte en texto de reunión de ejemplo' },
+    fr: { rec: 'ENREGISTREMENT', speaker: 'INTERVENANT', sample: 'EXEMPLE', sum: 'RÉSUMÉ', todo: 'Actions à faire',
+      l1: 'Finissons le brouillon d’ici vendredi.', l2: 'Je partage les nouveaux écrans mardi matin.', l3: 'Faisons la présentation client le même jour.',
+      t1: 'Brouillon — vendredi', t2: 'Partage des écrans — mardi', t3: 'Présentation client — mardi',
+      photo: 'Photo', edited: 'retouchée', alt: 'Photo d’un magnétophone à bandes ; une onde sonore devient un texte de réunion d’exemple' },
+    de: { rec: 'AUFNAHME', speaker: 'SPRECHER', sample: 'BEISPIEL', sum: 'ZUSAMMENFASSUNG', todo: 'Aufgaben',
+      l1: 'Lass uns den Entwurf bis Freitag fertig machen.', l2: 'Ich teile die neuen Screens am Dienstagmorgen.', l3: 'Die Kundenpräsentation machen wir am selben Tag.',
+      t1: 'Entwurf — Freitag', t2: 'Screens teilen — Dienstag', t3: 'Kundenpräsentation — Dienstag',
+      photo: 'Foto', edited: 'bearbeitet', alt: 'Foto eines Tonbandgeräts; eine Schallwelle wird zu Beispieltext einer Besprechung' },
+    pt: { rec: 'GRAVANDO', speaker: 'FALANTE', sample: 'EXEMPLO', sum: 'RESUMO', todo: 'Tarefas',
+      l1: 'Vamos terminar o rascunho até sexta.', l2: 'Compartilho as telas novas na terça de manhã.', l3: 'Vamos fazer a apresentação ao cliente no mesmo dia.',
+      t1: 'Rascunho — sexta', t2: 'Compartilhar telas — terça', t3: 'Apresentação ao cliente — terça',
+      photo: 'Foto', edited: 'editada', alt: 'Foto de um gravador de rolo; uma onda sonora vira texto de reunião de exemplo' },
+    zh: { rec: '录音中', speaker: '发言人', sample: '示例', sum: '摘要', todo: '待办事项',
+      l1: '我们周五前把草稿完成。', l2: '我周二上午分享新界面。', l3: '客户演示也安排在同一天。',
+      t1: '草稿 — 周五', t2: '分享界面 — 周二', t3: '客户演示 — 周二',
+      photo: '照片', edited: '已编辑', alt: '开盘式磁带录音机的照片；声波变成示例会议文本' },
+    hi: { rec: 'रिकॉर्डिंग', speaker: 'वक्ता', sample: 'नमूना', sum: 'सारांश', todo: 'करने योग्य काम',
+      l1: 'ड्राफ़्ट शुक्रवार तक पूरा कर लेते हैं।', l2: 'नई स्क्रीनें मैं मंगलवार सुबह शेयर करूँगा।', l3: 'क्लाइंट प्रेज़ेंटेशन भी उसी दिन कर लेते हैं।',
+      t1: 'ड्राफ़्ट — शुक्रवार', t2: 'स्क्रीन शेयर — मंगलवार', t3: 'क्लाइंट प्रेज़ेंटेशन — मंगलवार',
+      photo: 'फ़ोटो', edited: 'संपादित', alt: 'ओपन-रील टेप रिकॉर्डर की फ़ोटो; ध्वनि तरंग नमूना मीटिंग टेक्स्ट में बदलती है' },
+    ar: { rec: 'جارٍ التسجيل', speaker: 'المتحدث', sample: 'مثال', sum: 'الملخص', todo: 'المهام',
+      l1: 'لننهِ المسودة قبل يوم الجمعة.', l2: 'سأشارك الشاشات الجديدة صباح الثلاثاء.', l3: 'ولنقدّم العرض للعميل في اليوم نفسه.',
+      t1: 'المسودة — الجمعة', t2: 'مشاركة الشاشات — الثلاثاء', t3: 'عرض العميل — الثلاثاء',
+      photo: 'صورة', edited: 'معدّلة', alt: 'صورة جهاز تسجيل بشريط مفتوح البكرات؛ موجة صوتية تتحول إلى نص اجتماع تجريبي' },
+    ru: { rec: 'ИДЁТ ЗАПИСЬ', speaker: 'СПИКЕР', sample: 'ПРИМЕР', sum: 'СВОДКА', todo: 'Задачи',
+      l1: 'Давайте закончим черновик к пятнице.', l2: 'Новые экраны покажу во вторник утром.', l3: 'Презентацию для клиента проведём в тот же день.',
+      t1: 'Черновик — пятница', t2: 'Показ экранов — вторник', t3: 'Презентация клиенту — вторник',
+      photo: 'Фото', edited: 'изменено', alt: 'Фото катушечного магнитофона; звуковая волна превращается в пример текста встречи' },
+    ja: { rec: '録音中', speaker: '話者', sample: 'サンプル', sum: '要約', todo: 'やること',
+      l1: '下書きは金曜までに仕上げましょう。', l2: '新しい画面は火曜の朝に共有します。', l3: 'クライアント向けの発表も同じ日にしましょう。',
+      t1: '下書き — 金曜', t2: '画面の共有 — 火曜', t3: 'クライアント発表 — 火曜',
+      photo: '写真', edited: '加工あり', alt: 'オープンリール式テープレコーダーの写真。音の波がサンプルの会議テキストに変わります' },
+    id: { rec: 'MEREKAM', speaker: 'PEMBICARA', sample: 'CONTOH', sum: 'RINGKASAN', todo: 'Tugas',
+      l1: 'Ayo selesaikan draf sebelum Jumat.', l2: 'Saya bagikan layar baru Selasa pagi.', l3: 'Presentasi ke klien kita lakukan di hari yang sama.',
+      t1: 'Draf — Jumat', t2: 'Bagikan layar — Selasa', t3: 'Presentasi klien — Selasa',
+      photo: 'Foto', edited: 'disunting', alt: 'Foto perekam pita reel terbuka; gelombang suara berubah menjadi contoh teks rapat' },
+    ko: { rec: '녹음 중', speaker: '화자', sample: '예시', sum: '요약', todo: '할 일',
+      l1: '초안은 금요일까지 끝냅시다.', l2: '새 화면은 화요일 오전에 공유할게요.', l3: '고객 발표도 같은 날 진행합시다.',
+      t1: '초안 — 금요일', t2: '화면 공유 — 화요일', t3: '고객 발표 — 화요일',
+      photo: '사진', edited: '편집됨', alt: '오픈 릴 테이프 녹음기 사진. 소리 파형이 예시 회의 텍스트로 바뀝니다' },
+    bn: { rec: 'রেকর্ডিং চলছে', speaker: 'বক্তা', sample: 'নমুনা', sum: 'সারাংশ', todo: 'করণীয়',
+      l1: 'চলুন শুক্রবারের মধ্যে খসড়াটা শেষ করি।', l2: 'নতুন স্ক্রিনগুলো আমি মঙ্গলবার সকালে শেয়ার করব।', l3: 'ক্লায়েন্ট প্রেজেন্টেশনও একই দিনে করি।',
+      t1: 'খসড়া — শুক্রবার', t2: 'স্ক্রিন শেয়ার — মঙ্গলবার', t3: 'ক্লায়েন্ট প্রেজেন্টেশন — মঙ্গলবার',
+      photo: 'ছবি', edited: 'সম্পাদিত', alt: 'ওপেন-রিল টেপ রেকর্ডারের ছবি; শব্দতরঙ্গ নমুনা মিটিং টেক্সটে বদলে যায়' }
+  };
+  Object.keys(T).forEach(function (k) {
+    T[k].stage = STAGE[k];
+    T[k].scene = SCENE[k];
+    if (!T[k].hero) T[k].hero = {};
+    T[k].hero.h1 = HERO_H1[k];
+  });
 
   function _t(obj, key) {
     var result = key.split('.').reduce(function(o, k) { return (o && o[k] !== undefined) ? o[k] : undefined; }, obj);
@@ -917,7 +993,17 @@
       var val = _t(t, el.dataset.i18nHtml);
       if (val !== undefined) el.innerHTML = val;
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+      var val = _t(t, el.dataset.i18nAria);
+      if (val !== undefined) el.setAttribute('aria-label', val);
+    });
   }
+
+  // Read-only lookup for scripts that draw text themselves (hero scene canvas).
+  window.vnText = function (key) {
+    var code = document.documentElement.getAttribute('lang') || 'en';
+    return _t(T[code] || T.en, key);
+  };
 
   document.addEventListener('DOMContentLoaded', function() {
     var menu = document.getElementById('langMenu');
@@ -950,6 +1036,6 @@
 <script src="/motion.js" defer></script>
 <script src="/assets/spring.js" defer></script>
 <script src="/assets/landing.js" defer></script>
-<script type="module" src="/assets/hero3d.min.js"></script>
+<script type="module" src="/assets/studio-hero.min.js"></script>
 </body>
 </html>
