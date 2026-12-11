@@ -26,7 +26,9 @@ const config: ForgeConfig = {
   makers: [
     new MakerSquirrel({
       setupIcon: './assets/icon.ico',
-      iconUrl: 'https://raw.githubusercontent.com/idrsdg/velnot/master/assets/icon.ico',
+      iconUrl: 'https://pub-4fd58e7ed91b4118ad94dcef97e3aaae.r2.dev/icon.ico',
+      authors: 'Mountlayer',
+      owners: 'Mountlayer',
     }),
     new MakerZIP({}, ['darwin']),
     new MakerRpm({}),

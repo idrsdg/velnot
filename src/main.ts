@@ -6,7 +6,7 @@ import { registerIpcHandlers } from './main/ipc';
 import { initDb } from './main/db';
 import { getSetting } from './main/settings';
 import { buildAppMenu } from './main/menu';
-import { updateElectronApp } from 'update-electron-app';
+import { updateElectronApp, UpdateSourceType } from 'update-electron-app';
 
 if (started) app.quit();
 
@@ -103,10 +103,13 @@ const createWindow = () => {
   }
 };
 
-// Otomatik güncelleme — GitHub Releases üzerinden
+// Otomatik güncelleme — Velnot indirme deposu (Cloudflare R2, statik)
 if (app.isPackaged) {
   updateElectronApp({
-    repo: 'idrsdg/velnot',
+    updateSource: {
+      type: UpdateSourceType.StaticStorage,
+      baseUrl: `https://pub-4fd58e7ed91b4118ad94dcef97e3aaae.r2.dev/win32/${process.arch}`,
+    },
     updateInterval: '5 minutes',
     notifyUser: true,
   });
