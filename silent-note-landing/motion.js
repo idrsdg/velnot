@@ -9,8 +9,6 @@
  *  - press squash on real buttons/CTA links (writes only the CSS `scale` property);
  *  - download dialog and language menu open in place and spring closed (Esc closes both);
  *  - FAQ answers open to their real height on a spring (no 200px cap), the + turns with it;
- *  - hero mock: tilt/parallax on a soft spring; the signature — the record disc with its live level ring —
- *    follows a synthetic speech level (never a microphone) only while the mock is on screen.
  */
 (function () {
   'use strict';
@@ -192,58 +190,5 @@
     });
   }
 
-  /* ── Hero mock ─────────────────────────────────────────────────────────── */
-  var stage = document.getElementById('vnStage');
-  if (!stage) return;
-
-  // Signature: record disc + level ring, driven by a synthetic speech level (no microphone).
-  var ring = stage.querySelector('.vn-mrec-ring');
-  var label = stage.querySelector('.vn-mrec-label');
-  if (label) {
-    // The disc already shows the stop glyph: drop the leading symbol from the translated label.
-    var strip = function () { var t = label.textContent, c = t.replace(/^[^\p{L}\p{N}]+/u, ''); if (c !== t) label.textContent = c; };
-    strip(); new MutationObserver(strip).observe(label, { childList: true, characterData: true, subtree: true });
-  }
-  if (ring) {
-    var visible = false, t0 = performance.now();
-    var speech = function (t) { // 0..1: phrases with pauses, ~4 syllables per second inside a phrase
-      var phrase = Math.sin(t * 0.9) + 0.35 * Math.sin(t * 2.3) > -0.3 ? 1 : 0;
-      var syl = 0.5 + 0.5 * Math.sin(t * 2 * Math.PI * 3.7) * Math.sin(t * 2 * Math.PI * 1.3 + 0.6);
-      return phrase * (0.25 + 0.75 * syl * syl);
-    };
-    var rsys = system(function () {
-      if (visible && !reduced()) rsys.set(lv, speech((performance.now() - t0) / 1000));
-      var l = clamp01(rsys.value(lv));
-      ring.style.transform = 'scale(' + (1 + 0.34 * l).toFixed(4) + ')';
-      ring.style.opacity = (0.18 + 0.62 * l).toFixed(3);
-    });
-    var lv = rsys.add(0, UI);
-    if (reduced()) rsys.jump(lv, 0.45); // a still, readable ring
-    else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        visible = es[0].isIntersecting;
-        rsys.set(lv, visible ? speech((performance.now() - t0) / 1000) : 0);
-      }, { threshold: 0.05 }).observe(stage);
-    }
-  }
-
-  // Tilt + chip parallax follow the pointer on a soft spring (large object).
-  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var hero = stage.closest('.hero');
-  if (fine && hero && !reduced()) {
-    var chips = stage.querySelectorAll('.vn-chip');
-    var tsys = system(function () {
-      var tx = tsys.value(sx), ty = tsys.value(sy);
-      stage.style.setProperty('--ry', (tx * 7).toFixed(2) + 'deg');
-      stage.style.setProperty('--rx', (6 - ty * 5).toFixed(2) + 'deg');
-      chips.forEach(function (c, i) { var k = 14 + i * 7; c.style.setProperty('--px', (tx * k).toFixed(1)); c.style.setProperty('--py', (ty * k).toFixed(1)); });
-    });
-    var sx = tsys.add(0, SOFT), sy = tsys.add(0, SOFT);
-    hero.addEventListener('pointermove', function (e) {
-      var r = stage.getBoundingClientRect();
-      tsys.set(sx, Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2))));
-      tsys.set(sy, Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2))));
-    }, { passive: true });
-    hero.addEventListener('pointerleave', function () { tsys.set(sx, 0); tsys.set(sy, 0); });
-  }
+  // The hero device (3D / 2D instrument) lives in /assets/landing.js and /assets/hero3d.min.js.
 })();

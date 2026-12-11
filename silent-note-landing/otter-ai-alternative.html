@@ -14,120 +14,11 @@
   <meta property="og:description" content="Record meetings on your computer. Speaker-labeled transcript, AI summary and action items for Windows." />
   <meta property="og:url" content="https://velnot.com/otter-ai-alternative" />
   <meta property="og:type" content="website" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:       #0c0a08;
-      --bg2:      #131009;
-      --bg3:      #1a1410;
-      --border:   #2a1e14;
-      --text:     #f5f0eb;
-      --muted:    #7a6a5a;
-      --accent:   #f97316;
-      --accent2:  #ec4899;
-      --green:    #10b981;
-    }
-
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
-
-    /* Nav */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 40px;
-      background: rgba(10,10,10,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; text-decoration: none; color: var(--text); }
-    .logo-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 16px; }
-    .nav-cta { padding: 8px 18px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; transition: opacity .2s; }
-    .nav-cta:hover { opacity: .85; }
-
-    /* Hero */
-    .hero {
-      padding: 140px 24px 80px;
-      text-align: center;
-      max-width: 860px;
-      margin: 0 auto;
-      position: relative;
-    }
-    .hero::before {
-      content: '';
-      position: fixed; top: 0; left: 50%; transform: translateX(-50%);
-      width: 600px; height: 400px;
-      background: radial-gradient(circle, rgba(249,115,22,.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 99px; background: rgba(249,115,22,.12); border: 1px solid rgba(249,115,22,.35); color: #fdba74; font-size: 13px; font-weight: 500; margin-bottom: 28px; }
-    h1 { font-size: clamp(32px, 5vw, 58px); font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 24px; }
-    h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero-sub { font-size: clamp(15px, 2vw, 18px); color: var(--muted); max-width: 560px; margin: 0 auto 40px; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; transition: opacity .2s; }
-    .btn-primary:hover { opacity: .85; }
-    .hero-note { font-size: 12px; color: #444; margin-top: 14px; }
-
-    /* Section */
-    section { max-width: 860px; margin: 0 auto; padding: 60px 24px; }
-    h2 { font-size: clamp(22px, 3vw, 36px); font-weight: 700; letter-spacing: -0.5px; margin-bottom: 16px; }
-    h2 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 40px; }
-
-    /* Comparison table */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    thead th { padding: 12px 16px; text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--border); }
-    tbody td { padding: 14px 16px; border-bottom: 1px solid #1a1a1a; }
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr.highlight { background: rgba(249,115,22,.06); }
-    tbody tr.highlight td:first-child { color: var(--accent); font-weight: 700; }
-    .check { color: var(--green); font-size: 16px; }
-    .cross { color: #ef4444; font-size: 16px; }
-    .partial { color: #facc15; font-size: 13px; }
-
-    /* Problem cards */
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .card-icon { font-size: 28px; margin-bottom: 14px; }
-    .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
-    .card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
-
-    /* How it works */
-    .steps { display: flex; flex-direction: column; gap: 20px; }
-    .step { display: flex; gap: 20px; align-items: flex-start; }
-    .step-num { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0; color: #fff; }
-    .step-body h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-    .step-body p { font-size: 13px; color: var(--muted); }
-
-    /* Audience */
-    .audience-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .audience-list li { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; font-size: 14px; display: flex; align-items: center; gap: 10px; }
-    .audience-list li::before { content: '✓'; color: var(--green); font-weight: 700; }
-
-    /* CTA */
-    .cta-section { text-align: center; padding: 80px 24px; }
-    .cta-section h2 { margin-bottom: 16px; }
-    .cta-section p { color: var(--muted); margin-bottom: 36px; font-size: 15px; }
-
-    /* FAQ */
-    .faq { display: flex; flex-direction: column; gap: 16px; }
-    .faq-item { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; }
-    .faq-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
-    .faq-item p { font-size: 13px; color: var(--muted); line-height: 1.7; }
-
-    /* Footer */
-    footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 12px; color: var(--muted); }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--text); }
-
-    @media (max-width: 600px) {
-      nav { padding: 14px 20px; }
-      .step { flex-direction: column; gap: 10px; }
-    }
-  </style>
+  <meta name="theme-color" content="#0D0E0F" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2317181B'/><circle cx='16' cy='16' r='7' fill='%23FF5A1F'/></svg>" />
+  <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/velnot.css" />
+  <script>(function(){try{var t=localStorage.getItem('sna-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.setAttribute('data-theme','light')}catch(e){}})()</script>
 
   <!-- JSON-LD structured data -->
   <script type="application/ld+json">
@@ -142,42 +33,39 @@
   }
   </script>
 </head>
-<body>
+<body class="lp">
+<div class="page">
+  <div class="gridbg" aria-hidden="true"></div>
+  <header class="rail">
+    <div class="rail-in wrap">
+      <a class="logo" href="/" aria-label="Velnot"><i class="logo-dot" aria-hidden="true"></i>VELNOT</a>
+      <div class="rail-end"><a class="key key-ink key-sm" href="/">Download Free</a></div>
+    </div>
+  </header>
 
-  <nav>
-    <a href="/" class="logo">
-      <div class="logo-icon">🎙</div>
-      Velnot
-    </a>
-    <a href="/" class="nav-cta">Download Free</a>
-  </nav>
-
+  <main>
   <!-- Hero -->
-  <div class="hero">
-    <div class="badge">🎙 Meeting notes for Windows</div>
+  <div class="hero-lp wrap">
+    <p class="engr hero-badge"><i class="led led-on" aria-hidden="true"></i>Meeting notes for Windows</p>
     <h1>The <span>Otter.ai Alternative</span><br>That Works With Any Meeting App</h1>
     <p class="hero-sub">Record meetings on your computer and get a speaker-labeled transcript, AI summary and action items in about a minute. Your notes are saved on your machine.</p>
-    <a href="/" class="btn-primary">⬇ Download Velnot — Free</a>
+    <div class="hero-btns"><a href="/" class="key key-ink key-arrow">Download Velnot — Free</a></div>
     <p class="hero-note">Windows 10/11 · No account required · 2 free transcriptions a day</p>
   </div>
 
   <!-- Problem -->
-  <section>
-    <h2>Why People Are <span>Leaving Otter.ai</span></h2>
-    <p class="section-sub">Three reasons people look for a different meeting recorder.</p>
+  <section class="sec wrap">
+    <div class="sec-head"><h2>Why People Are <span>Leaving Otter.ai</span></h2><p class="sec-sub">Three reasons people look for a different meeting recorder.</p></div>
     <div class="cards">
       <div class="card">
-        <div class="card-icon">🔌</div>
         <h3>Tied to Integrations</h3>
         <p>Cloud recorders depend on calendar and meeting-platform integrations. Velnot records your computer's audio, so it works with any meeting app without extra setup.</p>
       </div>
       <div class="card">
-        <div class="card-icon">📁</div>
         <h3>Notes Locked in a Web Workspace</h3>
         <p>Cloud tools keep your transcripts in their online workspace. Velnot saves transcripts and summaries as files on your computer, where you can search and delete them.</p>
       </div>
       <div class="card">
-        <div class="card-icon">🗣️</div>
         <h3>Who Said What?</h3>
         <p>A wall of text is hard to act on. Velnot labels each speaker in the transcript (Speaker A, Speaker B), so decisions and action items are easy to trace.</p>
       </div>
@@ -185,9 +73,8 @@
   </section>
 
   <!-- Comparison table -->
-  <section>
-    <h2>Velnot vs <span>The Alternatives</span></h2>
-    <p class="section-sub">See how Velnot compares to Otter.ai, Fireflies, and other meeting tools.</p>
+  <section class="sec wrap">
+    <div class="sec-head"><h2>Velnot vs <span>The Alternatives</span></h2><p class="sec-sub">See how Velnot compares to Otter.ai, Fireflies, and other meeting tools.</p></div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -200,33 +87,33 @@
         <tbody>
           <tr class="highlight">
             <td>Velnot</td>
-            <td><span class="check">✓ Yes</span></td>
-            <td><span class="check">✓ Yes</span></td>
+            <td><span class="check">Yes</span></td>
+            <td><span class="check">Yes</span></td>
           </tr>
           <tr>
             <td>Otter.ai</td>
-            <td><span class="cross">✗ No</span></td>
-            <td><span class="check">✓ Yes</span></td>
+            <td><span class="cross">No</span></td>
+            <td><span class="check">Yes</span></td>
           </tr>
           <tr>
             <td>Fireflies</td>
-            <td><span class="cross">✗ No</span></td>
-            <td><span class="check">✓ Yes</span></td>
+            <td><span class="cross">No</span></td>
+            <td><span class="check">Yes</span></td>
           </tr>
           <tr>
             <td>Fathom</td>
-            <td><span class="cross">✗ No</span></td>
-            <td><span class="check">✓ Yes</span></td>
+            <td><span class="cross">No</span></td>
+            <td><span class="check">Yes</span></td>
           </tr>
           <tr>
             <td>Jamie</td>
-            <td><span class="cross">✗ No</span></td>
-            <td><span class="check">✓ Yes</span></td>
+            <td><span class="cross">No</span></td>
+            <td><span class="check">Yes</span></td>
           </tr>
           <tr>
             <td>tl;dv</td>
-            <td><span class="cross">✗ No</span></td>
-            <td><span class="check">✓ Yes</span></td>
+            <td><span class="cross">No</span></td>
+            <td><span class="check">Yes</span></td>
           </tr>
         </tbody>
       </table>
@@ -234,38 +121,33 @@
   </section>
 
   <!-- How it works -->
-  <section>
-    <h2>How <span>Velnot Works</span></h2>
-    <p class="section-sub">Simple by design.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-body">
+  <section class="sec wrap">
+    <div class="sec-head"><h2>How <span>Velnot Works</span></h2><p class="sec-sub">Simple by design.</p></div>
+    <ol class="chain">
+      <li>
+        <span class="jack" aria-hidden="true"></span><span class="engr">01</span>
+        
           <h3>Start recording — no setup</h3>
           <p>Let participants know, then click record. Velnot captures your computer's audio output and microphone. Works with Zoom, Teams, Meet, and any other platform.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-body">
+        </li>
+      <li>
+        <span class="jack" aria-hidden="true"></span><span class="engr">02</span>
+        
           <h3>Speaker-labeled transcript</h3>
           <p>When you stop, the audio is sent to the Velnot server, where AssemblyAI creates a transcript with speaker labels. The transcript is saved on your computer, and in Settings you can have the audio file deleted automatically after transcription.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-body">
+        </li>
+      <li>
+        <span class="jack" aria-hidden="true"></span><span class="engr">03</span>
+        
           <h3>Get your AI summary in seconds</h3>
           <p>Velnot sends the transcript text to its server, where GPT-4o-mini writes a clean summary, action items and key decisions. The result is saved on your computer next to the transcript.</p>
-        </div>
-      </div>
-    </div>
+        </li>
+    </ol>
   </section>
 
   <!-- Who it's for -->
-  <section>
-    <h2>Who Uses <span>Velnot</span></h2>
-    <p class="section-sub">For anyone who spends the day in meetings.</p>
+  <section class="sec wrap">
+    <div class="sec-head"><h2>Who Uses <span>Velnot</span></h2><p class="sec-sub">For anyone who spends the day in meetings.</p></div>
     <ul class="audience-list">
       <li>Freelancers & consultants</li>
       <li>Sales professionals</li>
@@ -279,10 +161,9 @@
   </section>
 
   <!-- FAQ -->
-  <section>
-    <h2>Frequently Asked <span>Questions</span></h2>
-    <p class="section-sub">Everything you need to know before switching from Otter.ai.</p>
-    <div class="faq">
+  <section class="sec wrap">
+    <div class="sec-head"><h2>Frequently Asked <span>Questions</span></h2><p class="sec-sub">Everything you need to know before switching from Otter.ai.</p></div>
+    <div class="faq-static">
       <div class="faq-item">
         <h3>Does Velnot work with Zoom, Teams, and Google Meet?</h3>
         <p>Yes. Velnot records system audio, which means it works with any meeting platform — Zoom, Microsoft Teams, Google Meet, Webex, and more. No integration or extension required.</p>
@@ -307,16 +188,19 @@
   </section>
 
   <!-- CTA -->
-  <div class="cta-section">
+  <section class="cta wrap">
     <h2>Ready to Switch from <span>Otter.ai?</span></h2>
     <p>Try Velnot free — 2 meeting transcriptions a day, no credit card required.</p>
-    <a href="/" class="btn-primary">⬇ Download Velnot for Windows</a>
-    <p class="hero-note" style="margin-top:14px;">Windows 10/11 · Free plan · No credit card</p>
-  </div>
+    <div class="hero-btns"><a href="/" class="key key-ink key-arrow">Download Velnot for Windows</a></div>
+    <p class="hero-note">Windows 10/11 · Free plan · No credit card</p>
+  </section>
+</main>
 
-  <footer>
-    <p>© 2026 Velnot · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/">Home</a></p>
+    <footer class="foot wrap">
+    <span>&copy; 2026 Velnot</span>
+    <span class="foot-links"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/">Home</a></span>
   </footer>
+</div>
 
 <script src="/motion.js" defer></script>
 </body>
