@@ -1,8 +1,8 @@
 import { getSetting, setSetting } from './settings';
 import { getDeviceId } from './device';
+import { isUnlimitedEmail } from './unlimited';
 import { FREE_DAILY_LIMIT, consumeOne, remainingToday, todayState, type FreeDayState } from './freePlan';
 
-const UNLIMITED_EMAILS = ['kubra.bozkurt96@gmail.com'];
 
 /** How long a meeting that used a free transcription may keep calling the transcribe endpoints. */
 const MEETING_ALLOWANCE_MS = 3 * 60 * 60 * 1000;
@@ -17,7 +17,7 @@ export interface LicenseStatus {
 function isLicensed(): boolean {
   if (getSetting('license_key')) return true;
   const accountEmail = getSetting('account_email');
-  return !!accountEmail && UNLIMITED_EMAILS.includes(accountEmail.toLowerCase());
+  return isUnlimitedEmail(accountEmail);
 }
 
 function readFreeState(): FreeDayState {
@@ -66,7 +66,7 @@ export function assertCanTranscribe(): void {
 
 export async function activateLicense(key: string): Promise<{ success: boolean; error?: string }> {
   const trimmed = key.trim().toLowerCase();
-  if (UNLIMITED_EMAILS.includes(trimmed)) {
+  if (isUnlimitedEmail(trimmed)) {
     setSetting('account_email', trimmed);
     return { success: true };
   }

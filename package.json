@@ -1,7 +1,7 @@
 {
   "name": "velnot",
   "productName": "Velnot",
-  "version": "1.0.66",
+  "version": "1.0.67",
   "description": "Toplantılarını kaydet, yazıya dök ve AI ile özetle",
   "main": ".vite/build/main.js",
   "private": true,

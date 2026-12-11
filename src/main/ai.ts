@@ -1,9 +1,9 @@
 import { getSetting } from './settings';
 import { getDeviceId } from './device';
+import { isUnlimitedEmail } from './unlimited';
 
 const BACKEND_URL = 'https://velnot-backend.onrender.com/api';
 
-const UNLIMITED_EMAILS = ['kubra.bozkurt96@gmail.com'];
 
 // ── Auth helpers ──────────────────────────────────────────────────────────────
 
@@ -110,7 +110,7 @@ export async function generateSummary(transcript: string, mode: ProcessMode = 's
 export async function getUsage(): Promise<{ used: number; limit: number; remaining: number }> {
   try {
     const accountEmail = getSetting('account_email');
-    if (accountEmail && UNLIMITED_EMAILS.includes(accountEmail.toLowerCase())) {
+    if (isUnlimitedEmail(accountEmail)) {
       return { used: 0, limit: -1, remaining: -1 };
     }
 
