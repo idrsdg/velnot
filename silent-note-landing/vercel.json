@@ -8,7 +8,7 @@
   "redirects": [
     {
       "source": "/download/Velnot-Setup.exe",
-      "destination": "https://github.com/idrsdg/velnot/releases/latest/download/Velnot-Setup.exe",
+      "destination": "https://pub-4fd58e7ed91b4118ad94dcef97e3aaae.r2.dev/Velnot-Setup.exe",
       "permanent": false
     }
   ],
@@ -16,20 +16,32 @@
     {
       "source": "/assets/fonts/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
       ]
     },
     {
       "source": "/assets/(.*).js",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
       ]
     },
     {
       "source": "/assets/(.*).css",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
       ]
     }
   ]
