@@ -58,10 +58,58 @@ describe('landing i18n', () => {
     for (const l of LANGS.filter((x) => x.code !== 'en')) expect(get(T[l.code], 'scene.l1'), l.code).not.toBe(get(T.en, 'scene.l1'));
   });
 
+  it('gives every language its own copy for every key (no English fallback left)', () => {
+    const missing: string[] = [];
+    for (const l of LANGS) for (const k of keys) {
+      const v = get(T[l.code], k);
+      if (typeof v !== 'string' || !v.trim()) missing.push(`${l.code}:${k}`);
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('ships no unused translation keys', () => {
+    // keys read by scripts rather than markup: modal.checkEmail (download dialog), scene.* (3D hero canvas)
+    const used = (k: string) => keys.has(k) || k === 'modal.checkEmail' || k.startsWith('scene.');
+    const leaves = (o: unknown, p = ''): string[] =>
+      Object.entries(o as Dict).flatMap(([k, v]) => (v && typeof v === 'object' ? leaves(v, `${p}${k}.`) : [`${p}${k}`]));
+    for (const l of LANGS) expect(leaves(T[l.code]).filter((k) => !used(k)), l.code).toEqual([]);
+  });
+
+  it('makes one language-count claim everywhere (50+)', () => {
+    const all = JSON.stringify(T) + html;
+    expect(all).not.toMatch(/\b99\b|100\+/);
+    for (const l of LANGS) {
+      for (const k of ['trust.langs', 'faq.a3', 'cta.sub']) expect(get(T[l.code], k), `${l.code}:${k}`).toMatch(/50|৫০/);
+    }
+  });
+
   it('labels the scene content as sample content in every language', () => {
     for (const l of LANGS) {
       expect(get(T[l.code], 'scene.sample'), l.code).toBeTruthy();
       expect(get(T[l.code], 'stage.note'), l.code).toBeTruthy();
+    }
+  });
+});
+
+describe('landing stays minimal', () => {
+  const count = (re: RegExp) => (html.match(re) || []).length;
+  it('keeps the section set small: 4 features, 3 steps, at most 5 FAQ items', () => {
+    expect(count(/data-i18n="feat\.\d\.title"/g) - 1).toBe(4); // the sheet stack reuses feat.3.title
+    expect(count(/data-i18n="how\.step\d\.title"/g)).toBe(3);
+    expect(count(/class="faq-item"/g)).toBeLessThanOrEqual(5);
+    expect(count(/data-i18n="privacy\.item\d"/g)).toBeLessThanOrEqual(3);
+  });
+
+  it('has no stats band, roles, compare table, account or waitlist forms, or testimonials', () => {
+    for (const re of [/class="stats/, /roles\./, /compare\./, /id="account"/, /waitlistEmail/, /users\./, /class="sec-idx/]) expect(html).not.toMatch(re);
+  });
+
+  it('keeps the free-plan line and says audio goes to the Velnot server', () => {
+    const { T } = loadI18n();
+    for (const code of Object.keys(T)) {
+      expect(get(T[code], 'faq.a2'), code).toMatch(/<strong>[^<]*[2২]/);
+      expect(get(T[code], 'privacy.item1'), code).toMatch(/Velnot/);
+      expect(get(T[code], 'privacy.item1'), code).toMatch(/AssemblyAI/);
     }
   });
 });
