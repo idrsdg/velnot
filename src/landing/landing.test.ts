@@ -132,16 +132,17 @@ describe('landing assets and content rules', () => {
   it('ships the Velnot emblem: favicons, touch icon, manifest, header logo and footer mark on every page', () => {
     const exists = (f: string) => fs.existsSync(path.join(SITE, f));
     for (const f of ['favicon.ico', 'og-image.png', 'site.webmanifest', 'assets/brand/favicon.svg', 'assets/brand/favicon-32.png',
-      'assets/brand/apple-touch-icon.png', 'assets/brand/icon-192.png', 'assets/brand/icon-512.png', 'assets/brand/logo-header.svg', 'assets/brand/logo-header-light.svg', 'assets/brand/mark.svg']) {
+      'assets/brand/apple-touch-icon.png', 'assets/brand/icon-192.png', 'assets/brand/icon-512.png', 'assets/brand/logo-header.svg', 'assets/brand/logo-header-dark.svg', 'assets/brand/mark.svg', 'assets/brand/mark-dark.svg']) {
       expect(exists(f), f).toBe(true);
     }
     for (const p of PAGES) {
       const s = read(p);
       expect(s, p).not.toMatch(/rel="icon"[^>]*href="data:/); // the old inline coral-dot favicons are gone
       expect(s, p).not.toContain('logo-dot');
+      expect(s, p).not.toContain('logo-header-light.svg'); // v1 lamp emblem header
       for (const needle of ['href="/favicon.ico"', 'href="/assets/brand/favicon.svg"', 'href="/assets/brand/favicon-32.png"',
         'rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"', 'rel="manifest" href="/site.webmanifest"',
-        'class="logo-img" src="/assets/brand/logo-header-light.svg" alt="Velnot"', 'class="foot-brand"><img src="/assets/brand/mark.svg"']) {
+        'class="logo-img" src="/assets/brand/logo-header.svg" alt="Velnot" width="115" height="40"', 'class="foot-brand"><img src="/assets/brand/mark.svg"']) {
         expect(s, `${p}: ${needle}`).toContain(needle);
       }
     }
@@ -149,14 +150,28 @@ describe('landing assets and content rules', () => {
     expect(manifest.name).toBe('Velnot');
     expect(manifest.icons.map((i) => i.sizes)).toEqual(expect.arrayContaining(['192x192', '512x512']));
     for (const i of manifest.icons) expect(exists(i.src), i.src).toBe(true);
+    expect(exists('assets/brand/logo-header-light.svg')).toBe(false);
+  });
+
+  it('uses the v2 "Dalga V" emblem: five bars, coral record head, no v1 lamp/wave', () => {
+    for (const f of ['assets/brand/mark.svg', 'assets/brand/logo-header.svg', 'assets/brand/favicon.svg']) {
+      const s = read(f);
+      expect(s.match(/<rect class="b b\d"/g), f).toHaveLength(5);
+      expect(s, f).toContain('#FF6B5B');
+      expect(s, f).not.toMatch(/class="lamp"|class="wave"/);
+    }
+    expect(read('assets/brand/logo-header.svg')).toContain('#0B1024'); // navy bars on the light header
+    expect(read('assets/brand/logo-header-dark.svg')).toContain('#F4F5F8');
+    const touch = fs.readFileSync(path.join(SITE, 'assets/brand/apple-touch-icon.png'));
+    expect([touch.readUInt32BE(16), touch.readUInt32BE(20)]).toEqual([180, 180]);
   });
 
   it('points og:image and twitter:image at the 1200x630 emblem card', () => {
     const png = fs.readFileSync(path.join(SITE, 'og-image.png'));
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
     for (const p of ['index.html', 'otter-ai-alternative.html']) {
-      expect(read(p), p).toContain('<meta property="og:image" content="https://velnot.com/og-image.png?v=2" />');
-      expect(read(p), p).toContain('<meta name="twitter:image" content="https://velnot.com/og-image.png?v=2" />');
+      expect(read(p), p).toContain('<meta property="og:image" content="https://velnot.com/og-image.png?v=3" />');
+      expect(read(p), p).toContain('<meta name="twitter:image" content="https://velnot.com/og-image.png?v=3" />');
     }
   });
 
@@ -220,8 +235,8 @@ describe('landing hero app mock (light theme)', () => {
     expect(css).toMatch(/--coral: #FF6B5B/);
     expect(css).not.toMatch(/--foam|--navy|ON AIR/);
     for (const p of PAGES) expect(read(p), p).toContain('<meta name="theme-color" content="#ffffff" />');
-    const logo = read('assets/brand/logo-header-light.svg');
-    expect(logo).toContain('#0b1024');
-    expect(logo).toContain('#ff6b5b');
+    const logo = read('assets/brand/logo-header.svg');
+    expect(logo).toContain('#0B1024');
+    expect(logo).toContain('#FF6B5B');
   });
 });

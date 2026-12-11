@@ -20,7 +20,7 @@ const config: ForgeConfig = {
     asar: true,
     executableName: 'velnot',
     icon: './assets/icon',
-    extraResource: ['./assets/icon.ico', './assets/tray.ico', './assets/tray.png'],
+    extraResource: ['./assets/icon.ico', './assets/tray-dark-taskbar.ico', './assets/tray-light-taskbar.ico', './assets/tray-dark-taskbar.png', './assets/tray-light-taskbar.png'],
   },
   rebuildConfig: {},
   makers: [

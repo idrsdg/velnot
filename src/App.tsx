@@ -87,11 +87,13 @@ function AppInner() {
           width: '60px', background: 'var(--panel)', borderRight: '1px solid var(--line)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
         }}>
-          {/* Velnot emblem (small-size geometry, same as the favicon) */}
-          <svg aria-hidden="true" width="26" height="20" viewBox="0 56 512 400" style={{ display: 'block' }}>
-            <rect x="16" y="72" width="480" height="368" rx="92" fill="#ff6b5b" />
-            <path d="M84 256C112 256 118 168 146 168S182 344 210 344S238 256 262 256H426" fill="none" stroke="#f4ecdf" strokeWidth="44" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M300 168H426M300 344H384" stroke="#f4ecdf" strokeWidth="44" strokeLinecap="round" />
+          {/* Velnot emblem "Dalga V" (mark-dark geometry: light bars on the dark panel, coral record-head bar) */}
+          <svg aria-hidden="true" width="24" height="17" viewBox="40 70 432 372" style={{ display: 'block' }}>
+            <rect x="48" y="78" width="56" height="196" rx="28" fill="#F4F5F8" />
+            <rect x="138" y="158" width="56" height="196" rx="28" fill="#F4F5F8" />
+            <rect x="228" y="238" width="56" height="196" rx="28" fill="#FF6B5B" />
+            <rect x="318" y="158" width="56" height="196" rx="28" fill="#F4F5F8" />
+            <rect x="408" y="78" width="56" height="196" rx="28" fill="#F4F5F8" />
           </svg>
         </div>
         {/* App name + draggable area */}

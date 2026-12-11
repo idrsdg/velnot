@@ -1,4 +1,4 @@
-import { app, BrowserWindow, session, Tray, Menu, nativeImage, protocol, net, globalShortcut, desktopCapturer } from 'electron';
+import { app, BrowserWindow, session, Tray, Menu, nativeImage, nativeTheme, protocol, net, globalShortcut, desktopCapturer } from 'electron';
 import path from 'node:path';
 import fs from 'node:fs';
 import started from 'electron-squirrel-startup';
@@ -6,6 +6,7 @@ import { registerIpcHandlers } from './main/ipc';
 import { initDb } from './main/db';
 import { getSetting } from './main/settings';
 import { buildAppMenu } from './main/menu';
+import { trayIconFile, readWindowsDarkTaskbar } from './main/trayIcon';
 import { updateElectronApp, UpdateSourceType } from 'update-electron-app';
 
 if (started) app.quit();
@@ -34,12 +35,22 @@ function getAssetPath(file: string): string {
 }
 
 const getIconPath = (): string => getAssetPath('icon.ico');
-// Tray: lacivert karo olmadan yalnız mercan amblem (16 px'e özel çizim) — açık ve koyu görev çubuğunda okunur
-const getTrayIconPath = (): string => getAssetPath(process.platform === 'win32' ? 'tray.ico' : 'tray.png');
+// Tray: karosuz amblem; koyu görev çubuğunda beyaz, açıkta lacivert çubuklar (orta çubuk ikisinde de mercan).
+// Windows görev çubuğu sistem renk modunu izler; okunamazsa nativeTheme, o da yoksa koyu (Windows varsayılanı).
+let darkTaskbar = true;
+const getTrayIconPath = (): string => getAssetPath(trayIconFile(process.platform, darkTaskbar));
+const refreshTrayIcon = async () => {
+  const fromRegistry = await readWindowsDarkTaskbar();
+  darkTaskbar = fromRegistry ?? nativeTheme.shouldUseDarkColors;
+  tray?.setImage(nativeImage.createFromPath(getTrayIconPath()));
+};
 
 const createTray = () => {
+  darkTaskbar = process.platform === 'win32' ? true : nativeTheme.shouldUseDarkColors;
   const icon = nativeImage.createFromPath(getTrayIconPath());
   tray = new Tray(icon);
+  void refreshTrayIcon();
+  nativeTheme.on('updated', () => void refreshTrayIcon());
   tray.setToolTip('Velnot');
 
   const menu = Menu.buildFromTemplate([
