@@ -160,6 +160,15 @@ section[id] { scroll-margin-top: 80px; }
 .todo li.in .cb path { stroke-dashoffset: 0; }
 .todo li span { transition: color .3s; }
 /* entrance: lines rise in; before JS runs (and without JS) everything is visible */
+/* Line → task bubble and the "summary ready" card (landing.js; never with reduced motion). */
+.fly { position: absolute; left: 0; top: 0; z-index: 3; padding: 7px 12px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 13px/1.1 var(--sans); white-space: nowrap; transform-origin: 0 50%; pointer-events: none; box-shadow: 0 10px 24px -10px rgba(11, 16, 36, .55); opacity: 0; }
+.ready { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px 8px 9px; border-radius: 12px; background: var(--bg); box-shadow: 0 0 0 1px rgba(11, 16, 36, .08), var(--shadow-3); font: 600 12.5px/1 var(--sans); color: var(--ink); pointer-events: none; }
+.ready svg { width: 18px; height: 18px; border-radius: 50%; background: var(--coral); }
+.ready path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ready time { font: 500 12px/1 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.hero h1.words .w { display: inline-block; animation: wordIn .63s linear(0, 0.034, 0.1, 0.187, 0.285, 0.387, 0.488, 0.583, 0.67, 0.747, 0.813, 0.87, 0.916, 0.953, 0.982, 1.004, 1.019, 1.03, 1.036, 1.039, 1.039, 1.037, 1.033, 1.028, 1.022, 1.017, 1.012, 1.008, 1.004, 1.002, 1) both; animation-delay: calc(120ms + var(--i) * 90ms); }
+@keyframes wordIn { from { opacity: 0; transform: translateY(.35em) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero h1.words .w { animation: none; } .fly, .ready { display: none; } }
 .app.is-live .tx-line { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
 .app.is-live .tx-line.in { opacity: 1; transform: none; }
 .app.is-live .tx-line:last-child { background: transparent; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1), background-color .6s ease .3s; }

@@ -50,14 +50,65 @@
 
     if (RM) { app.classList.add('is-done'); lines.concat(todos).forEach(function (el) { el.classList.add('in'); }); return; }
 
-    // Entrance timeline (ms after the window is first seen).
+    // Entrance timeline (ms after the window is first seen). Each spoken line appears; its action item then
+    // lifts out of the transcript as a dark bubble, flies into the to-do list and ticks the box there.
     app.classList.add('is-live');
     var started = false;
     function start() {
       if (started) return; started = true;
-      lines.forEach(function (el, i) { setTimeout(function () { el.classList.add('in'); }, 500 + i * 1100); });
-      todos.forEach(function (el, i) { setTimeout(function () { el.classList.add('in'); }, 3900 + i * 650); });
-      setTimeout(function () { app.classList.add('is-done'); }, 5600);
+      lines.forEach(function (el, i) {
+        var at = 500 + i * 1100;
+        setTimeout(function () { el.classList.add('in'); }, at);
+        if (todos[i]) setTimeout(function () { fly(el, todos[i]); }, at + 450);
+      });
+      todos.slice(lines.length).forEach(function (el, i) { setTimeout(function () { el.classList.add('in'); }, 4200 + i * 650); });
+      setTimeout(function () { app.classList.add('is-done'); toast(); }, 5000);
+    }
+
+    // Spring easing (170/18, same as the motion kit) sampled for WAAPI.
+    var SPRING = 'linear(0, 0.034, 0.1, 0.187, 0.285, 0.387, 0.488, 0.583, 0.67, 0.747, 0.813, 0.87, 0.916, 0.953, 0.982, 1.004, 1.019, 1.03, 1.036, 1.039, 1.039, 1.037, 1.033, 1.028, 1.022, 1.017, 1.012, 1.008, 1.004, 1.002, 1, 0.999, 0.998, 0.998, 0.998, 0.999, 1)';
+    function fly(line, todo) {
+      var label = todo.querySelector('span');
+      if (!app.animate || !label) { todo.classList.add('in'); return; }
+      var a = app.getBoundingClientRect(), src = line.querySelector('p').getBoundingClientRect(), dst = label.getBoundingClientRect();
+      var b = document.createElement('span');
+      b.className = 'fly'; b.setAttribute('aria-hidden', 'true'); b.textContent = label.textContent;
+      app.appendChild(b);
+      var w = b.offsetWidth, h = b.offsetHeight;
+      var x0 = src.left - a.left + Math.min(40, src.width / 4), y0 = src.top - a.top - h - 4;
+      var x1 = dst.left - a.left - 6, y1 = dst.top - a.top + dst.height / 2 - h / 2;
+      var s1 = Math.min(1, (dst.height + 6) / h);
+      var pop = b.animate([
+        { transform: 'translate(' + x0 + 'px,' + (y0 + 10) + 'px) scale(.6)', opacity: 0 },
+        { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(1)', opacity: 1 }
+      ], { duration: 630, easing: SPRING, fill: 'forwards' });
+      pop.onfinish = function () {
+        var go = b.animate([
+          { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(1)', opacity: 1 },
+          { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(' + s1 + ')', opacity: 1, offset: .85 },
+          { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(' + s1 + ')', opacity: 0 }
+        ], { duration: 700, delay: 260, easing: 'cubic-bezier(.5, 0, .15, 1)', fill: 'forwards' });
+        setTimeout(function () { todo.classList.add('in'); }, 260 + 600);
+        go.onfinish = function () { b.remove(); };
+      };
+      void w;
+    }
+
+    // "Summary ready" card: rises at the top right with a stopwatch counting up to the sample time.
+    function toast() {
+      var name = app.querySelector('[data-i18n="mock.summary"]');
+      var t = document.createElement('span');
+      t.className = 'ready'; t.setAttribute('aria-hidden', 'true');
+      t.innerHTML = '<svg viewBox="0 0 18 18"><path d="M5 9.2l2.6 2.6L13 6.3"/></svg><b></b><time dir="ltr">0:00</time>';
+      t.querySelector('b').textContent = name ? name.textContent : '';
+      app.appendChild(t);
+      var clock = t.querySelector('time'), t0 = performance.now(), END = 58, DUR = 900;
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / DUR), v = Math.round(END * (1 - Math.pow(1 - k, 3)));
+        clock.textContent = '0:' + (v < 10 ? '0' : '') + v;
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+      if (t.animate) t.animate([{ transform: 'translateY(12px) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 630, easing: SPRING, fill: 'both' });
     }
 
     // Live parts run only while the window is visible on screen.
@@ -76,6 +127,26 @@
     } else { start(); }
     document.addEventListener('visibilitychange', run);
     run();
+  }
+
+  /* ---------- headline: words rise in one by one on a spring (first load only) ---------- */
+  function Headline() {
+    var h = document.querySelector('.hero h1'); if (!h || RM) return;
+    var i = 0;
+    (function wrap(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var parts = n.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = p; frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') wrap(n);
+      });
+    })(h);
+    h.classList.add('words');
   }
 
   /* ---------- copy polish: "AI" kept as one token, no leading emoji on buttons/badges ---------- */
@@ -98,6 +169,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     // QA hook: ?lang=xx switches language (and saves it, like the menu does).
     if (params.get('lang') && typeof window.setLang === 'function') window.setLang(params.get('lang'));
-    polish(); Hero();
+    polish(); Headline(); Hero();
   });
 })();
