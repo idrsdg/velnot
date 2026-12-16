@@ -98,8 +98,8 @@ describe('landing i18n', () => {
 
 describe('landing stays minimal', () => {
   const count = (re: RegExp) => (html.match(re) || []).length;
-  it('keeps the section set small: 4 features, 3 steps, at most 5 FAQ items', () => {
-    expect(count(/data-i18n="feat\.\d\.title"/g)).toBe(4);
+  it('keeps the section set small: 3 features, 3 steps, at most 5 FAQ items', () => {
+    expect(count(/data-i18n="feat\.\d\.title"/g)).toBe(3);
     expect(count(/data-i18n="how\.step\d\.title"/g)).toBe(3);
     expect(count(/class="faq-item"/g)).toBeLessThanOrEqual(5);
     expect(count(/data-i18n="privacy\.item\d"/g)).toBeLessThanOrEqual(3);
@@ -228,15 +228,71 @@ describe('landing hero app mock (light theme)', () => {
     expect(js.indexOf("classList.add('is-live')")).toBeGreaterThan(js.indexOf('if (RM)'));
   });
 
-  it('uses the light palette with coral as the single accent', () => {
+  it('uses the pastel lavender palette (no white page) and keeps the emblem colours in the logo', () => {
     expect(css).toContain('color-scheme: light');
-    expect(css).toMatch(/--bg: #FFFFFF/);
-    expect(css).toMatch(/--ink: #0B1024/);
-    expect(css).toMatch(/--coral: #FF6B5B/);
-    expect(css).not.toMatch(/--foam|--navy|ON AIR/);
-    for (const p of PAGES) expect(read(p), p).toContain('<meta name="theme-color" content="#ffffff" />');
+    expect(css).toMatch(/--bg: #EDE7FB/);
+    expect(css).toMatch(/--bg-3: #D9CCF5/);
+    expect(css).toMatch(/--peri: #7C6BD6/);
+    expect(css).toMatch(/--pink: #F6B8C1/);
+    expect(css).toMatch(/--ink: #23203A/);
+    expect(css).not.toMatch(/--bg: #FFFFFF|--foam|--navy|ON AIR/i);
+    for (const p of PAGES) expect(read(p), p).toContain('<meta name="theme-color" content="#EDE7FB" />');
     const logo = read('assets/brand/logo-header.svg');
     expect(logo).toContain('#0B1024');
     expect(logo).toContain('#FF6B5B');
+  });
+
+  it('meets WCAG AA (4.5:1) for every text colour on the ground it sits on', () => {
+    const lum = (hex: string) => {
+      const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+    const tok = (name: string) => (css.match(new RegExp(`--${name}: (#[0-9A-Fa-f]{6})`)) || [])[1];
+    const pairs: [string, string][] = [
+      ['ink', 'bg'], ['ink-2', 'bg'], ['ink-3', 'bg'], ['ink-2', 'bg-3'], ['peri-ink', 'bg-3'], ['peri-ink', 'bg'],
+      ['ink-2', 'blush'], ['ink-3', 'paper'], ['peri-ink', 'paper'], ['ink', 'pink'], ['ink', 'night'],
+    ];
+    for (const [fg, bg] of pairs) {
+      const a = fg === 'ink' && bg === 'night' ? '#F4EFFF' : tok(fg), b = tok(bg);
+      expect(a && b, `${fg}/${bg}`).toBeTruthy();
+      expect(ratio(a as string, b as string), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
+describe('landing editorial layout (no text-left / visual-right split)', () => {
+  const css = read('assets/velnot.css');
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>', html.indexOf('<section class="hero"')));
+
+  it('stacks the hero: masthead, page-wide headline, lede, dateline, then the full-width transcript document', () => {
+    const order = ['class="masthead', '<h1', 'class="lede"', 'class="hero-facts"', 'class="hero-visual"'].map((n) => hero.indexOf(n));
+    expect(order.every((i) => i >= 0), String(order)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(hero).not.toMatch(/hero-in|hero-copy/);
+    expect(css).not.toMatch(/\.hero-in\s*\{/);
+    expect(css).toMatch(/\.hero h1 \{[^}]*font-size: clamp\(\d+px, \d+(\.\d+)?vw, (1[5-9]\d|2\d\d)px\)/);
+  });
+
+  it('puts the summary under the transcript, never beside it', () => {
+    expect(hero.indexOf('class="app-sum"')).toBeGreaterThan(hero.indexOf('class="app-tx"'));
+    expect(css).toMatch(/\.app-body \{ display: block; \}/);
+    expect(css).not.toMatch(/\.app-body \{[^}]*grid-template-columns/);
+  });
+
+  it('has no two-column split anywhere and shows the steps as a vertical timeline', () => {
+    expect(html).not.toMatch(/class="split"/);
+    expect(css).not.toMatch(/\.split \{/);
+    expect(html).toMatch(/<ol class="timeline">/);
+    expect(html.match(/class="tl-n"/g)).toHaveLength(3);
+    for (const band of ['band-lilac', 'band-blush', 'band-lav']) expect(html).toContain(`class="band ${band}"`);
+  });
+
+  it('self-hosts the Fraunces heading font with its licence and uses mono in the transcript', () => {
+    for (const f of ['fraunces-latin-opsz-normal.woff2', 'fraunces-latin-ext-opsz-normal.woff2', 'OFL-Fraunces.txt']) {
+      expect(fs.existsSync(path.join(SITE, 'assets/fonts', f)), f).toBe(true);
+    }
+    expect(css).toMatch(/--serif: "Fraunces"/);
+    expect(css).toMatch(/\.tx-line p \{[^}]*var\(--mono\)/);
   });
 });

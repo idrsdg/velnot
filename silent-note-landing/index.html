@@ -28,13 +28,14 @@
   <meta name="twitter:title" content="Velnot — AI Meeting Notes for Windows" />
   <meta name="twitter:description" content="Record meetings on your computer and get a transcript, AI summary and action items." />
   <meta name="twitter:image" content="https://velnot.com/og-image.png?v=3" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#EDE7FB" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/velnot.css" />
 </head>
 <body>
@@ -83,30 +84,27 @@
 
   <main>
     <section class="hero" id="top">
-      <div class="hero-in wrap">
-        <div class="hero-copy">
-          <p class="kicker noemo"><i class="rec-dot" aria-hidden="true"></i><span class="noemo" data-i18n="hero.badge">⚡ Windows 10/11 · Şu an ücretsiz</span></p>
-          <h1 data-i18n-html="hero.h1">Sen konuş,<br><span>Velnot</span> yazsın.</h1>
+      <div class="wrap">
+        <p class="masthead noemo"><i class="rec-dot" aria-hidden="true"></i><span class="noemo" data-i18n="hero.badge">⚡ Windows 10/11 · Şu an ücretsiz</span></p>
+        <h1 data-i18n-html="hero.h1">Sen konuş,<br><span>Velnot</span> yazsın.</h1>
+        <div class="lede">
           <p class="hero-sub" data-i18n="hero.sub">Toplantını bilgisayarından kaydet; transkript, özet ve aksiyon listesi 60 saniyede hazır.</p>
           <div class="hero-btns">
             <button class="key key-ink noemo" type="button" onclick="openDlModal()" data-i18n="hero.dlBtn">⬇ Ücretsiz Başla</button>
             <a class="key key-line key-arrow" href="#how" data-i18n="hero.howBtn">Nasıl çalışır?</a>
           </div>
-          <ul class="hero-facts">
-            <li data-i18n="hero.noCreditCard">API key gerekmez · Kurulum 2 dakika</li>
-            <li data-i18n="trust.local">Konuşmacı ayrımı</li>
-            <li data-i18n="trust.langs">50+ Dil</li>
-          </ul>
         </div>
+        <ul class="hero-facts">
+          <li data-i18n="hero.noCreditCard">API key gerekmez · Kurulum 2 dakika</li>
+          <li data-i18n="trust.local">Konuşmacı ayrımı</li>
+          <li data-i18n="trust.langs">50+ Dil</li>
+        </ul>
 
         <figure class="hero-visual">
-          <!-- Product mock built in HTML/CSS: a meeting being recorded. Every line in it is labelled sample content. -->
+          <!-- Product mock built in HTML/CSS: a meeting transcript as a full-width document, the summary below it. Every line is labelled sample content. -->
           <div class="app" id="heroApp" role="img" data-i18n-aria="scene.alt" aria-label="Örnek Velnot penceresi: kaydedilen bir toplantı, konuşmacı etiketli transkript satırları ve yapılacaklar listesi olan özet">
-            <div class="app-bar" aria-hidden="true">
-              <span class="app-name"><img src="/assets/brand/mark.svg" alt="" width="18" height="18" />Velnot</span>
-              <span class="app-win"><i></i><i></i><i></i></span>
-            </div>
             <div class="app-tool" aria-hidden="true">
+              <span class="app-name"><img src="/assets/brand/mark.svg" alt="" width="18" height="18" />Velnot</span>
               <span class="app-rec"><i class="rec-dot"></i><span data-i18n="scene.rec">Kayıtta</span></span>
               <time class="app-time" id="recTime" dir="ltr">00:08:14</time>
               <svg class="app-wave" id="recWave" viewBox="0 0 240 32" preserveAspectRatio="none"></svg>
@@ -116,9 +114,9 @@
               <div class="app-tx">
                 <div class="app-h"><b data-i18n="mock.transcript">Transkript</b><span class="tag" data-i18n="scene.sample">ÖRNEK</span></div>
                 <ol class="tx">
-                  <li class="tx-line"><span class="av">1</span><div><small><b><span data-i18n="scene.speaker">Konuşmacı</span> 1</b><time dir="ltr">00:02:10</time></small><p data-i18n="scene.l1">Taslağı cuma gününe kadar bitirelim.</p></div></li>
-                  <li class="tx-line"><span class="av av-2">2</span><div><small><b><span data-i18n="scene.speaker">Konuşmacı</span> 2</b><time dir="ltr">00:05:11</time></small><p data-i18n="scene.l2">Yeni ekranları salı sabahı paylaşırım.</p></div></li>
-                  <li class="tx-line"><span class="av">1</span><div><small><b><span data-i18n="scene.speaker">Konuşmacı</span> 1</b><time dir="ltr">00:08:12</time></small><p data-i18n="scene.l3">Müşteri sunumunu da aynı gün yapalım.</p></div></li>
+                  <li class="tx-line"><time dir="ltr">00:02:10</time><b class="spk"><span data-i18n="scene.speaker">Konuşmacı</span> 1</b><p data-i18n="scene.l1">Taslağı cuma gününe kadar bitirelim.</p></li>
+                  <li class="tx-line"><time dir="ltr">00:05:11</time><b class="spk spk-2"><span data-i18n="scene.speaker">Konuşmacı</span> 2</b><p data-i18n="scene.l2">Yeni ekranları salı sabahı paylaşırım.</p></li>
+                  <li class="tx-line"><time dir="ltr">00:08:12</time><b class="spk"><span data-i18n="scene.speaker">Konuşmacı</span> 1</b><p data-i18n="scene.l3">Müşteri sunumunu da aynı gün yapalım.</p></li>
                 </ol>
               </div>
               <div class="app-sum">
@@ -137,70 +135,63 @@
       </div>
     </section>
 
-    <section id="features" class="sec wrap">
-      <div class="sec-head">
+    <section id="features" class="band band-lilac">
+      <div class="wrap">
         <h2 data-i18n="features.title">Gereken her şey, fazlası değil</h2>
-      </div>
-      <div class="modgrid modgrid-4">
-        <article class="mod"><header><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="11" r="2.2"/></svg></header>
-          <h3 data-i18n="feat.1.title">Bilgisayarında kayıt</h3><p data-i18n="feat.1.desc">Sistem sesini ve mikrofonunu her toplantı uygulamasında kaydeder.</p></article>
-        <article class="mod"><header><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c.6-3 2.6-5 5-5s4.4 2 5 5M13 18.5c.4-2.2 1.8-3.6 3.5-3.6s3.1 1.4 3.5 3.6"/></svg></header>
-          <h3 data-i18n="feat.2.title">Konuşmacı ayrımlı transkript</h3><p data-i18n="feat.2.desc">Kim ne dedi, 50+ dilde net görünür.</p></article>
-        <article class="mod"><header><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5l1.6 1.6L9.5 5M5 12.5l1.6 1.6 2.9-3.1M5 18.5l1.6 1.6 2.9-3.1M13 7h7M13 13h7M13 19h5"/></svg></header>
-          <h3 data-i18n="feat.3.title">AI özet ve aksiyonlar</h3><p data-i18n="feat.3.desc">Ana kararlar ve kimin ne yapacağı saniyeler içinde hazır.</p></article>
-        <article class="mod"><header><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></header>
-          <h3 data-i18n="feat.4.title">Notlarında arama</h3><p data-i18n="feat.4.desc">Geçmiş toplantıları anında bul; notlar bilgisayarında kalır.</p></article>
+        <div class="cols">
+          <article class="col"><span class="num" aria-hidden="true">01</span><h3 data-i18n="feat.1.title">Bilgisayarında kayıt</h3><p data-i18n="feat.1.desc">Sistem sesini ve mikrofonunu her toplantı uygulamasında kaydeder.</p></article>
+          <article class="col"><span class="num" aria-hidden="true">02</span><h3 data-i18n="feat.2.title">Konuşmacı ayrımlı transkript</h3><p data-i18n="feat.2.desc">Kim ne dedi, 50+ dilde net görünür.</p></article>
+          <article class="col"><span class="num" aria-hidden="true">03</span><h3 data-i18n="feat.3.title">AI özet ve aksiyonlar</h3><p data-i18n="feat.3.desc">Ana kararlar ve kimin ne yapacağı saniyeler içinde hazır.</p></article>
+        </div>
       </div>
     </section>
 
-    <section id="how" class="sec wrap">
-      <div class="sec-head">
+    <section id="how" class="band band-blush">
+      <div class="wrap narrow">
         <h2 data-i18n="how.title">3 adımda hazır</h2>
+        <ol class="timeline">
+          <li><span class="tl-n" aria-hidden="true">1</span><h3 data-i18n="how.step1.title">İndir</h3><p data-i18n="how.step1.desc">Velnot'u Windows 10/11'e kur.</p></li>
+          <li><span class="tl-n" aria-hidden="true">2</span><h3 data-i18n="how.step2.title">Kaydet</h3><p data-i18n="how.step2.desc">Zoom, Teams ya da Meet'e gir ve kaydı başlat.</p></li>
+          <li><span class="tl-n" aria-hidden="true">3</span><h3 data-i18n="how.step3.title">Notunu al</h3><p data-i18n="how.step3.desc">Durdur; transkript, özet ve aksiyonlar hazır.</p></li>
+        </ol>
       </div>
-      <ol class="steps">
-        <li><span class="step-n" aria-hidden="true">1</span><h3 data-i18n="how.step1.title">İndir</h3><p data-i18n="how.step1.desc">Velnot'u Windows 10/11'e kur.</p></li>
-        <li><span class="step-n" aria-hidden="true">2</span><h3 data-i18n="how.step2.title">Kaydet</h3><p data-i18n="how.step2.desc">Zoom, Teams ya da Meet'e gir ve kaydı başlat.</p></li>
-        <li><span class="step-n" aria-hidden="true">3</span><h3 data-i18n="how.step3.title">Notunu al</h3><p data-i18n="how.step3.desc">Durdur; transkript, özet ve aksiyonlar hazır.</p></li>
-      </ol>
     </section>
 
-    <section id="privacy" class="sec wrap">
-      <div class="split">
-        <div class="sec-head">
+    <section class="band band-lav">
+      <div class="wrap narrow">
+        <div id="privacy" class="note">
           <h2 data-i18n="privacy.title">Verilerinin kontrolü sende</h2>
+          <ul class="checks">
+            <li data-i18n="privacy.item1">Ses, transkript (AssemblyAI) ve özet (GPT-4o-mini) için Velnot sunucusuna gönderilir.</li>
+            <li data-i18n="privacy.item2">Transkript ve özetler bilgisayarında saklanır.</li>
+            <li data-i18n="privacy.item3">Ses dosyası istersen otomatik silinir; telemetri toplanmaz.</li>
+          </ul>
         </div>
-        <ul class="checks">
-          <li data-i18n="privacy.item1">Ses, transkript (AssemblyAI) ve özet (GPT-4o-mini) için Velnot sunucusuna gönderilir.</li>
-          <li data-i18n="privacy.item2">Transkript ve özetler bilgisayarında saklanır.</li>
-          <li data-i18n="privacy.item3">Ses dosyası istersen otomatik silinir; telemetri toplanmaz.</li>
-        </ul>
-      </div>
-    </section>
 
-    <section id="faq" class="sec wrap">
-      <div class="split">
-        <div class="sec-head">
+        <div id="faq" class="faq">
           <h2 data-i18n="faq.title">Sık sorulanlar</h2>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item"><button class="faq-question" type="button" onclick="toggleFaq(this)"><span data-i18n="faq.q1">Katılımcıların onayı gerekir mi?</span><span class="faq-icon">+</span></button>
-            <div class="faq-answer"><p data-i18n-html="faq.a1">Evet; kayıttan önce herkesi bilgilendir, Velnot ilk kayıtta bunu sana hatırlatır.</p></div></div>
-          <div class="faq-item"><button class="faq-question" type="button" onclick="toggleFaq(this)"><span data-i18n="faq.q2">Velnot ücretsiz mi?</span><span class="faq-icon">+</span></button>
-            <div class="faq-answer"><p data-i18n-html="faq.a2">Evet; her gün <strong>2 transkripsiyon</strong> ücretsiz, kart ya da kayıt gerekmez.</p></div></div>
-          <div class="faq-item"><button class="faq-question" type="button" onclick="toggleFaq(this)"><span data-i18n="faq.q3">Hangi dilleri destekliyor?</span><span class="faq-icon">+</span></button>
-            <div class="faq-answer"><p data-i18n-html="faq.a3">50+ dil; özet, transkriptle aynı dilde gelir.</p></div></div>
-          <div class="faq-item"><button class="faq-question" type="button" onclick="toggleFaq(this)"><span data-i18n="faq.q4">Zoom, Teams ve Meet ile çalışır mı?</span><span class="faq-icon">+</span></button>
-            <div class="faq-answer"><p data-i18n-html="faq.a4">Evet; sistem sesini kaydettiği için her uygulamayla çalışır.</p></div></div>
-          <div class="faq-item"><button class="faq-question" type="button" onclick="toggleFaq(this)"><span data-i18n="faq.q5">Mac ya da Linux sürümü var mı?</span><span class="faq-icon">+</span></button>
-            <div class="faq-answer"><p data-i18n-html="faq.a5">Şimdilik yalnız Windows; macOS haberi için <a href="mailto:support@velnot.com">support@velnot.com</a> adresine yaz.</p></div></div>
+          <div class="faq-list">
+            <div class="faq-item"><button class="faq-question" type="button" onclick="toggleFaq(this)"><span data-i18n="faq.q1">Katılımcıların onayı gerekir mi?</span><span class="faq-icon">+</span></button>
+              <div class="faq-answer"><p data-i18n-html="faq.a1">Evet; kayıttan önce herkesi bilgilendir, Velnot ilk kayıtta bunu sana hatırlatır.</p></div></div>
+            <div class="faq-item"><button class="faq-question" type="button" onclick="toggleFaq(this)"><span data-i18n="faq.q2">Velnot ücretsiz mi?</span><span class="faq-icon">+</span></button>
+              <div class="faq-answer"><p data-i18n-html="faq.a2">Evet; her gün <strong>2 transkripsiyon</strong> ücretsiz, kart ya da kayıt gerekmez.</p></div></div>
+            <div class="faq-item"><button class="faq-question" type="button" onclick="toggleFaq(this)"><span data-i18n="faq.q3">Hangi dilleri destekliyor?</span><span class="faq-icon">+</span></button>
+              <div class="faq-answer"><p data-i18n-html="faq.a3">50+ dil; özet, transkriptle aynı dilde gelir.</p></div></div>
+            <div class="faq-item"><button class="faq-question" type="button" onclick="toggleFaq(this)"><span data-i18n="faq.q4">Zoom, Teams ve Meet ile çalışır mı?</span><span class="faq-icon">+</span></button>
+              <div class="faq-answer"><p data-i18n-html="faq.a4">Evet; sistem sesini kaydettiği için her uygulamayla çalışır.</p></div></div>
+            <div class="faq-item"><button class="faq-question" type="button" onclick="toggleFaq(this)"><span data-i18n="faq.q5">Mac ya da Linux sürümü var mı?</span><span class="faq-icon">+</span></button>
+              <div class="faq-answer"><p data-i18n-html="faq.a5">Şimdilik yalnız Windows; macOS haberi için <a href="mailto:support@velnot.com">support@velnot.com</a> adresine yaz.</p></div></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="download" class="cta wrap">
-      <h2 data-i18n-html="cta.title">Bir sonraki toplantın<br><span>notları hazır.</span></h2>
-      <p class="cta-sub" data-i18n="cta.sub">Windows 10/11 · 50+ dil · Kredi kartı gerekmez</p>
-      <div class="hero-btns"><button class="key key-ink noemo" type="button" onclick="openDlModal()" data-i18n="hero.dlBtn">⬇ Ücretsiz Başla</button></div>
+    <section id="download" class="cta">
+      <div class="wrap">
+        <h2 data-i18n-html="cta.title">Bir sonraki toplantın<br><span>notları hazır.</span></h2>
+        <p class="cta-sub" data-i18n="cta.sub">Windows 10/11 · 50+ dil · Kredi kartı gerekmez</p>
+        <div class="hero-btns"><button class="key key-ink noemo" type="button" onclick="openDlModal()" data-i18n="hero.dlBtn">⬇ Ücretsiz Başla</button></div>
+      </div>
     </section>
   </main>
 
@@ -346,7 +337,7 @@
       hero: {"badge":"⚡ Windows 10/11 · Şu an ücretsiz","sub":"Toplantını bilgisayarından kaydet; transkript, özet ve aksiyon listesi 60 saniyede hazır.","dlBtn":"⬇ Ücretsiz Başla","howBtn":"Nasıl çalışır?","noCreditCard":"API key gerekmez · Kurulum 2 dakika"},
       trust: {"local":"Konuşmacı ayrımı","langs":"50+ Dil"},
       features: {"title":"Gereken her şey, fazlası değil"},
-      feat: {"1":{"title":"Bilgisayarında kayıt","desc":"Sistem sesini ve mikrofonunu her toplantı uygulamasında kaydeder."},"2":{"title":"Konuşmacı ayrımlı transkript","desc":"Kim ne dedi, 50+ dilde net görünür."},"3":{"title":"AI özet ve aksiyonlar","desc":"Ana kararlar ve kimin ne yapacağı saniyeler içinde hazır."},"4":{"title":"Notlarında arama","desc":"Geçmiş toplantıları anında bul; notlar bilgisayarında kalır."}},
+      feat: {"1":{"title":"Bilgisayarında kayıt","desc":"Sistem sesini ve mikrofonunu her toplantı uygulamasında kaydeder."},"2":{"title":"Konuşmacı ayrımlı transkript","desc":"Kim ne dedi, 50+ dilde net görünür."},"3":{"title":"AI özet ve aksiyonlar","desc":"Ana kararlar ve kimin ne yapacağı saniyeler içinde hazır."}},
       how: {"title":"3 adımda hazır","step1":{"title":"İndir","desc":"Velnot'u Windows 10/11'e kur."},"step2":{"title":"Kaydet","desc":"Zoom, Teams ya da Meet'e gir ve kaydı başlat."},"step3":{"title":"Notunu al","desc":"Durdur; transkript, özet ve aksiyonlar hazır."}},
       mock: {"summary":"Özet","transcript":"Transkript"},
       privacy: {"title":"Verilerinin kontrolü sende","item1":"Ses, transkript (AssemblyAI) ve özet (GPT-4o-mini) için Velnot sunucusuna gönderilir.","item2":"Transkript ve özetler bilgisayarında saklanır.","item3":"Ses dosyası istersen otomatik silinir; telemetri toplanmaz."},
@@ -361,7 +352,7 @@
       hero: {"badge":"⚡ Windows 10/11 · Free to start","sub":"Record meetings on your computer; transcript, summary and action list ready in 60 seconds.","dlBtn":"⬇ Get Started Free","howBtn":"How does it work?","noCreditCard":"No API key needed · 2 minute setup"},
       trust: {"local":"Speaker labels","langs":"50+ Languages"},
       features: {"title":"Everything you need, nothing more"},
-      feat: {"1":{"title":"Records on your PC","desc":"Captures system audio and your mic in any meeting app."},"2":{"title":"Speaker-labeled transcript","desc":"See who said what, in 50+ languages."},"3":{"title":"AI summary and actions","desc":"Key decisions and who does what, in seconds."},"4":{"title":"Search your notes","desc":"Find any past meeting; notes stay on your PC."}},
+      feat: {"1":{"title":"Records on your PC","desc":"Captures system audio and your mic in any meeting app."},"2":{"title":"Speaker-labeled transcript","desc":"See who said what, in 50+ languages."},"3":{"title":"AI summary and actions","desc":"Key decisions and who does what, in seconds."}},
       how: {"title":"Ready in 3 steps","step1":{"title":"Download","desc":"Install Velnot on Windows 10/11."},"step2":{"title":"Record","desc":"Join Zoom, Teams or Meet and press Start."},"step3":{"title":"Get your notes","desc":"Press Stop; transcript, summary and actions are ready."}},
       mock: {"summary":"Summary","transcript":"Transcript"},
       privacy: {"title":"Your data, your control","item1":"Audio is sent to the Velnot server for transcription (AssemblyAI) and summary (GPT-4o-mini).","item2":"Transcripts and summaries are stored on your computer.","item3":"Audio can auto-delete after transcription; no telemetry."},
@@ -376,7 +367,7 @@
       hero: {"badge":"⚡ Windows 10/11 · Gratis para empezar","sub":"Graba tus reuniones desde tu computadora; transcripción, resumen y lista de acciones en 60 segundos.","dlBtn":"⬇ Empezar gratis","howBtn":"¿Cómo funciona?","noCreditCard":"No necesitas API key · Configuración en 2 minutos"},
       trust: {"local":"Separación de hablantes","langs":"50+ idiomas"},
       features: {"title":"Todo lo que necesitas, nada más"},
-      feat: {"1":{"title":"Graba en tu PC","desc":"Captura el audio del sistema y tu micrófono en cualquier app de reuniones."},"2":{"title":"Transcripción por hablante","desc":"Quién dijo qué, en más de 50 idiomas."},"3":{"title":"Resumen y tareas con AI","desc":"Decisiones clave y quién hace qué, en segundos."},"4":{"title":"Busca en tus notas","desc":"Encuentra cualquier reunión; las notas se quedan en tu PC."}},
+      feat: {"1":{"title":"Graba en tu PC","desc":"Captura el audio del sistema y tu micrófono en cualquier app de reuniones."},"2":{"title":"Transcripción por hablante","desc":"Quién dijo qué, en más de 50 idiomas."},"3":{"title":"Resumen y tareas con AI","desc":"Decisiones clave y quién hace qué, en segundos."}},
       how: {"title":"Listo en 3 pasos","step1":{"title":"Descarga","desc":"Instala Velnot en Windows 10/11."},"step2":{"title":"Graba","desc":"Entra a Zoom, Teams o Meet y pulsa Iniciar."},"step3":{"title":"Recibe tus notas","desc":"Pulsa Detener; transcripción, resumen y tareas listos."}},
       mock: {"summary":"Resumen","transcript":"Transcripción"},
       privacy: {"title":"Tus datos, tu control","item1":"El audio se envía al servidor de Velnot para la transcripción (AssemblyAI) y el resumen (GPT-4o-mini).","item2":"Las transcripciones y los resúmenes se guardan en tu ordenador.","item3":"El audio puede borrarse automáticamente; sin telemetría."},
@@ -391,7 +382,7 @@
       hero: {"badge":"⚡ Windows 10/11 · Gratuit pour commencer","sub":"Enregistrez vos réunions depuis votre ordinateur ; transcription, résumé et liste d'actions en 60 secondes.","dlBtn":"⬇ Commencer gratuitement","howBtn":"Comment ça marche ?","noCreditCard":"Aucune clé API requise · Configuration en 2 minutes"},
       trust: {"local":"Identification des intervenants","langs":"50+ langues"},
       features: {"title":"L’essentiel, rien de plus"},
-      feat: {"1":{"title":"Enregistre sur votre PC","desc":"Capte le son du système et votre micro dans toute app de réunion."},"2":{"title":"Transcription par intervenant","desc":"Qui a dit quoi, dans plus de 50 langues."},"3":{"title":"Résumé et actions par AI","desc":"Décisions clés et qui fait quoi, en quelques secondes."},"4":{"title":"Recherche dans vos notes","desc":"Retrouvez toute réunion ; les notes restent sur votre PC."}},
+      feat: {"1":{"title":"Enregistre sur votre PC","desc":"Capte le son du système et votre micro dans toute app de réunion."},"2":{"title":"Transcription par intervenant","desc":"Qui a dit quoi, dans plus de 50 langues."},"3":{"title":"Résumé et actions par AI","desc":"Décisions clés et qui fait quoi, en quelques secondes."}},
       how: {"title":"Prêt en 3 étapes","step1":{"title":"Téléchargez","desc":"Installez Velnot sur Windows 10/11."},"step2":{"title":"Enregistrez","desc":"Rejoignez Zoom, Teams ou Meet et appuyez sur Démarrer."},"step3":{"title":"Récupérez vos notes","desc":"Appuyez sur Arrêter ; transcription, résumé et actions sont prêts."}},
       mock: {"summary":"Résumé","transcript":"Transcription"},
       privacy: {"title":"Vos données, votre contrôle","item1":"L’audio est envoyé au serveur Velnot pour la transcription (AssemblyAI) et le résumé (GPT-4o-mini).","item2":"Transcriptions et résumés sont stockés sur votre ordinateur.","item3":"L’audio peut être supprimé automatiquement ; aucune télémétrie."},
@@ -406,7 +397,7 @@
       hero: {"badge":"⚡ Windows 10/11 · Kostenlos starten","sub":"Nehmen Sie Meetings auf Ihrem Computer auf; Transkript, Zusammenfassung und Aufgabenliste in 60 Sekunden.","dlBtn":"⬇ Kostenlos starten","howBtn":"Wie funktioniert es?","noCreditCard":"Kein API-Schlüssel erforderlich · 2 Minuten Einrichtung"},
       trust: {"local":"Sprechererkennung","langs":"50+ Sprachen"},
       features: {"title":"Alles, was du brauchst – mehr nicht"},
-      feat: {"1":{"title":"Aufnahme am PC","desc":"Nimmt Systemton und Mikrofon in jeder Meeting-App auf."},"2":{"title":"Transkript nach Sprechern","desc":"Wer was gesagt hat, in über 50 Sprachen."},"3":{"title":"AI-Zusammenfassung und Aufgaben","desc":"Entscheidungen und Zuständigkeiten in Sekunden."},"4":{"title":"Notizen durchsuchen","desc":"Jedes Meeting sofort finden; Notizen bleiben auf deinem PC."}},
+      feat: {"1":{"title":"Aufnahme am PC","desc":"Nimmt Systemton und Mikrofon in jeder Meeting-App auf."},"2":{"title":"Transkript nach Sprechern","desc":"Wer was gesagt hat, in über 50 Sprachen."},"3":{"title":"AI-Zusammenfassung und Aufgaben","desc":"Entscheidungen und Zuständigkeiten in Sekunden."}},
       how: {"title":"In 3 Schritten startklar","step1":{"title":"Herunterladen","desc":"Velnot unter Windows 10/11 installieren."},"step2":{"title":"Aufnehmen","desc":"Zoom, Teams oder Meet öffnen und Start drücken."},"step3":{"title":"Notizen erhalten","desc":"Stopp drücken; Transkript, Zusammenfassung und Aufgaben sind fertig."}},
       mock: {"summary":"Zusammenfassung","transcript":"Transkript"},
       privacy: {"title":"Deine Daten, deine Kontrolle","item1":"Audio wird für Transkription (AssemblyAI) und Zusammenfassung (GPT-4o-mini) an den Velnot-Server gesendet.","item2":"Transkripte und Zusammenfassungen werden auf deinem Computer gespeichert.","item3":"Audio kann automatisch gelöscht werden; keine Telemetrie."},
@@ -421,7 +412,7 @@
       hero: {"badge":"⚡ Windows 10/11 · Grátis para começar","sub":"Grave suas reuniões no seu computador; transcrição, resumo e lista de ações em 60 segundos.","dlBtn":"⬇ Começar grátis","howBtn":"Como funciona?","noCreditCard":"Nenhuma chave API necessária · Configuração em 2 minutos"},
       trust: {"local":"Separação de falantes","langs":"50+ idiomas"},
       features: {"title":"Tudo o que você precisa, nada mais"},
-      feat: {"1":{"title":"Grava no seu PC","desc":"Captura o áudio do sistema e seu microfone em qualquer app de reunião."},"2":{"title":"Transcrição por falante","desc":"Quem disse o quê, em mais de 50 idiomas."},"3":{"title":"Resumo e tarefas com AI","desc":"Decisões e quem faz o quê, em segundos."},"4":{"title":"Busca nas notas","desc":"Encontre qualquer reunião; as notas ficam no seu PC."}},
+      feat: {"1":{"title":"Grava no seu PC","desc":"Captura o áudio do sistema e seu microfone em qualquer app de reunião."},"2":{"title":"Transcrição por falante","desc":"Quem disse o quê, em mais de 50 idiomas."},"3":{"title":"Resumo e tarefas com AI","desc":"Decisões e quem faz o quê, em segundos."}},
       how: {"title":"Pronto em 3 passos","step1":{"title":"Baixe","desc":"Instale o Velnot no Windows 10/11."},"step2":{"title":"Grave","desc":"Entre no Zoom, Teams ou Meet e clique em Iniciar."},"step3":{"title":"Receba as notas","desc":"Clique em Parar; transcrição, resumo e tarefas prontos."}},
       mock: {"summary":"Resumo","transcript":"Transcrição"},
       privacy: {"title":"Seus dados, seu controle","item1":"O áudio é enviado ao servidor do Velnot para transcrição (AssemblyAI) e resumo (GPT-4o-mini).","item2":"Transcrições e resumos ficam salvos no seu computador.","item3":"O áudio pode ser apagado automaticamente; sem telemetria."},
@@ -436,7 +427,7 @@
       hero: {"badge":"⚡ Windows 10/11 · 现已免费","sub":"在电脑上录制会议，60 秒内生成转录、摘要和行动清单。","dlBtn":"⬇ 免费开始","howBtn":"如何使用？","noCreditCard":"无需API密钥 · 2分钟安装"},
       trust: {"local":"说话人区分","langs":"50+ 语言"},
       features: {"title":"只做必要的事"},
-      feat: {"1":{"title":"在电脑上录音","desc":"在任何会议应用中录制系统声音和麦克风。"},"2":{"title":"区分发言人的转录","desc":"谁说了什么一目了然，支持 50 多种语言。"},"3":{"title":"AI 摘要和待办","desc":"几秒内整理出关键决定和分工。"},"4":{"title":"搜索笔记","desc":"随时找到过去的会议；笔记保存在你的电脑上。"}},
+      feat: {"1":{"title":"在电脑上录音","desc":"在任何会议应用中录制系统声音和麦克风。"},"2":{"title":"区分发言人的转录","desc":"谁说了什么一目了然，支持 50 多种语言。"},"3":{"title":"AI 摘要和待办","desc":"几秒内整理出关键决定和分工。"}},
       how: {"title":"3 步即可开始","step1":{"title":"下载","desc":"在 Windows 10/11 上安装 Velnot。"},"step2":{"title":"录音","desc":"加入 Zoom、Teams 或 Meet，点击开始。"},"step3":{"title":"获取笔记","desc":"点击停止，转录、摘要和待办即刻生成。"}},
       mock: {"summary":"摘要","transcript":"转录"},
       privacy: {"title":"你的数据由你掌控","item1":"音频会发送到 Velnot 服务器，用于转录（AssemblyAI）和摘要（GPT-4o-mini）。","item2":"转录和摘要保存在你的电脑上。","item3":"音频可在转录后自动删除；不收集遥测数据。"},
@@ -451,7 +442,7 @@
       hero: {"badge":"⚡ Windows 10/11 · अभी मुफ्त","sub":"अपने कंप्यूटर से मीटिंग रिकॉर्ड करें — ट्रांसक्रिप्ट, सारांश और एक्शन लिस्ट 60 सेकंड में तैयार।","dlBtn":"⬇ मुफ्त शुरू करें","howBtn":"यह कैसे काम करता है?","noCreditCard":"क्रेडिट कार्ड की ज़रूरत नहीं · 2 मिनट में इंस्टॉल"},
       trust: {"local":"स्पीकर पहचान","langs":"50+ भाषाएं"},
       features: {"title":"जो ज़रूरी है, बस वही"},
-      feat: {"1":{"title":"आपके PC पर रिकॉर्डिंग","desc":"किसी भी मीटिंग ऐप में सिस्टम ऑडियो और माइक रिकॉर्ड करता है।"},"2":{"title":"वक्ता-वार ट्रांसक्रिप्ट","desc":"किसने क्या कहा, 50+ भाषाओं में।"},"3":{"title":"AI सारांश और काम","desc":"मुख्य फ़ैसले और किसे क्या करना है, सेकंडों में।"},"4":{"title":"नोट्स में खोज","desc":"कोई भी पुरानी मीटिंग तुरंत खोजें; नोट्स आपके PC पर रहते हैं।"}},
+      feat: {"1":{"title":"आपके PC पर रिकॉर्डिंग","desc":"किसी भी मीटिंग ऐप में सिस्टम ऑडियो और माइक रिकॉर्ड करता है।"},"2":{"title":"वक्ता-वार ट्रांसक्रिप्ट","desc":"किसने क्या कहा, 50+ भाषाओं में।"},"3":{"title":"AI सारांश और काम","desc":"मुख्य फ़ैसले और किसे क्या करना है, सेकंडों में।"}},
       how: {"title":"3 चरणों में तैयार","step1":{"title":"डाउनलोड करें","desc":"Windows 10/11 पर Velnot इंस्टॉल करें।"},"step2":{"title":"रिकॉर्ड करें","desc":"Zoom, Teams या Meet में जुड़ें और Start दबाएँ।"},"step3":{"title":"नोट्स पाएँ","desc":"Stop दबाएँ; ट्रांसक्रिप्ट, सारांश और काम तैयार।"}},
       mock: {"summary":"सारांश","transcript":"ट्रांसक्रिप्ट"},
       privacy: {"title":"आपका डेटा, आपका नियंत्रण","item1":"ट्रांसक्रिप्शन (AssemblyAI) और सारांश (GPT-4o-mini) के लिए ऑडियो Velnot सर्वर पर भेजा जाता है।","item2":"ट्रांसक्रिप्ट और सारांश आपके कंप्यूटर पर सहेजे जाते हैं।","item3":"ऑडियो अपने-आप हटाया जा सकता है; कोई टेलीमेट्री नहीं।"},
@@ -466,7 +457,7 @@
       hero: {"badge":"⚡ Windows 10/11 · مجاني الآن","sub":"سجّل اجتماعاتك من جهازك، وستكون النص والملخص وقائمة الإجراءات جاهزة خلال 60 ثانية.","dlBtn":"⬇ ابدأ مجاناً","howBtn":"كيف يعمل؟","noCreditCard":"لا يلزم مفتاح API · التثبيت في دقيقتين"},
       trust: {"local":"تمييز المتحدثين","langs":"50+ لغة"},
       features: {"title":"كل ما تحتاجه، لا أكثر"},
-      feat: {"1":{"title":"تسجيل على جهازك","desc":"يسجّل صوت النظام والميكروفون في أي تطبيق اجتماعات."},"2":{"title":"نص مفرَّغ حسب المتحدث","desc":"من قال ماذا، بأكثر من 50 لغة."},"3":{"title":"ملخص ومهام بالـ AI","desc":"القرارات الأساسية ومن يفعل ماذا، في ثوانٍ."},"4":{"title":"البحث في ملاحظاتك","desc":"اعثر على أي اجتماع سابق؛ تبقى الملاحظات على جهازك."}},
+      feat: {"1":{"title":"تسجيل على جهازك","desc":"يسجّل صوت النظام والميكروفون في أي تطبيق اجتماعات."},"2":{"title":"نص مفرَّغ حسب المتحدث","desc":"من قال ماذا، بأكثر من 50 لغة."},"3":{"title":"ملخص ومهام بالـ AI","desc":"القرارات الأساسية ومن يفعل ماذا، في ثوانٍ."}},
       how: {"title":"جاهز في 3 خطوات","step1":{"title":"نزّل","desc":"ثبّت Velnot على Windows 10/11."},"step2":{"title":"سجّل","desc":"انضم إلى Zoom أو Teams أو Meet واضغط ابدأ."},"step3":{"title":"استلم ملاحظاتك","desc":"اضغط إيقاف؛ النص والملخص والمهام جاهزة."}},
       mock: {"summary":"ملخص","transcript":"نص"},
       privacy: {"title":"بياناتك تحت سيطرتك","item1":"يُرسَل الصوت إلى خادم Velnot للتفريغ النصي (AssemblyAI) والتلخيص (GPT-4o-mini).","item2":"تُحفظ النصوص والملخصات على جهازك.","item3":"يمكن حذف الصوت تلقائيًا؛ لا نجمع بيانات قياس."},
@@ -481,7 +472,7 @@
       hero: {"badge":"⚡ Windows 10/11 · Сейчас бесплатно","sub":"Записывайте встречи на своём компьютере — транскрипт, резюме и список задач готовы за 60 секунд.","dlBtn":"⬇ Начать бесплатно","howBtn":"Как это работает?","noCreditCard":"Без кредитной карты · Установка 2 минуты"},
       trust: {"local":"Разделение по спикерам","langs":"50+ языков"},
       features: {"title":"Только то, что нужно"},
-      feat: {"1":{"title":"Запись на компьютере","desc":"Записывает звук системы и микрофон в любом приложении для встреч."},"2":{"title":"Расшифровка по спикерам","desc":"Кто что сказал, на 50+ языках."},"3":{"title":"AI-сводка и задачи","desc":"Решения и кто что делает — за секунды."},"4":{"title":"Поиск по заметкам","desc":"Любая прошлая встреча за секунду; заметки остаются на вашем ПК."}},
+      feat: {"1":{"title":"Запись на компьютере","desc":"Записывает звук системы и микрофон в любом приложении для встреч."},"2":{"title":"Расшифровка по спикерам","desc":"Кто что сказал, на 50+ языках."},"3":{"title":"AI-сводка и задачи","desc":"Решения и кто что делает — за секунды."}},
       how: {"title":"Готово за 3 шага","step1":{"title":"Скачайте","desc":"Установите Velnot на Windows 10/11."},"step2":{"title":"Запишите","desc":"Зайдите в Zoom, Teams или Meet и нажмите «Старт»."},"step3":{"title":"Получите заметки","desc":"Нажмите «Стоп» — расшифровка, сводка и задачи готовы."}},
       mock: {"summary":"Резюме","transcript":"Транскрипт"},
       privacy: {"title":"Ваши данные под вашим контролем","item1":"Аудио отправляется на сервер Velnot для расшифровки (AssemblyAI) и сводки (GPT-4o-mini).","item2":"Расшифровки и сводки хранятся на вашем компьютере.","item3":"Аудио можно удалять автоматически; телеметрии нет."},
@@ -496,7 +487,7 @@
       hero: {"badge":"⚡ Windows 10/11 · 今すぐ無料","sub":"PCで会議を録音するだけで、文字起こし・サマリー・アクションリストが60秒で完成します。","dlBtn":"⬇ 無料で始める","howBtn":"使い方は？","noCreditCard":"クレジットカード不要 · 2分でインストール"},
       trust: {"local":"話者分離","langs":"50以上の言語"},
       features: {"title":"必要なものだけ"},
-      feat: {"1":{"title":"PC で録音","desc":"どの会議アプリでもシステム音声とマイクを録音します。"},"2":{"title":"話者別の文字起こし","desc":"誰が何を言ったか、50以上の言語で。"},"3":{"title":"AI 要約とタスク","desc":"決定事項と担当を数秒でまとめます。"},"4":{"title":"ノートを検索","desc":"過去の会議をすぐ検索。ノートは PC に保存されます。"}},
+      feat: {"1":{"title":"PC で録音","desc":"どの会議アプリでもシステム音声とマイクを録音します。"},"2":{"title":"話者別の文字起こし","desc":"誰が何を言ったか、50以上の言語で。"},"3":{"title":"AI 要約とタスク","desc":"決定事項と担当を数秒でまとめます。"}},
       how: {"title":"3 ステップで準備完了","step1":{"title":"ダウンロード","desc":"Windows 10/11 に Velnot をインストール。"},"step2":{"title":"録音","desc":"Zoom、Teams、Meet に参加して開始を押す。"},"step3":{"title":"ノートを受け取る","desc":"停止を押せば、文字起こし・要約・タスクが完成。"}},
       mock: {"summary":"サマリー","transcript":"文字起こし"},
       privacy: {"title":"データはあなたの管理下に","item1":"音声は文字起こし（AssemblyAI）と要約（GPT-4o-mini）のため Velnot サーバーに送信されます。","item2":"文字起こしと要約は PC に保存されます。","item3":"音声は自動削除できます。テレメトリは収集しません。"},
@@ -511,7 +502,7 @@
       hero: {"badge":"⚡ Windows 10/11 · Gratis Sekarang","sub":"Rekam rapat dari komputer Anda — transkrip, ringkasan, dan daftar tindakan siap dalam 60 detik.","dlBtn":"⬇ Mulai Gratis","howBtn":"Cara Kerja?","noCreditCard":"Tanpa kartu kredit · Instalasi 2 menit"},
       trust: {"local":"Pemisahan pembicara","langs":"50+ Bahasa"},
       features: {"title":"Semua yang Anda perlukan, tidak lebih"},
-      feat: {"1":{"title":"Merekam di PC Anda","desc":"Merekam audio sistem dan mikrofon di aplikasi rapat apa pun."},"2":{"title":"Transkrip per pembicara","desc":"Siapa mengatakan apa, dalam 50+ bahasa."},"3":{"title":"Ringkasan dan tugas AI","desc":"Keputusan utama dan siapa mengerjakan apa, dalam hitungan detik."},"4":{"title":"Cari di catatan","desc":"Temukan rapat mana pun; catatan tetap di PC Anda."}},
+      feat: {"1":{"title":"Merekam di PC Anda","desc":"Merekam audio sistem dan mikrofon di aplikasi rapat apa pun."},"2":{"title":"Transkrip per pembicara","desc":"Siapa mengatakan apa, dalam 50+ bahasa."},"3":{"title":"Ringkasan dan tugas AI","desc":"Keputusan utama dan siapa mengerjakan apa, dalam hitungan detik."}},
       how: {"title":"Siap dalam 3 langkah","step1":{"title":"Unduh","desc":"Pasang Velnot di Windows 10/11."},"step2":{"title":"Rekam","desc":"Masuk ke Zoom, Teams, atau Meet lalu tekan Mulai."},"step3":{"title":"Terima catatan","desc":"Tekan Berhenti; transkrip, ringkasan, dan tugas siap."}},
       mock: {"summary":"Ringkasan","transcript":"Transkrip"},
       privacy: {"title":"Data Anda, kendali Anda","item1":"Audio dikirim ke server Velnot untuk transkripsi (AssemblyAI) dan ringkasan (GPT-4o-mini).","item2":"Transkrip dan ringkasan disimpan di komputer Anda.","item3":"Audio bisa terhapus otomatis; tanpa telemetri."},
@@ -526,7 +517,7 @@
       hero: {"badge":"⚡ Windows 10/11 · 지금 무료","sub":"컴퓨터에서 회의를 녹음하면 트랜스크립트·요약·실행 항목이 60초 안에 준비됩니다.","dlBtn":"⬇ 무료로 시작","howBtn":"사용 방법?","noCreditCard":"신용카드 불필요 · 2분 설치"},
       trust: {"local":"화자 구분","langs":"50개 이상 언어"},
       features: {"title":"꼭 필요한 것만"},
-      feat: {"1":{"title":"PC에서 녹음","desc":"어떤 회의 앱에서든 시스템 오디오와 마이크를 녹음합니다."},"2":{"title":"화자별 전사","desc":"누가 무엇을 말했는지 50개 이상 언어로."},"3":{"title":"AI 요약과 할 일","desc":"핵심 결정과 담당자를 몇 초 만에 정리합니다."},"4":{"title":"노트 검색","desc":"지난 회의를 바로 찾고, 노트는 PC에 남습니다."}},
+      feat: {"1":{"title":"PC에서 녹음","desc":"어떤 회의 앱에서든 시스템 오디오와 마이크를 녹음합니다."},"2":{"title":"화자별 전사","desc":"누가 무엇을 말했는지 50개 이상 언어로."},"3":{"title":"AI 요약과 할 일","desc":"핵심 결정과 담당자를 몇 초 만에 정리합니다."}},
       how: {"title":"3단계면 준비 끝","step1":{"title":"다운로드","desc":"Windows 10/11에 Velnot을 설치하세요."},"step2":{"title":"녹음","desc":"Zoom, Teams, Meet에 들어가 시작을 누르세요."},"step3":{"title":"노트 받기","desc":"중지를 누르면 전사, 요약, 할 일이 완성됩니다."}},
       mock: {"summary":"요약","transcript":"트랜스크립트"},
       privacy: {"title":"데이터는 내가 관리","item1":"오디오는 전사(AssemblyAI)와 요약(GPT-4o-mini)을 위해 Velnot 서버로 전송됩니다.","item2":"전사와 요약은 내 컴퓨터에 저장됩니다.","item3":"오디오는 자동 삭제할 수 있고, 원격 측정은 수집하지 않습니다."},
@@ -541,7 +532,7 @@
       hero: {"badge":"⚡ Windows 10/11 · এখন বিনামূল্যে","sub":"কম্পিউটার থেকে মিটিং রেকর্ড করুন — ট্রান্সক্রিপ্ট, সারাংশ ও কাজের তালিকা ৬০ সেকেন্ডে প্রস্তুত।","dlBtn":"⬇ বিনামূল্যে শুরু করুন","howBtn":"কীভাবে কাজ করে?","noCreditCard":"ক্রেডিট কার্ডের প্রয়োজন নেই · ২ মিনিটে ইনস্টল"},
       trust: {"local":"বক্তা শনাক্তকরণ","langs":"৫০+ ভাষা"},
       features: {"title":"যা দরকার, শুধু তা-ই"},
-      feat: {"1":{"title":"আপনার PC-তে রেকর্ডিং","desc":"যেকোনো মিটিং অ্যাপে সিস্টেম অডিও ও মাইক রেকর্ড করে।"},"2":{"title":"বক্তা অনুযায়ী ট্রান্সক্রিপ্ট","desc":"কে কী বলল, ৫০+ ভাষায়।"},"3":{"title":"AI সারাংশ ও কাজ","desc":"মূল সিদ্ধান্ত আর কে কী করবে, কয়েক সেকেন্ডে।"},"4":{"title":"নোটে খুঁজুন","desc":"যেকোনো পুরোনো মিটিং সাথে সাথে খুঁজুন; নোট আপনার PC-তেই থাকে।"}},
+      feat: {"1":{"title":"আপনার PC-তে রেকর্ডিং","desc":"যেকোনো মিটিং অ্যাপে সিস্টেম অডিও ও মাইক রেকর্ড করে।"},"2":{"title":"বক্তা অনুযায়ী ট্রান্সক্রিপ্ট","desc":"কে কী বলল, ৫০+ ভাষায়।"},"3":{"title":"AI সারাংশ ও কাজ","desc":"মূল সিদ্ধান্ত আর কে কী করবে, কয়েক সেকেন্ডে।"}},
       how: {"title":"৩ ধাপে প্রস্তুত","step1":{"title":"ডাউনলোড","desc":"Windows 10/11-এ Velnot ইনস্টল করুন।"},"step2":{"title":"রেকর্ড","desc":"Zoom, Teams বা Meet-এ যোগ দিয়ে Start চাপুন।"},"step3":{"title":"নোট নিন","desc":"Stop চাপুন; ট্রান্সক্রিপ্ট, সারাংশ ও কাজ প্রস্তুত।"}},
       mock: {"summary":"সারাংশ","transcript":"ট্রান্সক্রিপ্ট"},
       privacy: {"title":"আপনার ডেটা, আপনার নিয়ন্ত্রণ","item1":"ট্রান্সক্রিপশন (AssemblyAI) ও সারাংশের (GPT-4o-mini) জন্য অডিও Velnot সার্ভারে পাঠানো হয়।","item2":"ট্রান্সক্রিপ্ট ও সারাংশ আপনার কম্পিউটারে সংরক্ষিত থাকে।","item3":"অডিও স্বয়ংক্রিয়ভাবে মুছে ফেলা যায়; কোনো টেলিমেট্রি নেই।"},
