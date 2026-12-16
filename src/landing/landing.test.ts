@@ -265,13 +265,38 @@ describe('landing editorial layout (no text-left / visual-right split)', () => {
   const css = read('assets/velnot.css');
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>', html.indexOf('<section class="hero"')));
 
-  it('stacks the hero: masthead, page-wide headline, lede, dateline, then the full-width transcript document', () => {
-    const order = ['class="masthead', '<h1', 'class="lede"', 'class="hero-facts"', 'class="hero-visual"'].map((n) => hero.indexOf(n));
+  it('stacks the hero: masthead with the dateline of facts, headline, lede, then the full-width transcript document', () => {
+    const order = ['class="masthead', 'class="hero-facts"', '<h1', 'class="lede"', 'class="hero-visual"'].map((n) => hero.indexOf(n));
     expect(order.every((i) => i >= 0), String(order)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
+    // the facts sit inside the masthead line, not in a band of their own
+    const mast = hero.slice(hero.indexOf('class="masthead'), hero.indexOf('<h1'));
+    expect(mast).toContain('class="hero-facts"');
     expect(hero).not.toMatch(/hero-in|hero-copy/);
     expect(css).not.toMatch(/\.hero-in\s*\{/);
-    expect(css).toMatch(/\.hero h1 \{[^}]*font-size: clamp\(\d+px, \d+(\.\d+)?vw, (1[5-9]\d|2\d\d)px\)/);
+  });
+
+  it('keeps the whole recording card in the first screen on laptops (1280x720 and up)', () => {
+    // Measured in Chrome at 1440x900, 1512x800 and 1280x720: the card ends above the fold. These rules hold that budget.
+    // Headline scales with the smaller of width and height and tops out near 100px (it was 196px and pushed the card off screen).
+    const h1 = css.match(/\.hero h1 \{[^}]*font-size: clamp\((\d+)px, min\(\d+(?:\.\d+)?vw, \d+(?:\.\d+)?vh\), (\d+)px\)/);
+    expect(h1, 'hero h1 clamp with min(vw, vh)').not.toBeNull();
+    expect(Number(h1![2])).toBeGreaterThanOrEqual(80);
+    expect(Number(h1![2])).toBeLessThanOrEqual(110);
+    // a tighter rule for short laptop screens
+    expect(css).toMatch(/@media \(min-width: 760px\) and \(max-height: 760px\) \{[^@]*\.hero h1 \{[^}]*vh/);
+    // gaps between headline, lede, buttons and card stay small
+    const px = (sel: string, prop: string) => {
+      const m = css.match(new RegExp(`${sel.replace(/[.]/g, '\\.')} \\{[^}]*${prop}: (?:clamp\\(\\d+px, [\\d.]+vh, )?(\\d+)px`));
+      return m ? Number(m[1]) : NaN;
+    };
+    expect(px('.hero h1', 'margin-top')).toBeLessThanOrEqual(32);
+    expect(px('.lede', 'margin-top')).toBeLessThanOrEqual(24);
+    expect(px('.hero-visual', 'margin')).toBeLessThanOrEqual(32);
+    // the hero starts close under the rail
+    expect(css).toMatch(/\.hero \{[^}]*padding: (\d|1\d|2\d)px 0/);
+    // summary is one compact strip on desktop: heading, label and the three tasks on one line
+    expect(css).toMatch(/@media \(min-width: 1000px\) \{\s*\.app-sum \{ flex-wrap: nowrap;/);
   });
 
   it('puts the summary under the transcript, never beside it', () => {
